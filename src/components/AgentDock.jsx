@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { AGENT_CONFIG } from '../agent/mock.js'
 import { createAgentProvider } from '../agent/provider.js'
+import { createRemoteProvider, agentErrorText } from '../agent/remote.js'
+import { supabase, publicApi } from '../lib/supabase.js'
 import { executeTool } from '../agent/tools.js'
 import { validateImage } from '../agent/images.js'
 import { localizeMineral } from '../lib/i18n.js'
 
-const provider = createAgentProvider()
+const provider = createAgentProvider({mode:import.meta.env.VITE_MIGO_MODE==='remote'?'remote':'mock',remote:createRemoteProvider({endpoint:`${publicApi.url}/functions/v1/migo-agent`,publishableKey:publicApi.publishableKey,getSession:()=>supabase.auth.getSession()})})
 
 export default function AgentDock({ language, records, toolContext, open, onOpenChange }) {
   const en = language === 'en'
@@ -20,54 +22,63 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
   const [writeBusy,setWriteBusy] = useState(false)
   const fileInput = useRef(null), log = useRef(null), memory = useRef({}), lock = useRef(false)
   const alive = useRef(true)
-  useEffect(() => { alive.current=true; return () => {alive.current=false} },[])
+  const requestAbort = useRef(null), generation=useRef(0), activeUser=useRef(null)
+  const writeLock=useRef(false)
+  activeUser.current=toolContext.user?.id||null
+  useEffect(() => { alive.current=true; return () => {alive.current=false;generation.current++;requestAbort.current?.abort()} },[])
   useEffect(() => { if (!image) {setPreview(null);return} const url=URL.createObjectURL(image);setPreview(url);return()=>URL.revokeObjectURL(url) },[image])
   useEffect(() => { log.current?.scrollTo({top:log.current.scrollHeight,behavior:'smooth'}) },[messages,busy])
-  useEffect(() => { setMessages([]);memory.current={};setImage(null);setError('') },[toolContext.user?.id])
+  useEffect(() => { generation.current++;requestAbort.current?.abort();provider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id])
 
   async function upload(event) {
     const file=event.target.files?.[0];event.target.value=''
     if (!file) return
-    try {await validateImage(file);setImage(file);setError('');onOpenChange(true)} catch(e){setError(e.message);setStatus('failure');onOpenChange(true)}
+    const current=generation.current,user=activeUser.current
+    try {await validateImage(file);if(current!==generation.current||user!==activeUser.current)return;setImage(file);setError('');onOpenChange(true)} catch(e){if(current!==generation.current||user!==activeUser.current)return;setError(e.message);setStatus('failure');onOpenChange(true)}
   }
   async function send(event) {
     event.preventDefault()
     if (lock.current || (!text.trim()&&!image)) return
     lock.current=true;setBusy(true);setError('');setStatus('searching');onOpenChange(true)
-    const prompt=text.trim(), hasImage=!!image
+    const prompt=text.trim(), photo=image, hasImage=!!image, turn=++generation.current, userId=activeUser.current
+    const abort=new AbortController();requestAbort.current=abort
     setText('');setImage(null)
     const start=performance.now()
     try {
-      const reply=await provider.reply({text:prompt,image:hasImage,records,previous:memory.current,english:en})
-      if (!alive.current) return
+      const reply=await provider.reply({text:prompt,image:photo,records,previous:memory.current,english:en,history:messages,signal:abort.signal})
+      if (!alive.current||turn!==generation.current||userId!==activeUser.current) return
       if (reply.ids.length) await executeTool({name:'show_on_map',args:{ids:reply.ids}},toolContext)
+      for(const action of reply.actions||[])await executeTool(action,toolContext)
       memory.current={ids:reply.ids}
       setMessages(old=>[...old,{prompt,image:hasImage,...reply,language,latencyMs:Math.round(performance.now()-start)}].slice(-AGENT_CONFIG.maxTurns))
       setStatus(reply.imagePending?'idle':reply.ids.length?'complete':'idle')
-    } catch {setStatus('failure');setError(say('操作失败，请重试。','The operation failed. Please retry.'))}
-    finally {lock.current=false;setBusy(false)}
+    } catch(error) {if(alive.current&&turn===generation.current){setStatus('failure');setError(provider.mode==='remote'?agentErrorText(error,en):say('操作失败，请重试。','The operation failed. Please retry.'));setText(prompt);setImage(photo)}}
+    finally {if(turn===generation.current){lock.current=false;setBusy(false)}}
   }
   async function favorite(message,index) {
-    if (writeBusy) return
-    setWriteBusy(true);setError('')
+    if (writeLock.current) return
+    const current=generation.current,user=activeUser.current
+    writeLock.current=true;setWriteBusy(true);setError('')
     const choice=message.pendingFavorite
     try {
       const result=await executeTool({name:'set_favorite',args:choice},toolContext,{...choice,source:'confirmation-button'})
+      if(!alive.current||current!==generation.current||user!==activeUser.current)return
       if (!result?.ok) {setError(result?.reason==='auth'?say('请先登录，再确认收藏操作。','Sign in before confirming a favorite change.'):say('收藏未保存，请重试。','Favorite was not saved. Please retry.'));return}
       setMessages(old=>old.map((m,i)=>i===index?{...m,pendingFavorite:null,saved:true}:m))
-    } catch {setError(say('收藏未保存，请重试。','Favorite was not saved. Please retry.'))}
-    finally {setWriteBusy(false)}
+    } catch {if(alive.current&&current===generation.current)setError(say('收藏未保存，请重试。','Favorite was not saved. Please retry.'))}
+    finally {if(current===generation.current){writeLock.current=false;setWriteBusy(false)}}
   }
   const states={idle:say('待机','Ready'),thinking:say('思考','Thinking'),searching:say('检索','Searching'),discovering:say('发现矿物','Discovery'),explaining:say('科普讲解','Explaining'),complete:say('任务完成','Complete'),failure:say('任务失败','Failed')}
   return <section className="agent-dock" aria-label={say('石小广探索助手','Migo exploration assistant')}>
     {open && <div id="agent-panel" className="agent-panel">
       <div className="agent-heading"><div><strong>{say('石小广','Migo')}</strong><span role="status" data-agent-state={status}>{states[status]}</span></div><button type="button" onClick={()=>onOpenChange(false)} aria-label={say('收起对话','Collapse conversation')}>⌄</button></div>
-      <p className="agent-note">{say('交互测试 · 使用现有图鉴检索，不调用付费模型','Interaction test · Existing catalog search, no model calls')}</p>
+      <p className="agent-note">{provider.mode==='mock'?say('交互测试 · 使用现有图鉴检索，不调用付费模型','Interaction test · Existing catalog search, no model calls'):say('AI 分析 · 需登录 · 每天最多 5 次 · 照片发送至模型分析','AI analysis · Sign-in required · Up to 5 requests/day · Photos sent for model analysis')}</p>
       <div ref={log} className="agent-messages thin-scroll" role="log" aria-live="polite" aria-relevant="additions">
         {!messages.length && <div className="agent-welcome"><p>{say('在地图上找矿物、查故事，或比较已收录的资料。','Find minerals, explore stories or compare catalog records on the map.')}</p><button type="button" onClick={()=>setText(say('帮我找找巴西的紫水晶','Find amethyst in Brazil'))}>{say('试试：巴西的紫水晶','Try: amethyst in Brazil')}</button></div>}
         {messages.map((message,index)=><article className="agent-exchange" key={index}>
           <p className="agent-prompt">{message.prompt}{message.image&&say(' [已附照片]',' [Photo attached]')}</p>
           <p className="agent-reply" lang={message.language}>{message.text}</p>
+          {(message.provider==='local'||message.cacheHit)&&<small className="text-stone-400">{message.cacheHit?say('本次使用缓存，未调用模型','Cached reply; no model call'):say('本地图鉴查询，未消耗 AI 额度','Local catalog query; no AI allowance used')}</small>}
           {message.ids.length>0 && <div className="agent-cards">{message.ids.slice(0,8).map(id=>{const raw=records.find(m=>m.id===id);if(!raw)return null;const m=localizeMineral(raw);return <div key={id} className="agent-card">
             <button type="button" onClick={async()=>{await executeTool({name:'open_mineral',args:{id}},toolContext);onOpenChange(false)}}><strong>{m.name}</strong><span>{m.region}</span></button>
             {message.comparison&&<p>{m.mineral_type} · {m.color}</p>}

@@ -50,3 +50,16 @@ export function retrieve(records, text, previous = {}) {
   }
   return searchCatalog(records, filters)
 }
+
+// Conservative local routing: unexplained words (e.g. an unknown country) must
+// reach the model rather than silently being discarded by the alias parser.
+export function isDeterministicQuery(text,previous={}) {
+  let rest=normalize(text)
+  const parsed=parseQuery(text)
+  const followup=previous.ids?.length&&/它们|这些|them|these/i.test(rest)
+  if(!parsed.terms.length&&!parsed.continent&&!parsed.theme&&!followup)return false
+  const known=[...groups.flat(),...Object.values(continents).flat(),...Object.values(themes).flat()].sort((a,b)=>b.length-a.length)
+  for(const alias of known)rest=rest.split(alias).join('')
+  rest=rest.replace(/帮我|请|找找|找|搜索|查找|显示|地图|定位|打开|取消|添加|收藏|比较|对比|神话|传说|矿物|色|有哪些|哪些|有关|它们|这些|在|到|与|和|的|有|\b(?:help me|please|find|search|show|on|the|map|in|from|what|which|minerals?|are|there|myths?|legends?|related to|compare|and|versus|vs|favorite|favourite|remove|add|open|these|them)\b/gi,'').replace(/[\s\p{P}]/gu,'')
+  return rest.length===0
+}

@@ -1,6 +1,6 @@
 # Migo / 石小广 — incremental MVP
 
-Status: phases 1–4 implemented in a development branch. Production remains unchanged. The existing React/Leaflet application, mineral records, cultural narratives, authentication, favorites and marketplace release switch are reused.
+Status: phases 1–4 implemented; phase 5–7 backend/client/quota code is now implemented and isolated-tested, but is not deployed or migrated. See [the backend review](AGENT_BACKEND_REVIEW.md) for its exact scope, tests, SQL and approval dependencies. Production remains unchanged. The existing React/Leaflet application, mineral records, cultural narratives, authentication, favorites and marketplace release switch are reused.
 
 ## Run and verify
 
@@ -21,13 +21,13 @@ Mock mode is explicitly displayed in the interface. It searches existing records
 
 All messages are rendered as React text. There is no arbitrary SQL, code execution, raw HTML rendering or remote tool URL supplied by a model. No private key is present. Client validation/confirmation is an interaction safeguard; existing server RLS remains the authorization boundary.
 
-## Phase 5 dependency and backend plan (not deployed)
+## Phase 5 activation dependency (not deployed)
 
 The user requested a pause when a key, new authorization or paid operation is needed. The OpenRouter key has not been configured for this implementation. Do not enter it in browser configuration, VITE_* variables, repository files, issue comments or PRs.
 
 Recommended next step: Supabase project xmejqnlituqhrvielcgu → Edge Functions → Secrets, set OPENROUTER_API_KEY securely. A restricted OpenRouter key with a spending cap is preferable. The selected model(s), initial site-wide daily budget and permission to make real test calls must be established before activation. Model identifiers are server configuration, not a permanent UI dependency. No model has been selected or evaluated yet.
 
-Before activation, implement and review:
+The initial plan below is partly implemented in code; the backend review records what has been verified and what is still pending before activation:
 
 - Edge proxy validates the actual Supabase user/session; rejects anonymous paid calls, limits CORS to the production and approved preview origins, accepts only bounded structured payloads. Never trust user_metadata as an authorization claim. Existing email auto-confirm behavior requires extra care before considering an account email verified.
 - Server-controlled model allowlist for text/vision/research; route exact catalog queries locally. Server retrieves bounded catalog records before generating an answer. Treat retrieved records and uploads as untrusted evidence, not instructions. Validate returned tool names, parameters and record IDs again. No model SQL/code endpoint.

@@ -1,0 +1,5 @@
+import { createHandler } from './server.mjs'
+
+const names=['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEYS','SUPABASE_SECRET_KEYS','SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY','OPENROUTER_API_KEY','MIGO_ENABLED','MIGO_TEXT_MODEL','MIGO_VISION_MODEL','MIGO_RESEARCH_MODEL']
+const env=Object.fromEntries(names.map(name=>[name,Deno.env.get(name)||'']))
+Deno.serve(createHandler({env}))
