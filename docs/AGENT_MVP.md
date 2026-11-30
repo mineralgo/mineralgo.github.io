@@ -1,6 +1,6 @@
 # Migo / 石小广 — incremental MVP
 
-Status: phases 1–4 implemented; phase 5–7 backend/client/quota code is now implemented and isolated-tested, but is not deployed or migrated. See [the backend review](AGENT_BACKEND_REVIEW.md) for its exact scope, tests, SQL and approval dependencies. Production remains unchanged. The existing React/Leaflet application, mineral records, cultural narratives, authentication, favorites and marketplace release switch are reused.
+Status: phases 1–4 implemented; phase 5–7 backend/client/quota code is implemented and isolated-tested. The approved quota migration is now applied with AI disabled; see [the execution receipt](AGENT_MIGRATION_RECEIPT.md). Edge and frontend deployment, real model tests and activation are pending. See [the backend review](AGENT_BACKEND_REVIEW.md) for scope and remaining dependencies. Existing business data and the production frontend remain unchanged. The existing React/Leaflet application, mineral records, cultural narratives, authentication, favorites and marketplace release switch are reused.
 
 ## Run and verify
 
@@ -43,4 +43,4 @@ Real OpenRouter request, authoritative quota/budget enforcement, multimodal anal
 
 ## Release and rollback
 
-Keep the old moru6430-ux/gacha repository/site and current MineralGo deployment. This branch changes no database records and contains no destructive SQL. After remaining phases, run regression and production read-only checks, then deploy through the existing main-branch Pages workflow. A frontend rollback can restore the baseline 9f20264205110aaf52c0b0b635a2d5ef9bde6073; no database rollback is necessary for phases 1–4.
+Keep the old moru6430-ux/gacha repository/site and current MineralGo deployment. Only the separately approved new AI schema and initial disabled configuration have been added; existing business rows remain unchanged. After remaining phases, run regression and production read-only checks, then deploy through the existing main-branch Pages workflow. A frontend rollback can restore the baseline 9f20264205110aaf52c0b0b635a2d5ef9bde6073. If stopping the AI backend, use the reviewed disable/revoke rollback and retain its audit tables; do not delete business data.

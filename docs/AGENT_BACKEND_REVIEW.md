@@ -1,6 +1,6 @@
 # Migo backend implementation and database review
 
-Status: implemented and tested locally; **not deployed, not migrated, no real model requests**. Default frontend mode remains Mock. This extends the existing atlas; it does not replace the site or modify its mineral data.
+Status: implemented and tested locally; the user-approved quota migration is now applied, **AI remains disabled, no Edge/frontend deployment or real model requests**. See [the execution receipt](AGENT_MIGRATION_RECEIPT.md). Default frontend mode remains Mock. This extends the existing atlas; it does not replace the site or modify its mineral data.
 
 ## Implemented request path
 
@@ -38,13 +38,13 @@ RLS is enabled and forced on both private tables, with no ordinary-user policies
 
 There is no DELETE, DROP, TRUNCATE, CREATE OR REPLACE, alteration of business columns/policies/triggers, user foreign key/cascade, auth setting change, or modification to the administrator list or publication settings. Existing namespace/object conflicts fail the transaction. Normal runtime UPDATEs affect only the new AI tables. No existing user, mineral, story, favorite or marketplace row is referenced by DML.
 
-No migration has been applied. The SQL intentionally lives in a review folder rather than pretending to be an applied CLI migration. After approval, generate the migration using the installed CLI's documented workflow or apply the exact reviewed content through the approved migration tool; retain its hash and actual execution result. Never silently modify the reviewed SQL during execution.
+The exact SQL was approved and applied through the migration tool as `20261130174532_migo_ai_quota_disabled_by_default`. Its hash and actual execution checks are recorded in the execution receipt. The matching migration file uses the actual database history version; the review copy remains an immutable approval artifact and must not be reapplied. No reviewed SQL was silently changed.
 
 ## Verification and backup gate
 
 The local Node suite has 53 passing checks (including nested SQL checks). PostgreSQL/PGlite checks cover RLS/grants, forged allowlist membership, duplicate IDs, user/global quotas, queued overlapping reservations, UTC reset, owner-bound finalization, unknown/positive costs, non-destructive rollback and unchanged synthetic business rows. PGlite uses one database connection; this is not a production multi-session load test. Handler tests use fake Auth/OpenRouter/RPC responses and do not measure real model accuracy, latency or cost. Browser checks cover default Mock at four sizes and simulated remote mode on phone/desktop.
 
-Production aggregate read-only audit: 114 minerals, one user, two favorites, marketplace disabled, no `atlas_ai` schema. Original ten business-table content fingerprints/counts match the previously recorded baseline. The existing logical snapshot's SHA256 matches its previously verified artifact. Its original validation normalized JSON numeric scale; raw JSON round-tripping can format numeric values differently and is not used as evidence of a database change.
+Pre-migration aggregate read-only audit: 114 minerals, one user, two favorites, marketplace disabled, no `atlas_ai` schema. Original ten business-table content fingerprints/counts match the previously recorded baseline. The existing logical snapshot's SHA256 matches its previously verified artifact. Its original validation normalized JSON numeric scale; raw JSON round-tripping can format numeric values differently and is not used as evidence of a database change. Post-migration checks preserved all eleven existing business tables and their security/structure fingerprints; the new AI schema is present and disabled.
 
 Automatic approval rejected a new complete business-table export because it could copy non-public profiles/favorites. No new full export was performed and the rejection was not bypassed. The permitted alternative is existing verified backup plus aggregate fingerprints. Existing backup coverage excludes later `atlas_settings`, passwords, sessions, identities, storage and a full database/schema restore. Do not claim a fresh full backup or tested disaster recovery. Before executing, review this coverage with the user and confirm the additive-only scope is acceptable; if fuller export is required, obtain explicit authorization for that exact sensitive local copy first.
 
@@ -54,7 +54,7 @@ Immediately before any approved execution: recheck namespace/function-name absen
 
 Rollback first sets AI disabled and revokes the reservation RPC from service_role. Keep the finish RPC available for in-flight reconciliation; retain request/audit tables. Set `MIGO_ENABLED=false`, restore frontend Mock, and if necessary revert the frontend commit. No table/schema drop is part of the rollback. Reenabling after rollback requires reviewing reservations and restoring the exact reservation grant explicitly.
 
-Deploy only after approval of this new SQL and backup scope, secure `OPENROUTER_API_KEY` setup, free-call authorization, reviewed model selection and live tests. Initial configuration remains disabled and allowlists empty even if the schema is installed. Keep gateway JWT verification enabled for the initial deployment and independently verify the user inside the handler. Inspect the project's signing-key compatibility before deploying; do not silently disable gateway verification to fix an authentication error.
+The SQL and documented backup scope have been approved. Deployment still requires secure `OPENROUTER_API_KEY` setup, free-call authorization, reviewed model selection and live tests. Installed configuration remains disabled and allowlists empty. Keep gateway JWT verification enabled for the initial deployment and independently verify the user inside the handler. Inspect the project's signing-key compatibility before deploying; do not silently disable gateway verification to fix an authentication error.
 
 Real model selection/evaluation, live Edge deployment, real quota/RLS checks, physical iOS/Android tests, IP reference artwork, product feedback/statistics UI, consent-based long-term preferences and final production release remain pending. Keep both repositories/sites. No purchase or subscription was made.
 
