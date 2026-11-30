@@ -1,5 +1,6 @@
 import { t as tr } from '../lib/i18n.js'
 import { CATEGORIES } from '../data/categories.js'
+import { useState } from 'react'
 
 export default function CategoryFilter({
   active,
@@ -8,6 +9,7 @@ export default function CategoryFilter({
   showFavorites = false,
   favoritesCount = 0,
 }) {
+  const [mode, setMode] = useState('compact')
   const totalCount = Object.values(counts || {}).reduce((a, b) => a + b, 0)
 
   const Pill = ({ k, label, color, count, icon, accent }) => {
@@ -43,7 +45,14 @@ export default function CategoryFilter({
   }
 
   return (
-    <div className="px-6 py-2 border-b border-ink-700 bg-ink-900/60 flex flex-wrap gap-1.5 overflow-x-auto thin-scroll z-[999]">
+    <section className="mineral-directory border-b border-ink-700 bg-ink-900/60 z-[999]" data-mode={mode}>
+      <div className="directory-heading">
+        <span>{tr('矿物目录')}</span>
+        <button type="button" aria-expanded={mode === 'expanded'} aria-controls="mineral-directory-options" onClick={() => setMode(mode === 'expanded' ? 'collapsed' : 'expanded')}>
+          {mode === 'expanded' ? tr('收起目录') : tr('展开目录')}
+        </button>
+      </div>
+      <div id="mineral-directory-options" className="directory-options thin-scroll px-6 py-2 flex flex-wrap gap-1.5">
       <Pill k="all" label={tr("全部")} count={totalCount} />
       {showFavorites && (
         <Pill
@@ -67,6 +76,7 @@ export default function CategoryFilter({
           count={counts?.[c.key] || 0}
         />
       ))}
-    </div>
+      </div>
+    </section>
   )
 }

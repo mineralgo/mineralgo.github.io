@@ -9,6 +9,8 @@ import { categoryColor, categoryLabel } from '../data/categories.js'
 
 export default function DetailPanel({
   entry,
+  expanded = false,
+  onToggleExpanded,
   marketplaceEnabled,
   onClose,
   favorited,
@@ -29,8 +31,9 @@ export default function DetailPanel({
   const catColor = categoryColor(entry.category)
 
   return (
-    <aside className="absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col">
-      <div className="flex items-start justify-between px-5 py-4 border-b border-ink-700">
+    <aside className="detail-sheet absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col" data-expanded={expanded} aria-label={tr('矿物详情')}>
+      <button type="button" className="detail-sheet-handle" aria-expanded={expanded} onClick={onToggleExpanded}>{expanded ? tr('收起详情') : tr('展开详情')}</button>
+      <div className="detail-panel-header flex items-start justify-between px-5 py-4 border-b border-ink-700">
         <div className="flex-1 min-w-0">
           <div className="text-xs text-stone-500 tracking-widest uppercase flex items-center gap-1.5">
             <span
@@ -86,7 +89,7 @@ export default function DetailPanel({
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto thin-scroll">
+      <div className="detail-scroll min-h-0 flex-1 overflow-y-auto thin-scroll">
         {entry.image && (
           <div className="px-5 pt-5">
             <img

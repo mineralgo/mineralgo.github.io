@@ -1,0 +1,94 @@
+import { useEffect, useRef, useState } from 'react'
+import { AGENT_CONFIG } from '../agent/mock.js'
+import { createAgentProvider } from '../agent/provider.js'
+import { executeTool } from '../agent/tools.js'
+import { validateImage } from '../agent/images.js'
+import { localizeMineral } from '../lib/i18n.js'
+
+const provider = createAgentProvider()
+
+export default function AgentDock({ language, records, toolContext, open, onOpenChange }) {
+  const en = language === 'en'
+  const say = (zh,english) => en ? english : zh
+  const [text,setText] = useState('')
+  const [image,setImage] = useState(null)
+  const [preview,setPreview] = useState(null)
+  const [messages,setMessages] = useState([])
+  const [status,setStatus] = useState('idle')
+  const [error,setError] = useState('')
+  const [busy,setBusy] = useState(false)
+  const [writeBusy,setWriteBusy] = useState(false)
+  const fileInput = useRef(null), log = useRef(null), memory = useRef({}), lock = useRef(false)
+  const alive = useRef(true)
+  useEffect(() => { alive.current=true; return () => {alive.current=false} },[])
+  useEffect(() => { if (!image) {setPreview(null);return} const url=URL.createObjectURL(image);setPreview(url);return()=>URL.revokeObjectURL(url) },[image])
+  useEffect(() => { log.current?.scrollTo({top:log.current.scrollHeight,behavior:'smooth'}) },[messages,busy])
+  useEffect(() => { setMessages([]);memory.current={};setImage(null);setError('') },[toolContext.user?.id])
+
+  async function upload(event) {
+    const file=event.target.files?.[0];event.target.value=''
+    if (!file) return
+    try {await validateImage(file);setImage(file);setError('');onOpenChange(true)} catch(e){setError(e.message);setStatus('failure');onOpenChange(true)}
+  }
+  async function send(event) {
+    event.preventDefault()
+    if (lock.current || (!text.trim()&&!image)) return
+    lock.current=true;setBusy(true);setError('');setStatus('searching');onOpenChange(true)
+    const prompt=text.trim(), hasImage=!!image
+    setText('');setImage(null)
+    const start=performance.now()
+    try {
+      const reply=await provider.reply({text:prompt,image:hasImage,records,previous:memory.current,english:en})
+      if (!alive.current) return
+      if (reply.ids.length) await executeTool({name:'show_on_map',args:{ids:reply.ids}},toolContext)
+      memory.current={ids:reply.ids}
+      setMessages(old=>[...old,{prompt,image:hasImage,...reply,language,latencyMs:Math.round(performance.now()-start)}].slice(-AGENT_CONFIG.maxTurns))
+      setStatus(reply.imagePending?'idle':reply.ids.length?'complete':'idle')
+    } catch {setStatus('failure');setError(say('操作失败，请重试。','The operation failed. Please retry.'))}
+    finally {lock.current=false;setBusy(false)}
+  }
+  async function favorite(message,index) {
+    if (writeBusy) return
+    setWriteBusy(true);setError('')
+    const choice=message.pendingFavorite
+    try {
+      const result=await executeTool({name:'set_favorite',args:choice},toolContext,{...choice,source:'confirmation-button'})
+      if (!result?.ok) {setError(result?.reason==='auth'?say('请先登录，再确认收藏操作。','Sign in before confirming a favorite change.'):say('收藏未保存，请重试。','Favorite was not saved. Please retry.'));return}
+      setMessages(old=>old.map((m,i)=>i===index?{...m,pendingFavorite:null,saved:true}:m))
+    } catch {setError(say('收藏未保存，请重试。','Favorite was not saved. Please retry.'))}
+    finally {setWriteBusy(false)}
+  }
+  const states={idle:say('待机','Ready'),thinking:say('思考','Thinking'),searching:say('检索','Searching'),discovering:say('发现矿物','Discovery'),explaining:say('科普讲解','Explaining'),complete:say('任务完成','Complete'),failure:say('任务失败','Failed')}
+  return <section className="agent-dock" aria-label={say('石小广探索助手','Migo exploration assistant')}>
+    {open && <div id="agent-panel" className="agent-panel">
+      <div className="agent-heading"><div><strong>{say('石小广','Migo')}</strong><span role="status" data-agent-state={status}>{states[status]}</span></div><button type="button" onClick={()=>onOpenChange(false)} aria-label={say('收起对话','Collapse conversation')}>⌄</button></div>
+      <p className="agent-note">{say('交互测试 · 使用现有图鉴检索，不调用付费模型','Interaction test · Existing catalog search, no model calls')}</p>
+      <div ref={log} className="agent-messages thin-scroll" role="log" aria-live="polite" aria-relevant="additions">
+        {!messages.length && <div className="agent-welcome"><p>{say('在地图上找矿物、查故事，或比较已收录的资料。','Find minerals, explore stories or compare catalog records on the map.')}</p><button type="button" onClick={()=>setText(say('帮我找找巴西的紫水晶','Find amethyst in Brazil'))}>{say('试试：巴西的紫水晶','Try: amethyst in Brazil')}</button></div>}
+        {messages.map((message,index)=><article className="agent-exchange" key={index}>
+          <p className="agent-prompt">{message.prompt}{message.image&&say(' [已附照片]',' [Photo attached]')}</p>
+          <p className="agent-reply" lang={message.language}>{message.text}</p>
+          {message.ids.length>0 && <div className="agent-cards">{message.ids.slice(0,8).map(id=>{const raw=records.find(m=>m.id===id);if(!raw)return null;const m=localizeMineral(raw);return <div key={id} className="agent-card">
+            <button type="button" onClick={async()=>{await executeTool({name:'open_mineral',args:{id}},toolContext);onOpenChange(false)}}><strong>{m.name}</strong><span>{m.region}</span></button>
+            {message.comparison&&<p>{m.mineral_type} · {m.color}</p>}
+            {message.culture&&m.stories?.[0]&&<p>{say('文化叙事 / 传说：','Cultural narrative / legend: ')}{m.stories[0].title} — {m.stories[0].content.slice(0,220)}{m.stories[0].content.length>220?'…':''}</p>}
+            <small>{say('来源：矿游图鉴 · 打开查看参考资料','Source: MineralGo catalog · Open for references')}</small>
+          </div>})}{message.ids.length>8&&<p>{say(`其余 ${message.ids.length-8} 条已显示在地图上。`,`${message.ids.length-8} more records are shown on the map.`)}</p>}</div>}
+          {message.needsFavoriteChoice&&<p>{say('找到多条记录，请打开具体图鉴后选择收藏。','Multiple records found. Open a specific record to favorite it.')}</p>}
+          {message.pendingFavorite&&<button className="agent-confirm" type="button" disabled={writeBusy} onClick={()=>favorite(message,index)}>{message.pendingFavorite.value?say('确认添加收藏','Confirm add favorite'):say('确认取消收藏','Confirm remove favorite')}</button>}
+          {message.saved&&<p role="status">{say('收藏设置已保存。','Favorite setting saved.')}</p>}
+        </article>)}
+      </div>
+      <div className="agent-panel-footer"><button type="button" onClick={()=>{setMessages([]);memory.current={};setError('');setStatus('idle')}} disabled={busy}>{say('清空对话','Clear conversation')}</button><span>{say('对话仅保留在本次页面中','Conversation kept only in this page session')}</span></div>
+    </div>}
+    {error&&<p className="agent-error" role="alert">{error}</p>}
+    <form className="agent-composer" onSubmit={send}>
+      <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} hidden />
+      <button type="button" className="agent-upload" onClick={()=>fileInput.current?.click()} disabled={busy} aria-label={say('上传矿物照片','Upload mineral photo')} title="JPEG / PNG / WebP · 5 MB">＋</button>
+      <input aria-label={say('与石小广对话','Talk to Migo')} placeholder={say('今天想挖掘点什么？','What shall we dig up today?')} value={text} onChange={e=>setText(e.target.value)} onFocus={()=>onOpenChange(true)} maxLength={AGENT_CONFIG.maxInputChars} autoComplete="off" enterKeyHint="send" />
+      <button type="submit" disabled={busy||(!text.trim()&&!image)} aria-label={say('发送','Send')}>{busy?'…':say('发送','Send')}</button>
+      {!open&&messages.length>0&&<button type="button" aria-label={say('展开对话','Expand conversation')} onClick={()=>onOpenChange(true)}>⌃</button>}
+    </form>
+    {preview&&<div className="agent-image-preview"><img src={preview} alt={say('待发送矿物照片','Mineral photo to send')} /><span>{say('照片仅在本机预览','Local preview only')}</span><button type="button" onClick={()=>setImage(null)} aria-label={say('移除照片','Remove photo')}>×</button></div>}
+  </section>
+}

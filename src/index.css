@@ -185,3 +185,70 @@ body {
   font-size: 12px;
   letter-spacing: 1px;
 }
+
+.atlas-app { height: var(--app-height, 100dvh); overflow: hidden; }
+.atlas-header { flex-shrink: 0; }
+.atlas-back { left: 60px; max-width: calc(100% - 76px); }
+.directory-heading, .detail-sheet-handle { display: none; }
+.mineral-directory { flex-shrink: 0; }
+.directory-options { overscroll-behavior: contain; }
+.directory-options button { white-space: nowrap; }
+.detail-scroll { overscroll-behavior: contain; }
+
+@media (max-width: 639px) {
+  .atlas-header { padding: 10px 12px; }
+  .atlas-header input { font-size: 16px; }
+  .directory-heading { display: flex; align-items: center; justify-content: space-between; padding: 3px 12px; font-size: 12px; color: #a8a29e; }
+  .directory-heading button { min-height: 32px; padding: 0 8px; color: #f5c97a; }
+  .directory-options { padding: 4px 12px; max-height: 72px; overflow-y: auto; touch-action: pan-y; }
+  .mineral-directory[data-mode='expanded'] .directory-options { max-height: min(25dvh, 180px); }
+  .mineral-directory[data-mode='collapsed'] .directory-options { display: none; }
+  .mineral-search-results { max-height: min(22dvh, 160px); overscroll-behavior: contain; }
+  .detail-sheet { top: auto; bottom: var(--composer-space, 10px); height: 43%; max-height: 43%; border: 1px solid #2f3649; border-radius: 14px 14px 0 0; }
+  .detail-sheet[data-expanded='true'] { height: 72%; max-height: 72%; }
+  .detail-sheet-handle { display: block; flex-shrink: 0; width: 100%; min-height: 28px; font-size: 11px; color: #a8a29e; border-bottom: 1px solid #2f3649; }
+  .detail-panel-header { padding: 8px 12px; }
+  .detail-panel-header h2 { font-size: 20px; line-height: 1.3; }
+  .detail-scroll { touch-action: pan-y; }
+  .detail-sheet footer { padding: 5px 12px; }
+  .leaflet-control-zoom a { width: 36px !important; height: 36px !important; line-height: 36px !important; }
+  .leaflet-bottom { bottom: var(--composer-space, 0px); }
+}
+
+/* Migo uses a small map overlay; no mascot artwork is invented. */
+:root { --composer-space: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.agent-dock { position: absolute; z-index: 1100; bottom: max(12px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); width: min(540px, calc(100% - 28px)); font-size: 14px; }
+.agent-composer { display:flex; align-items:center; gap:6px; min-height:48px; padding:5px 7px; background:#141b2bf5; border:1px solid #3c4554; border-radius:15px; box-shadow:0 3px 18px #0005; }
+.agent-composer input { min-width:0; flex:1; background:transparent; outline:none; color:#e7e5e4; font-size:16px; }
+.agent-composer input::placeholder { color:#879184; }
+.agent-dock button { min-height:36px; border-radius:9px; padding:4px 8px; color:#e6bf7c; }
+.agent-dock button:focus-visible,.agent-composer:focus-within { outline:2px solid #b7c4a4; outline-offset:2px; }
+.agent-dock button:disabled { opacity:.45; cursor:default; }
+.agent-upload { font-size:23px; }
+.agent-panel { overflow:hidden; margin-bottom:8px; background:#111827f5; border:1px solid #384150; border-radius:15px; box-shadow:0 6px 24px #0006; }
+.agent-heading { display:flex; align-items:center; justify-content:space-between; padding:6px 12px 0; }
+.agent-heading strong { color:#dce2d4; font-weight:500; }
+.agent-heading span { margin-left:10px; color:#a3ad9b; font-size:12px; }
+.agent-note { font-size:12px; color:#929ba7; padding:0 12px 8px; }
+.agent-messages { overflow-y:auto; max-height:min(36dvh,330px); padding:0 12px 8px; overscroll-behavior:contain; touch-action:pan-y; }
+.agent-welcome { color:#c4c8ce; padding:8px 0; }
+.agent-welcome button { margin-top:8px; border:1px solid #394350; }
+.agent-exchange { border-top:1px solid #323a49; padding:10px 0; overflow-wrap:anywhere; }
+.agent-prompt { color:#b4c3a7; margin-bottom:8px; }
+.agent-reply { color:#d3d6da; line-height:1.65; white-space:pre-wrap; }
+.agent-cards { display:grid; gap:7px; margin-top:10px; }
+.agent-card { padding:8px; border:1px solid #384150; border-radius:9px; background:#18202d; }
+.agent-card>button { text-align:left; width:100%; padding:0; }
+.agent-card strong,.agent-card span { display:block; font-weight:400; }
+.agent-card span,.agent-card small { color:#a8b0b8; font-size:12px; }
+.agent-card p { margin:5px 0; color:#c6cbd0; line-height:1.6; }
+.agent-confirm { border:1px solid #86724e; margin-top:8px; }
+.agent-panel-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 8px 3px; font-size:11px; color:#939ba5; }
+.agent-panel-footer button { font-size:12px; }
+.agent-error { background:#302227; color:#fecaca; padding:8px 12px; border-radius:10px; margin-bottom:8px; }
+.agent-image-preview { display:flex; align-items:center; gap:10px; padding:8px; background:#18202d; border:1px solid #394350; border-radius:10px; }
+.agent-image-preview img { width:44px; height:44px; object-fit:cover; }
+.agent-image-preview span { flex:1; color:#a8b0b8; font-size:12px; }
+@media(min-width:640px){ .leaflet-bottom { bottom:var(--composer-space); } .detail-sheet { padding-bottom:65px; } }
+@media(max-width:639px){ .agent-messages {max-height:min(24dvh,210px);} .agent-note {font-size:11px;} .agent-panel-footer span {max-width:58%;} }
+@media(max-height:500px){ .atlas-header {padding-top:4px;padding-bottom:4px;} .directory-options {max-height:36px;} .agent-messages {max-height:20dvh;} .agent-note {display:none;} }
