@@ -1,3 +1,4 @@
+import {track} from '../analytics/runtime.js'
 import { useEffect, useMemo } from 'react'
 import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet'
 import L from 'leaflet'
@@ -55,13 +56,35 @@ function ResizeMap() {
   return null
 }
 
+
+function MapAnalytics({count}){
+ const map=useMap()
+ useEffect(()=>{
+  let intent=0,last=0
+  const note=e=>{if(e.type==='wheel'||(e.type==='touchstart'&&e.touches?.length>1)||(e.type==='keydown'&&['+','-','='].includes(e.key))||e.target?.closest?.('.leaflet-control-zoom'))intent=Date.now()}
+  const record=action=>{if(Date.now()-last<1200)return;last=Date.now();track('map_explore',{action,count:Math.min(count,10000)})}
+  const drag=()=>record('drag'),zoom=()=>{if(Date.now()-intent<3000){record('zoom');intent=0}}
+  const container=map.getContainer()
+  for(const event of ['wheel','touchstart','keydown','click'])container.addEventListener(event,note,{capture:true,passive:true})
+  map.on('dragend',drag);map.on('zoomend',zoom)
+  return()=>{for(const event of ['wheel','touchstart','keydown','click'])container.removeEventListener(event,note,true);map.off('dragend',drag);map.off('zoomend',zoom)}
+ },[map,count])
+ return null
+}
 function AgentMapCommand({ command, entries }) {
   const map=useMap()
   useEffect(()=>{
     if (!command) return
     const points=entries.filter(m=>command.ids.includes(m.id)).map(m=>m.coordinates).filter(c=>Array.isArray(c)&&c.length===2&&c.every(Number.isFinite))
     if (!points.length) return
-    map.flyToBounds(points,{maxZoom:5,paddingTopLeft:[40,50],paddingBottomRight:[40,100],duration:0.8})
+    const frame=requestAnimationFrame(()=>{
+      const container=map.getContainer().getBoundingClientRect()
+      const dock=document.querySelector('.agent-dock')?.getBoundingClientRect()
+      const obscured=dock?Math.max(0,container.bottom-dock.top):80
+      const bottom=Math.min(Math.max(80,obscured+12),Math.max(16,map.getSize().y-48))
+      map.flyToBounds(points,{maxZoom:5,paddingTopLeft:[40,12],paddingBottomRight:[40,bottom],duration:0.8})
+    })
+    return ()=>cancelAnimationFrame(frame)
   },[command,map])
   return null
 }
@@ -169,6 +192,7 @@ export default function MapView({
         className="atlas-basemap-tile"
       />
       <ResizeMap />
+      <MapAnalytics count={entries.length}/>
       <AgentMapCommand command={mapCommand} entries={entries} />
 
       {showContinents && (

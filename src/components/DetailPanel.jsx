@@ -1,3 +1,5 @@
+import {useEffect,useRef} from 'react'
+import {track} from '../analytics/runtime.js'
 import { t as tr } from '../lib/i18n.js'
 import LegalStatusCard from './LegalStatusCard.jsx'
 import { themeLabel, themeEmoji } from '../data/themes.js'
@@ -26,12 +28,20 @@ export default function DetailPanel({
   canCart,
   onOpenSeller,
 }) {
+  const panel=useRef(null)
+  useEffect(()=>{
+    if(!entry||typeof IntersectionObserver==='undefined')return
+    const targets=panel.current?.querySelectorAll('[data-mineral-story]')||[]
+    const observer=new IntersectionObserver(items=>{if(items.some(item=>item.isIntersecting)){track('myth_view',{mineral_id:entry.id,source:'detail'});observer.disconnect()}},{threshold:0.1})
+    targets.forEach(target=>observer.observe(target))
+    return()=>observer.disconnect()
+  },[entry?.id])
   if (!entry) return null
 
   const catColor = categoryColor(entry.category)
 
   return (
-    <aside className="detail-sheet absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col" data-expanded={expanded} aria-label={tr('矿物详情')}>
+    <aside ref={panel} className="detail-sheet absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col" data-expanded={expanded} aria-label={tr('矿物详情')}>
       <button type="button" className="detail-sheet-handle" aria-expanded={expanded} onClick={onToggleExpanded}>{expanded ? tr('收起详情') : tr('展开详情')}</button>
       <div className="detail-panel-header flex items-start justify-between px-5 py-4 border-b border-ink-700">
         <div className="flex-1 min-w-0">
@@ -121,7 +131,7 @@ export default function DetailPanel({
 
         <div className="px-5 py-5 space-y-5">
           {entry.stories?.map((story, idx) => (
-            <article key={idx} className="space-y-2">
+            <article data-mineral-story key={idx} className="space-y-2">
               <div className="flex items-baseline gap-2">
                 <span className="text-[10px] tracking-widest text-amber-glow/70 uppercase">
                   {story.culture}

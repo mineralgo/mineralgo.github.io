@@ -19,6 +19,7 @@ function fixture(options={}){
     if(url.endsWith('/auth/v1/user'))return Response.json(options.user||{id:uid,role:'authenticated',is_anonymous:false},{status:options.authStatus||200})
     if(url.endsWith('/models'))return Response.json({data:[options.model||model]})
     if(url.includes('/rest/v1/minerals?'))return Response.json(records)
+    if(url.endsWith('/rpc/analytics_agent_span')){if(options.telemetryFail)throw Error('fixture audit outage');return Response.json(true)}
     if(url.endsWith('/rpc/migo_reserve'))return Response.json(options.reserve||{duplicate:false},{status:options.reserveStatus||200})
     if(url.endsWith('/rpc/migo_finish'))return Response.json(options.finish??true)
     if(url.endsWith('/chat/completions')){
@@ -53,3 +54,16 @@ test('unexpected positive cost is audited and response is stopped',async()=>{con
 test('image validation blocks URLs, SVG, spoofed MIME and excessive dimensions',()=>{for(const image of [{url:'https://attacker.invalid/photo'},{mime:'image/svg+xml',base64:'PHN2Zz4='},{mime:'image/png',base64:'PHN2Zz4='}])assert.throws(()=>validateImageData(image));const bytes=new Uint8Array(33);bytes.set([137,80,78,71,13,10,26,10]);bytes.set([73,72,68,82],12);new DataView(bytes.buffer).setUint32(16,20000);new DataView(bytes.buffer).setUint32(20,20000);assert.throws(()=>validateImageData({mime:'image/png',base64:Buffer.from(bytes).toString('base64')}))})
 test('vision response always adds uncertainty and does not assert catalog locality as specimen origin',async()=>{const bytes=new Uint8Array(33);bytes.set([137,80,78,71,13,10,26,10]);bytes.set([73,72,68,82],12);new DataView(bytes.buffer).setUint32(16,1);new DataView(bytes.buffer).setUint32(20,1);const f=fixture({reply:{...reply,observations:['可见紫色晶体'],candidates:[{name:'紫水晶（候选）',reason:'颜色相近，须结合硬度测试'}]}});const r=await f.request({...input,kind:'vision',image:{mime:'image/png',base64:Buffer.from(bytes).toString('base64')}});assert.equal(r.status,200);assert.match((await r.json()).text,/照片分析具有不确定性/);assert.ok(Array.isArray(modelCalls(f)[0].body.messages.at(-1).content))})
 test('audit storage failure does not silently deliver an unaccounted success',async()=>{const f=fixture({finish:false});assert.equal((await f.request()).status,503);assert.equal(modelCalls(f).length,1)})
+
+test('optional server telemetry logs tool outcomes without raw text and cannot fail the AI task',async()=>{
+ const f=fixture({env:{MIGO_ANALYTICS_ENABLED:'true'},telemetryFail:true,messages:[{tool_calls:[{id:'search',type:'function',function:{name:'search_minerals',arguments:'{"query":"巴西紫水晶"}'}}]}]})
+ assert.equal((await f.request()).status,200)
+ await new Promise(resolve=>setImmediate(resolve))
+ const logs=f.calls.filter(c=>c.url.endsWith('/analytics_agent_span'));assert.equal(logs.length,1);assert.equal(logs[0].body.p_tool,'search_minerals');assert.equal(logs[0].body.p_outcome,'succeeded')
+ assert.ok(!JSON.stringify(logs[0].body).includes('巴西'));assert.equal(modelCalls(f).length,2)
+})
+test('failed model tool parameters produce bounded failed-tool and error metadata',async()=>{
+ const f=fixture({env:{MIGO_ANALYTICS_ENABLED:'true'},messages:[{tool_calls:[{id:'search',type:'function',function:{name:'search_minerals',arguments:'{"query":"a","sql":"private"}'}}]}]})
+ assert.equal((await f.request()).status,400);await new Promise(resolve=>setImmediate(resolve))
+ const logs=f.calls.filter(c=>c.url.endsWith('/analytics_agent_span'));assert.equal(logs.length,2);assert.equal(logs[0].body.p_kind,'tool');assert.equal(logs[0].body.p_outcome,'failed');assert.ok(!JSON.stringify(logs.map(c=>c.body)).includes('private'));assert.equal(modelCalls(f).length,1)
+})

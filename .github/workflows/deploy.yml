@@ -37,6 +37,7 @@ jobs:
       - run: npm run build
         env:
           VITE_MIGO_MODE: remote
+          VITE_ANALYTICS_ENABLED: "true"
 
       - uses: actions/upload-pages-artifact@v4
         with:

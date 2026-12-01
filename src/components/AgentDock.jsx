@@ -1,3 +1,5 @@
+import {track,tracker,analyticsEnabled} from '../analytics/runtime.js'
+import {safeError} from '../analytics/schema.js'
 import { useEffect, useRef, useState } from 'react'
 import { AGENT_CONFIG } from '../agent/mock.js'
 import { createAgentProvider } from '../agent/provider.js'
@@ -32,6 +34,11 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
   useEffect(() => { log.current?.scrollTo({top:log.current.scrollHeight,behavior:'smooth'}) },[messages,busy])
   useEffect(() => { generation.current++;requestAbort.current?.abort();remoteProvider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id])
 
+  async function observedTool(call,context,consent=null,interactionId=null){
+    const turn=generation.current,user=activeUser.current
+    try{const result=await executeTool(call,context,consent);if(interactionId&&turn===generation.current&&user===activeUser.current)track('agent_tool',{interaction_id:interactionId,tool:call.name,ok:result?.ok!==false});return result}
+    catch(error){if(interactionId&&turn===generation.current&&user===activeUser.current)track('agent_tool',{interaction_id:interactionId,tool:call.name,ok:false});throw error}
+  }
   async function upload(event) {
     const file=event.target.files?.[0];event.target.value=''
     if (!file) return
@@ -45,16 +52,21 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
     const prompt=text.trim(), photo=image, hasImage=!!image, turn=++generation.current, userId=activeUser.current
     const abort=new AbortController();requestAbort.current=abort
     setText('');setImage(null)
-    const start=performance.now()
+    const start=performance.now(),interactionId=globalThis.crypto?.randomUUID?.()
+    let resultRoute=provider.mode==='mock'?'mock':'remote',remoteRequestId
+    track('agent_submit',{interaction_id:interactionId,has_image:hasImage})
     try {
       const reply=await provider.reply({text:prompt,image:photo,records,previous:memory.current,english:en,history:messages,signal:abort.signal})
       if (!alive.current||turn!==generation.current||userId!==activeUser.current) return
-      if (reply.ids.length) await executeTool({name:'show_on_map',args:{ids:reply.ids}},toolContext)
-      for(const action of reply.actions||[])await executeTool(action,toolContext)
+      resultRoute=reply.cacheHit?'cache':reply.provider==='local'?'local':reply.provider==='openrouter'?'remote':'mock'
+      remoteRequestId=reply.requestId
+      if (reply.ids.length) await observedTool({name:'show_on_map',args:{ids:reply.ids}},toolContext,null,interactionId)
+      for(const action of reply.actions||[])await observedTool(action,toolContext,null,interactionId)
+      track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:true,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:'NONE'})
       memory.current={ids:reply.ids}
-      setMessages(old=>[...old,{prompt,image:hasImage,...reply,language,latencyMs:Math.round(performance.now()-start)}].slice(-AGENT_CONFIG.maxTurns))
+      setMessages(old=>[...old,{prompt,image:hasImage,...reply,analyticsInteractionId:interactionId,language,latencyMs:Math.round(performance.now()-start)}].slice(-AGENT_CONFIG.maxTurns))
       setStatus(reply.imagePending?'idle':reply.ids.length?'complete':'idle')
-    } catch(error) {if(alive.current&&turn===generation.current){setStatus('failure');setError(provider.mode==='remote'?agentErrorText(error,en):say('操作失败，请重试。','The operation failed. Please retry.'));setText(prompt);setImage(photo)}}
+    } catch(error) {if(alive.current&&turn===generation.current){track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:false,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:safeError(error.code)});setStatus('failure');setError(provider.mode==='remote'?agentErrorText(error,en):say('操作失败，请重试。','The operation failed. Please retry.'));setText(prompt);setImage(photo)}}
     finally {if(turn===generation.current){lock.current=false;setBusy(false)}}
   }
   async function favorite(message,index) {
@@ -63,7 +75,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
     writeLock.current=true;setWriteBusy(true);setError('')
     const choice=message.pendingFavorite
     try {
-      const result=await executeTool({name:'set_favorite',args:choice},toolContext,{...choice,source:'confirmation-button'})
+      const result=await observedTool({name:'set_favorite',args:choice},toolContext,{...choice,source:'confirmation-button'},message.analyticsInteractionId)
       if(!alive.current||current!==generation.current||user!==activeUser.current)return
       if (!result?.ok) {setError(result?.reason==='auth'?say('请先登录，再确认收藏操作。','Sign in before confirming a favorite change.'):say('收藏未保存，请重试。','Favorite was not saved. Please retry.'));return}
       setMessages(old=>old.map((m,i)=>i===index?{...m,pendingFavorite:null,saved:true}:m))
@@ -82,13 +94,14 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
           <p className="agent-reply" lang={message.language}>{message.text}</p>
           {(message.provider==='local'||message.cacheHit)&&<small className="text-stone-400">{message.cacheHit?say('本次使用缓存，未调用模型','Cached reply; no model call'):say('本地图鉴查询，未消耗 AI 额度','Local catalog query; no AI allowance used')}</small>}
           {message.ids.length>0 && <div className="agent-cards">{message.ids.slice(0,8).map(id=>{const raw=records.find(m=>m.id===id);if(!raw)return null;const m=localizeMineral(raw);return <div key={id} className="agent-card">
-            <button type="button" onClick={async()=>{await executeTool({name:'open_mineral',args:{id}},toolContext);onOpenChange(false)}}><strong>{m.name}</strong><span>{m.region}</span></button>
+            <button type="button" onClick={async()=>{await observedTool({name:'open_mineral',args:{id}},toolContext,null,message.analyticsInteractionId);onOpenChange(false)}}><strong>{m.name}</strong><span>{m.region}</span></button>
             {message.comparison&&<p>{m.mineral_type} · {m.color}</p>}
             {message.culture&&m.stories?.[0]&&<p>{say('文化叙事 / 传说：','Cultural narrative / legend: ')}{m.stories[0].title} — {m.stories[0].content.slice(0,220)}{m.stories[0].content.length>220?'…':''}</p>}
             <small>{say('来源：矿游图鉴 · 打开查看参考资料','Source: MineralGo catalog · Open for references')}</small>
           </div>})}{message.ids.length>8&&<p>{say(`其余 ${message.ids.length-8} 条已显示在地图上。`,`${message.ids.length-8} more records are shown on the map.`)}</p>}</div>}
           {message.needsFavoriteChoice&&<p>{say('找到多条记录，请打开具体图鉴后选择收藏。','Multiple records found. Open a specific record to favorite it.')}</p>}
           {message.pendingFavorite&&<button className="agent-confirm" type="button" disabled={writeBusy} onClick={()=>favorite(message,index)}>{message.pendingFavorite.value?say('确认添加收藏','Confirm add favorite'):say('确认取消收藏','Confirm remove favorite')}</button>}
+          {analyticsEnabled&&tracker.allowed()&&message.analyticsInteractionId&&<div className="agent-feedback"><span>{say('这次任务完成了吗？','Did this complete your task?')}</span>{[true,false].map(value=><button type="button" key={String(value)} disabled={message.taskFeedback!==undefined} onClick={()=>{if(track('agent_task_feedback',{interaction_id:message.analyticsInteractionId,completed:value})){setMessages(old=>old.map((m,i)=>i===index?{...m,taskFeedback:value}:m));tracker.flush()}}}>{value?say('完成了','Yes'):say('没完成','No')}</button>)}</div>}
           {message.saved&&<p role="status">{say('收藏设置已保存。','Favorite setting saved.')}</p>}
         </article>)}
       </div>

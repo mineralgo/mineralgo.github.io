@@ -45,7 +45,7 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
     if(!env.OPENROUTER_API_KEY||!publishable||!secret||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url))return answer({error:'BACKEND_NOT_CONFIGURED'},503)
     const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),25000)
     const started=clock(), usage={rounds:0,promptTokens:0,completionTokens:0,cost:0,costAnomaly:false}
-    let reservation=null,userId=null,attempts=0,complete=false,backendFailure=false
+    let reservation=null,userId=null,attempts=0,complete=false,backendFailure=false,activeTool=null,activeToolStarted=0
     async function jsonFetch(endpoint,options={},maximum=1024*1024){
       const response=await fetcher(endpoint,{...options,signal:abort.signal,redirect:'error'})
       if(!response.ok){await response.body?.cancel();fail('UPSTREAM_UNAVAILABLE',502)}
@@ -60,6 +60,11 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
         fail(code,['AI_DISABLED','NOT_ALLOWED'].includes(code)?403:code==='REQUEST_CONFLICT'?409:code==='QUOTA_UNAVAILABLE'?503:429)
       }
       return result
+    }
+    function span(kind,tool,outcome,errorCode=null,duration=0){
+      if(env.MIGO_ANALYTICS_ENABLED!=='true'||!reservation||!userId)return
+      const job=rpc('analytics_agent_span',{p_request_id:reservation,p_user_id:userId,p_kind:kind,p_tool:tool,p_outcome:outcome,p_error_code:errorCode,p_duration_ms:Math.min(120000,Math.max(0,Math.round(duration)))},AbortSignal.timeout(1000)).catch(()=>{})
+      globalThis.EdgeRuntime?.waitUntil?.(job)
     }
     try{
       if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))fail('CONTENT_TYPE',415)
@@ -107,8 +112,10 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
         if(message.tool_calls.length>2)fail('TOOL_LIMIT',502)
         messages.push({role:'assistant',content:message.content||null,tool_calls:message.tool_calls})
         for(const call of message.tool_calls){
+          activeTool=['search_minerals','get_mineral_record'].includes(call.function?.name)?call.function.name:null;activeToolStarted=clock()
           if(typeof call.id!=='string'||call.id.length>200||call.type!=='function'||!['search_minerals','get_mineral_record'].includes(call.function?.name)||typeof call.function?.arguments!=='string'||call.function.arguments.length>2000)fail('INVALID_TOOL',502)
           let args;try{args=JSON.parse(call.function.arguments)}catch{fail('INVALID_TOOL',502)}
+          const toolStarted=clock()
           let found
           if(call.function.name==='search_minerals'){
             fields(args,['query']);if(typeof args.query!=='string'||!args.query.trim()||args.query.length>1000)fail('INVALID_TOOL',502)
@@ -117,6 +124,8 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
             fields(args,['id']);if(typeof args.id!=='string')fail('INVALID_TOOL',502)
             found=records.filter(m=>m.id===args.id).slice(0,1)
           }
+          span('tool',call.function.name,found.length?'succeeded':'empty',null,clock()-toolStarted)
+          activeTool=null
           found.forEach(m=>allowedIds.add(m.id))
           messages.push({role:'tool',tool_call_id:call.id,content:JSON.stringify(found.map(evidence)).slice(0,14000)})
         }
@@ -131,6 +140,8 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
       reservation=null
       return answer({...reply,usage:{model,promptTokens:usage.promptTokens,completionTokens:usage.completionTokens,costUsd:usage.cost,providerCalls:usage.rounds},requestId:input.requestId})
     }catch(error){
+      if(activeTool)span('tool',activeTool,'failed',error instanceof AgentError?error.code:'BACKEND_UNAVAILABLE',clock()-activeToolStarted)
+      span('error',null,'failed',error instanceof AgentError&&/^[A-Z_]{1,64}$/.test(error.code)?error.code:abort.signal.aborted?'REQUEST_TIMEOUT':'BACKEND_UNAVAILABLE',clock()-started)
       if(reservation&&!backendFailure){
         const uncertain=attempts>usage.rounds||usage.cost===null||complete
         try{await rpc('migo_finish',{p_request_id:reservation,p_user_id:userId,p_status:uncertain?'uncertain':'failed',p_prompt_tokens:attempts>usage.rounds?null:usage.promptTokens,p_completion_tokens:attempts>usage.rounds?null:usage.completionTokens,p_actual_cost_usd:attempts>usage.rounds?null:usage.cost,p_latency_ms:Math.max(0,Math.round(clock()-started)),p_provider_calls:attempts},AbortSignal.timeout(2000))}catch{/* Keep reservation; never release an uncertain request or log secrets. */}

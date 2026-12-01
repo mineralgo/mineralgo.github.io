@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react'
+import {track} from '../analytics/runtime.js'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { useAuth } from './useAuth.jsx'
 
 export function useFavorites() {
   const { user } = useAuth()
+  const activeUser=useRef(user?.id);activeUser.current=user?.id
   const [ids, setIds] = useState(() => new Set())
   const [loading, setLoading] = useState(true)
 
@@ -67,6 +69,7 @@ export function useFavorites() {
         console.warn('[favorites] toggle failed', error.message)
         return { ok: false, reason: error.message }
       }
+      if(activeUser.current===user.id)track('favorite',{mineral_id:mineralId,value:!has})
       return { ok: true, favorited: !has }
     },
     [user, ids],
