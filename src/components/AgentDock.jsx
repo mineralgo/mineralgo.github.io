@@ -30,7 +30,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
   useEffect(() => { alive.current=true; return () => {alive.current=false;generation.current++;requestAbort.current?.abort()} },[])
   useEffect(() => { if (!image) {setPreview(null);return} const url=URL.createObjectURL(image);setPreview(url);return()=>URL.revokeObjectURL(url) },[image])
   useEffect(() => { log.current?.scrollTo({top:log.current.scrollHeight,behavior:'smooth'}) },[messages,busy])
-  useEffect(() => { generation.current++;requestAbort.current?.abort();remoteProvider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id,provider.mode])
+  useEffect(() => { generation.current++;requestAbort.current?.abort();remoteProvider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id])
 
   async function upload(event) {
     const file=event.target.files?.[0];event.target.value=''

@@ -1,5 +1,7 @@
 # Migo / 石小广 — incremental MVP
 
+For current activation and rollout state, see [the authorized owner-only free trial](AI_OWNER_TRIAL.md); the preparation notes below are historical where they describe disabled/unconfigured status.
+
 Status: phases 1–4 implemented; phase 5–7 backend/client/quota code is implemented and isolated-tested. The approved quota migration is now applied with AI disabled; see [the execution receipt](AGENT_MIGRATION_RECEIPT.md). Edge and frontend deployment, real model tests and activation are pending. See [the backend review](AGENT_BACKEND_REVIEW.md) for scope and remaining dependencies. Existing business data and the production frontend remain unchanged. The existing React/Leaflet application, mineral records, cultural narratives, authentication, favorites and marketplace release switch are reused.
 
 ## Run and verify

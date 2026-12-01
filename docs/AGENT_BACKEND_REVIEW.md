@@ -1,5 +1,7 @@
 # Migo backend implementation and database review
 
+For the later user-authorized JWT compatibility change and owner-only trial activation, see [current trial status](AI_OWNER_TRIAL.md). The original migration/backup scope described below remains unchanged.
+
 Status: implemented and tested locally; the user-approved quota migration is now applied, **AI remains disabled, no Edge/frontend deployment or real model requests**. See [the execution receipt](AGENT_MIGRATION_RECEIPT.md). Default frontend mode remains Mock. This extends the existing atlas; it does not replace the site or modify its mineral data.
 
 ## Implemented request path

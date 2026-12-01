@@ -1,5 +1,7 @@
 # Free-only trial preparation: deployed backend, activation blocked
 
+Historical snapshot, superseded by the user's explicit JWT and owner-trial approvals. See [current owner trial status](AI_OWNER_TRIAL.md). Rejected actions below were not retried until the user gave the corresponding specific authorization.
+
 ## Verified work
 
 - The user configured `OPENROUTER_API_KEY` in Supabase Secrets and authorized economical continuation. No private key was read into the agent, local files, repository or frontend.
