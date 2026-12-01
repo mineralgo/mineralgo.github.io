@@ -111,3 +111,12 @@ test('blocked browser storage degrades to stable in-memory identifiers after con
  const c=client({storage:broken,sessionStorage:broken});c.tracker.setConsent(true);c.tracker.track('page_view');await c.tracker.flush();assert.equal(c.sent.length,1);assert.equal(c.sent[0].body.events.length,2)
  c.tracker.track('page_view');await c.tracker.flush();assert.equal(c.sent[0].body.visitorId,c.sent[1].body.visitorId);assert.equal(c.sent[0].body.sessionId,c.sent[1].body.sessionId)
 })
+
+test('test-account exclusion includes linked anonymous activity within 30 minutes without swallowing other users or times',()=>{
+ const make=(minute,{test=false,user=null,visitor='shared'}={})=>({name:'page_view',props:{},received_at:'2026-11-01T'+minute+':00Z',is_test:test,user_id:user,visitor_key:visitor,session_key:'s',utm:{source:'direct'}})
+ const snapshot={events:[make('01:01',{test:true,user:uid}),make('00:59'),make('01:20'),make('02:10'),make('01:10',{user:'another-real-user'}),make('01:00',{visitor:'another-device'})],registrations:[],ai:[],spans:[]}
+ const r=buildReport(snapshot,{from:'2026-11-01',to:'2026-11-02'},Date.parse('2026-12-01T12:00:00Z'))
+ assert.equal(r.coverage.events,3);assert.equal(r.quality.linkedAnonymousExcluded,2);assert.equal(r.users.visitors,2)
+ const included=buildReport(snapshot,{from:'2026-11-01',to:'2026-11-02',includeTest:true},Date.parse('2026-12-01T12:00:00Z'))
+ assert.equal(included.coverage.events,6);assert.equal(included.quality.linkedAnonymousExcluded,0)
+})

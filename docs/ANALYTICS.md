@@ -26,3 +26,5 @@ The MVP refuses reports exceeding its 20,000-row-per-kind safe bound instead of 
 ## Verification
 
 npm test runs isolated logic, proxy and PGlite permission/accounting tests. The optional scripts/check-analytics-browser.mjs uses an existing local Playwright/Edge installation and intercepts all remote calls; fixture percentages are not real product metrics. Internal production audit evidence and private Secrets files stay outside the public release.
+
+Test filtering also excludes anonymous events sharing a known test visitor ID within 30 minutes of a test event. Other authenticated accounts, other visitor IDs and anonymous times outside that window remain separate. This is a conservative reporting rule, not a claim to identify natural people; raw rows are preserved.
