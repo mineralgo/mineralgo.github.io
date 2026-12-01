@@ -1,5 +1,7 @@
+import {track} from './analytics/runtime.js'
+import AnalyticsPrivacy from './components/AnalyticsPrivacy.jsx'
 import { t as tr } from './lib/i18n.js'
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { readLanguage, setLanguage, localizeMineral } from './lib/i18n.js'
 import { useSiteSettings } from './hooks/useSiteSettings.js'
 import AdminPanel from './components/AdminPanel.jsx'
@@ -58,6 +60,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [selectedId, setSelectedId] = useState(null)
+  const [selectionSource,setSelectionSource]=useState('other')
   const [detailExpanded, setDetailExpanded] = useState(false)
   const [selectedContinent, setSelectedContinent] = useState(null)
   const [authOpen, setAuthOpen] = useState(false)
@@ -139,9 +142,12 @@ export default function App() {
     agentIds,
   ])
 
+  useEffect(()=>{if(!query.trim())return;const timer=setTimeout(()=>track('search',{length_bucket:query.trim().length<=5?'1-5':query.trim().length<=20?'6-20':'21+',result_count:Math.min(filtered.length,10000)}),600);return()=>clearTimeout(timer)},[query,filtered.length])
+  useEffect(()=>{if(selectedId)track('mineral_view',{mineral_id:selectedId,source:selectionSource})},[selectedId,selectionSource])
   const selected = minerals.find((m) => m.id === selectedId) || null
 
   function handlePickContinent(id) {
+    track('map_explore',{action:'continent',count:Math.min(continentCounts[id]||0,10000)})
     setAgentIds(null)
     setSelectedContinent(id)
     setSelectedId(null)
@@ -160,7 +166,8 @@ export default function App() {
   // 从时间线 / 用户主页里点矿物：确保它一定出现在地图上。
   // 清掉搜索 / 分类筛选，并切到它所属大洲——否则在别的大洲 / 筛选态下
   // 这颗矿物不在 entries 里，标记不渲染、FlyTo 也不触发（空地图 bug）。
-  function focusMineral(id) {
+  function focusMineral(id,source='other') {
+    setSelectionSource(source)
     const m = minerals.find((x) => x.id === id)
     setSelectedId(id)
     setDetailExpanded(false)
@@ -189,7 +196,7 @@ export default function App() {
             value={query}
             onChange={value => {setAgentIds(null);setQuery(value)}}
             results={filtered}
-            onSelect={focusMineral}
+            onSelect={id=>focusMineral(id,'search')}
             visibleResults={query.trim().length > 0}
           />
         </div>
@@ -200,7 +207,7 @@ export default function App() {
           <span className="ml-1 text-stone-600">{source === 'supabase' ? tr("· 云端") : tr("· 本地")}</span>
         </div>
         <button
-          onClick={() => setTimelineOpen(true)}
+          onClick={() => {track('myth_view',{source:'timeline'});setTimelineOpen(true)}}
           className="text-stone-300 hover:text-amber-glow transition-colors"
           aria-label={tr("时间线")}
           title={tr("矿物时间线")}
@@ -213,7 +220,7 @@ export default function App() {
           </svg>
         </button>
         <button
-          onClick={() => setThemesOpen(true)}
+          onClick={() => {track('myth_view',{source:'themes'});setThemesOpen(true)}}
           className="text-stone-300 hover:text-amber-glow transition-colors"
           aria-label={tr("意象浏览")}
           title={tr("按神话意象浏览")}
@@ -229,6 +236,8 @@ export default function App() {
         {site.isAdmin && (
           <button onClick={() => setAdminOpen(true)} className="rounded-full border border-ink-700 px-3 py-1.5 text-sm text-amber-glow">{tr("管理")}</button>
         )}
+        {site.isAdmin && <a href="#/admin/analytics" className="text-xs text-stone-300 hover:text-amber-glow">{language==='en'?'Analytics':'数据后台'}</a>}
+        <AnalyticsPrivacy language={language}/>
         <UserMenu
           marketplaceEnabled={marketplaceEnabled}
           onSignInClick={() => setAuthOpen(true)}
@@ -266,7 +275,7 @@ export default function App() {
       {viewMode !== 'world' && (
         <CategoryFilter
           active={category}
-          onChange={value => {setAgentIds(null);setCategory(value)}}
+          onChange={value => {track('filter',{kind:value==='favorites'?'favorites':'category'});setAgentIds(null);setCategory(value)}}
           counts={counts}
           showFavorites={!!user}
           favoritesCount={favoriteIds.size}
@@ -281,7 +290,7 @@ export default function App() {
           mapCommand={mapCommand}
           language={language}
           selectedId={selectedId}
-          onSelect={id => {setAgentOpen(false);setDetailExpanded(false);setSelectedId(id)}}
+          onSelect={id => {setSelectionSource('map');setAgentOpen(false);setDetailExpanded(false);setSelectedId(id)}}
           favoriteIds={favoriteIds}
           viewMode={viewMode}
           selectedContinent={selectedContinent}
@@ -325,8 +334,8 @@ export default function App() {
       <AgentDock language={language} records={originalMinerals} remoteEnabled={site.isAdmin} open={agentOpen} onOpenChange={value => {setAgentOpen(value);if(value)setSelectedId(null)}} toolContext={{
         records:originalMinerals, user, favoriteIds, toggleFavorite:toggle,
         search:text => retrieve(originalMinerals,text),
-        openMineral:focusMineral,
-        showOnMap:ids => {setSelectedId(null);setSelectedContinent(null);setQuery('');setCategory('all');setAgentIds(ids);setMapCommand({ids,nonce:Date.now()})},
+        openMineral:id=>focusMineral(id,'agent'),
+        showOnMap:ids => {track('map_explore',{action:'agent',count:Math.min(ids.length,10000)});setSelectedId(null);setSelectedContinent(null);setQuery('');setCategory('all');setAgentIds(ids);setMapCommand({ids,nonce:Date.now()})},
       }} />
 
       {adminOpen && <AdminPanel site={site} onClose={() => setAdminOpen(false)} />}
