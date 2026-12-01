@@ -10,6 +10,8 @@ const SUPABASE_KEY =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
   'sb_publishable_ev32698PirTFiNJQWRVq0g_GcwmLfZT'
 
+export const publicApi = Object.freeze({url:SUPABASE_URL,publishableKey:SUPABASE_KEY})
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
     persistSession: true,

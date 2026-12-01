@@ -30,7 +30,7 @@ export default function SearchBar({ value, onChange, results, onSelect, visibleR
       </div>
 
       {showDropdown && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-ink-800 border border-ink-700 rounded-md shadow-2xl max-h-72 overflow-y-auto thin-scroll z-[1100]">
+        <div className="mineral-search-results absolute top-full left-0 right-0 mt-2 bg-ink-800 border border-ink-700 rounded-md shadow-2xl max-h-72 overflow-y-auto thin-scroll z-[1100]">
           {results.map((r) => (
             <button
               key={r.id}

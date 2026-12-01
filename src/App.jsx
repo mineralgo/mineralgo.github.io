@@ -8,6 +8,9 @@ import SearchBar from './components/SearchBar.jsx'
 import DetailPanel from './components/DetailPanel.jsx'
 import CategoryFilter from './components/CategoryFilter.jsx'
 import UserMenu from './components/UserMenu.jsx'
+import AgentDock from './components/AgentDock.jsx'
+import { useAppViewport } from './hooks/useAppViewport.js'
+import { retrieve } from './agent/catalog.js'
 import { useMinerals } from './hooks/useMinerals.js'
 import { useFavorites } from './hooks/useFavorites.jsx'
 import { useCart } from './hooks/useCart.js'
@@ -28,6 +31,10 @@ const ThemesModal = lazy(() => import('./components/ThemesModal.jsx'))
 const UserProfileModal = lazy(() => import('./components/UserProfileModal.jsx'))
 
 export default function App() {
+  useAppViewport()
+  const [agentOpen, setAgentOpen] = useState(false)
+  const [agentIds, setAgentIds] = useState(null)
+  const [mapCommand, setMapCommand] = useState(null)
   const [language, setCurrentLanguage] = useState(readLanguage)
   const { minerals: originalMinerals, source } = useMinerals()
   const minerals = useMemo(() => originalMinerals.map(localizeMineral), [originalMinerals, language])
@@ -51,6 +58,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [selectedId, setSelectedId] = useState(null)
+  const [detailExpanded, setDetailExpanded] = useState(false)
   const [selectedContinent, setSelectedContinent] = useState(null)
   const [authOpen, setAuthOpen] = useState(false)
   const [sellOpen, setSellOpen] = useState(false)
@@ -89,7 +97,7 @@ export default function App() {
     [minerals],
   )
 
-  const hasFilter = !!query.trim() || category !== 'all'
+  const hasFilter = !!query.trim() || category !== 'all' || !!agentIds
   // 世界视图 = 没选大洲、没搜、没分类筛选。其他情况都是「展开看点」。
   const viewMode =
     !selectedContinent && !hasFilter ? 'world' : 'continent'
@@ -98,6 +106,7 @@ export default function App() {
     if (viewMode === 'world') return []
     const q = query.trim().toLowerCase()
     return minerals.filter((m) => {
+      if (agentIds) return agentIds.includes(m.id)
       // 大洲过滤（只在选中大洲、且没用搜索 / 分类时启用，否则全局搜）
       if (selectedContinent && !hasFilter) {
         if (!getContinents(m.coordinates, m.continent).includes(selectedContinent))
@@ -127,11 +136,13 @@ export default function App() {
     favoriteIds,
     selectedContinent,
     hasFilter,
+    agentIds,
   ])
 
   const selected = minerals.find((m) => m.id === selectedId) || null
 
   function handlePickContinent(id) {
+    setAgentIds(null)
     setSelectedContinent(id)
     setSelectedId(null)
     setQuery('')
@@ -139,6 +150,7 @@ export default function App() {
   }
 
   function handleReturnToWorld() {
+    setAgentIds(null)
     setSelectedContinent(null)
     setSelectedId(null)
     setQuery('')
@@ -151,7 +163,10 @@ export default function App() {
   function focusMineral(id) {
     const m = minerals.find((x) => x.id === id)
     setSelectedId(id)
+    setDetailExpanded(false)
     if (!m) return
+    setAgentIds(null)
+    setAgentOpen(false)
     if (query) setQuery('')
     if (category !== 'all') setCategory('all')
     const cs = getContinents(m.coordinates, m.continent)
@@ -163,8 +178,8 @@ export default function App() {
     : null
 
   return (
-    <div className="h-full w-full flex flex-col bg-ink-950 text-stone-200">
-      <header className="px-3 py-4 border-b border-ink-700 flex flex-wrap items-center gap-2 sm:px-6 sm:gap-6 bg-ink-900/80 backdrop-blur z-[1000]">
+    <div className="atlas-app h-full w-full flex flex-col bg-ink-950 text-stone-200">
+      <header className="atlas-header px-3 py-4 border-b border-ink-700 flex flex-wrap items-center gap-2 sm:px-6 sm:gap-6 bg-ink-900/80 backdrop-blur z-[1000]">
         <div className="flex flex-col">
           <h1 className="text-xl tracking-wide text-amber-glow font-serif">{tr("矿游")}</h1>
           <p className="text-xs text-stone-500 tracking-widest" lang={language === 'en' ? 'zh-CN' : 'en'}>{language === 'en' ? '矿游' : 'MineralGo'}</p>
@@ -172,9 +187,9 @@ export default function App() {
         <div className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:flex-1 sm:max-w-xl">
           <SearchBar
             value={query}
-            onChange={setQuery}
+            onChange={value => {setAgentIds(null);setQuery(value)}}
             results={filtered}
-            onSelect={(id) => setSelectedId(id)}
+            onSelect={focusMineral}
             visibleResults={query.trim().length > 0}
           />
         </div>
@@ -251,7 +266,7 @@ export default function App() {
       {viewMode !== 'world' && (
         <CategoryFilter
           active={category}
-          onChange={setCategory}
+          onChange={value => {setAgentIds(null);setCategory(value)}}
           counts={counts}
           showFavorites={!!user}
           favoritesCount={favoriteIds.size}
@@ -262,9 +277,11 @@ export default function App() {
       <main className="min-h-0 flex-1 relative">
         <MapView
           entries={filtered}
+          detailExpanded={detailExpanded}
+          mapCommand={mapCommand}
           language={language}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={id => {setAgentOpen(false);setDetailExpanded(false);setSelectedId(id)}}
           favoriteIds={favoriteIds}
           viewMode={viewMode}
           selectedContinent={selectedContinent}
@@ -275,7 +292,7 @@ export default function App() {
         {viewMode !== 'world' && (
           <button
             onClick={handleReturnToWorld}
-            className="absolute top-4 left-4 z-[1000] flex items-center gap-2 px-3 py-2 rounded-full bg-ink-900/85 border border-ink-700 backdrop-blur text-stone-200 hover:bg-ink-800 transition-colors shadow-lg"
+            className="atlas-back absolute top-4 z-[1000] flex items-center gap-2 px-3 py-2 rounded-full bg-ink-900/85 border border-ink-700 backdrop-blur text-stone-200 hover:bg-ink-800 transition-colors shadow-lg"
           >
             <span className="text-sm">←</span>
             <span className="text-xs tracking-wide">
@@ -286,6 +303,8 @@ export default function App() {
 
         <DetailPanel
           entry={selected}
+          expanded={detailExpanded}
+          onToggleExpanded={() => setDetailExpanded(value => !value)}
           marketplaceEnabled={marketplaceEnabled}
           onClose={() => setSelectedId(null)}
           favorited={selected ? favoriteIds.has(selected.id) : false}
@@ -302,6 +321,13 @@ export default function App() {
           onOpenSeller={(sid) => setProfileUserId(sid)}
         />
       </main>
+
+      <AgentDock language={language} records={originalMinerals} remoteEnabled={site.isAdmin} open={agentOpen} onOpenChange={value => {setAgentOpen(value);if(value)setSelectedId(null)}} toolContext={{
+        records:originalMinerals, user, favoriteIds, toggleFavorite:toggle,
+        search:text => retrieve(originalMinerals,text),
+        openMineral:focusMineral,
+        showOnMap:ids => {setSelectedId(null);setSelectedContinent(null);setQuery('');setCategory('all');setAgentIds(ids);setMapCommand({ids,nonce:Date.now()})},
+      }} />
 
       {adminOpen && <AdminPanel site={site} onClose={() => setAdminOpen(false)} />}
 

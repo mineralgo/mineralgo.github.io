@@ -1,5 +1,10 @@
 import english from '../data/english.json'
 
+const interfaceEnglish = {
+  '矿物目录':'Mineral directory', '展开目录':'Expand directory', '收起目录':'Collapse directory',
+  '矿物详情':'Mineral details', '展开详情':'Expand details', '收起详情':'Collapse details',
+}
+
 export function readLanguage() {
   try {
     return localStorage.getItem('atlas-language') === 'en' ? 'en' : 'zh-CN'
@@ -23,7 +28,7 @@ export function setLanguage(next) {
 
 export function t(text, values = []) {
   if (typeof text !== 'string') return text
-  const translated = language === 'en' ? english[text] || text : text
+  const translated = language === 'en' ? interfaceEnglish[text] || english[text] || text : text
   return translated.replace(/\{(\d+)\}/g, (match, index) => values[index] ?? match)
 }
 

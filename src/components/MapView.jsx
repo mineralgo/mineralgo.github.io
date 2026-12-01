@@ -27,12 +27,42 @@ function buildIcon(color, selected, favorited) {
   })
 }
 
-function FlyTo({ coordinates }) {
+function FlyTo({ coordinates, detailExpanded }) {
   const map = useMap()
   useEffect(() => {
     if (!coordinates) return
-    map.flyTo(coordinates, Math.max(map.getZoom(), 5), { duration: 1.2 })
-  }, [coordinates, map])
+    const frame = requestAnimationFrame(() => {
+      const mobile = window.matchMedia('(max-width: 639px)').matches
+      const sheet = document.querySelector('.detail-sheet')
+      const bottom = mobile && sheet ? map.getContainer().getBoundingClientRect().bottom - sheet.getBoundingClientRect().top : 80
+      map.flyToBounds([coordinates, coordinates], {
+        maxZoom: Math.max(map.getZoom(), 5), duration: 1.2,
+        paddingTopLeft: [16, 16], paddingBottomRight: mobile ? [16, Math.max(bottom, 80)] : [sheet ? 436 : 16, 80],
+      })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [coordinates, detailExpanded, map])
+  return null
+}
+
+function ResizeMap() {
+  const map = useMap()
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }))
+    observer.observe(map.getContainer())
+    return () => observer.disconnect()
+  }, [map])
+  return null
+}
+
+function AgentMapCommand({ command, entries }) {
+  const map=useMap()
+  useEffect(()=>{
+    if (!command) return
+    const points=entries.filter(m=>command.ids.includes(m.id)).map(m=>m.coordinates).filter(c=>Array.isArray(c)&&c.length===2&&c.every(Number.isFinite))
+    if (!points.length) return
+    map.flyToBounds(points,{maxZoom:5,paddingTopLeft:[40,50],paddingBottomRight:[40,100],duration:0.8})
+  },[command,map])
   return null
 }
 
@@ -62,6 +92,8 @@ function ViewTransition({ viewMode, continentId, dynamicBounds }) {
 
 export default function MapView({
   entries,
+  detailExpanded,
+  mapCommand,
   language,
   selectedId,
   onSelect,
@@ -136,6 +168,8 @@ export default function MapView({
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         className="atlas-basemap-tile"
       />
+      <ResizeMap />
+      <AgentMapCommand command={mapCommand} entries={entries} />
 
       {showContinents && (
         <ContinentLayer language={language} counts={continentCounts} onPick={onPickContinent} />
@@ -159,7 +193,7 @@ export default function MapView({
         dynamicBounds={dynamicBounds}
       />
       {selected && Array.isArray(selected.coordinates) && (
-        <FlyTo coordinates={selected.coordinates} />
+        <FlyTo coordinates={selected.coordinates} detailExpanded={detailExpanded} />
       )}
     </MapContainer>
   )
