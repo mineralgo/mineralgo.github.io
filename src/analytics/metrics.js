@@ -7,7 +7,10 @@ export function validateRange({from,to,channel='all',includeTest=false}={},today
 }
 export function buildReport(snapshot,options,now=Date.now()){
  const {from,to,channel,includeTest}=validateRange(options,day(now)),start=stamp(from),end=stamp(to)+DAY,today=stamp(day(now))
- const keep=e=>includeTest||!e.is_test,all=(snapshot.events||[]).filter(keep),inRange=e=>Date.parse(e.received_at)>=start&&Date.parse(e.received_at)<end
+ const sourceEvents=snapshot.events||[],testVisits=new Map()
+ for(const e of sourceEvents.filter(e=>e.is_test)){if(!testVisits.has(e.visitor_key))testVisits.set(e.visitor_key,[]);testVisits.get(e.visitor_key).push(Date.parse(e.received_at))}
+ const isTestEvent=e=>e.is_test||(!e.user_id&&(testVisits.get(e.visitor_key)||[]).some(at=>Math.abs(at-Date.parse(e.received_at))<=1800000))
+ const keep=e=>includeTest||!e.is_test,all=sourceEvents.filter(e=>includeTest||!isTestEvent(e)),inRange=e=>Date.parse(e.received_at)>=start&&Date.parse(e.received_at)<end
  const attributed=e=>channel==='all'||e.utm?.source===channel
  const events=all.filter(e=>inRange(e)&&attributed(e)),userChannels=new Set(all.filter(attributed).map(e=>e.user_id).filter(Boolean))
  const users=(snapshot.registrations||[]).filter(keep).filter(u=>channel==='all'||userChannels.has(u.id))
@@ -64,7 +67,7 @@ export function buildReport(snapshot,options,now=Date.now()){
    clientResponseSuccessRate:ratio(results.filter(e=>e.props.ok).length,results.length),cacheHitRate:ratio(routes.cache,routes.cache+routes.remote),routes,
    serverTools:spans.filter(s=>s.kind==='tool').reduce((o,s)=>{const k=s.tool+':'+s.outcome;o[k]=(o[k]||0)+1;return o},{}),
    clientTools:events.filter(e=>e.name==='agent_tool').reduce((o,e)=>{const k=e.props.tool+':'+(e.props.ok?'succeeded':'failed');o[k]=(o[k]||0)+1;return o},{}),errors:errorCounts},
-  quality:{testExcluded:!includeTest,rawTextCollected:false,registrationAttribution:'consented browser linkage; incomplete across devices',limits:'No fingerprinting; blockers, consent refusal, network loss and unknown bots cause incomplete observation.'}
+  quality:{testExcluded:!includeTest,linkedAnonymousExcluded:includeTest?0:sourceEvents.filter(e=>!e.is_test&&!e.user_id&&isTestEvent(e)&&inRange(e)&&attributed(e)).length,rawTextCollected:false,registrationAttribution:'consented browser linkage; incomplete across devices',limits:'No fingerprinting; blockers, consent refusal, network loss and unknown bots cause incomplete observation.'}
  }
 }
 export function reportCSV(report){
