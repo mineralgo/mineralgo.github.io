@@ -39,6 +39,7 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
     const answer=(value,status=200)=>new Response(JSON.stringify(value),{status,headers})
     if(origin!==ORIGIN)return answer({error:'ORIGIN_DENIED'},403)
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers})
+    if(request.method==='GET'&&new URL(request.url).pathname.endsWith('/health'))return answer({keyPresent:!!env.OPENROUTER_API_KEY,backendKeysPresent:!!(publishable&&secret),runtimeReady:env.MIGO_ENABLED==='true',freeOnly:true})
     if(request.method!=='POST')return answer({error:'METHOD_NOT_ALLOWED'},405)
     if(env.MIGO_ENABLED!=='true')return answer({error:'AI_DISABLED'},503)
     if(!env.OPENROUTER_API_KEY||!publishable||!secret||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url))return answer({error:'BACKEND_NOT_CONFIGURED'},503)
@@ -77,7 +78,8 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
       if(reserved?.duplicate)fail('REQUEST_ALREADY_USED',409)
       reservation=input.requestId
       const catalog=await jsonFetch(`${API}/models`,{},6000000)
-      validateModel(catalog.data?.find(m=>m.id===model),input.kind)
+      const modelInfo=catalog.data?.find(m=>m.id===model)
+      validateModel(modelInfo,input.kind)
       // Read using the user's token: the service key never reads business tables.
       const raw=await jsonFetch(`${url}/rest/v1/minerals?select=id,name,name_en,region,region_en,coordinates,continent,category,mineral_type,color,stories,sources,themes&limit=500`,{headers:{apikey:publishable,Authorization:token}},4000000)
       if(!Array.isArray(raw)||raw.length>500)fail('CATALOG_UNAVAILABLE',503)
@@ -92,7 +94,7 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
       const messages=[{role:'system',content:system},...input.history,{role:'user',content:current}]
       async function modelCall(withTools){
         attempts++
-        const result=await jsonFetch(`${API}/chat/completions`,{method:'POST',headers:{Authorization:`Bearer ${env.OPENROUTER_API_KEY}`,'Content-Type':'application/json','HTTP-Referer':ORIGIN,'X-Title':'MineralGo Migo'},body:JSON.stringify({model,messages,max_tokens:MAX_OUTPUT,temperature:0.2,stream:false,provider:{allow_fallbacks:false,require_parameters:true,max_price:{prompt:0,completion:0,request:0,image:0}},...(withTools?{tools:functions,tool_choice:'auto',parallel_tool_calls:false}:{response_format:{type:'json_schema',json_schema:{name:'mineralgo_reply',strict:true,schema:REPLY_SCHEMA}}})})},128000)
+        const result=await jsonFetch(`${API}/chat/completions`,{method:'POST',headers:{Authorization:`Bearer ${env.OPENROUTER_API_KEY}`,'Content-Type':'application/json','HTTP-Referer':ORIGIN,'X-Title':'MineralGo Migo'},body:JSON.stringify({model,messages,max_tokens:MAX_OUTPUT,temperature:0.2,stream:false,provider:{allow_fallbacks:false,require_parameters:true,max_price:{prompt:0,completion:0,request:0,image:0}},...(modelInfo.supported_parameters.includes('reasoning')&&!modelInfo.reasoning?.mandatory?{reasoning:{enabled:false}}:{}),...(withTools?{tools:functions,tool_choice:'auto',...(modelInfo.supported_parameters.includes('parallel_tool_calls')?{parallel_tool_calls:false}:{})}:{response_format:{type:'json_schema',json_schema:{name:'mineralgo_reply',strict:true,schema:REPLY_SCHEMA}}})})},128000)
         addUsage(usage,result.usage)
         if(result.model&&result.model!==model)fail('MODEL_MISMATCH',502)
         if(usage.costAnomaly)fail('COST_ANOMALY',502)

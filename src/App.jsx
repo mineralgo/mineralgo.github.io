@@ -322,7 +322,7 @@ export default function App() {
         />
       </main>
 
-      <AgentDock language={language} records={originalMinerals} open={agentOpen} onOpenChange={value => {setAgentOpen(value);if(value)setSelectedId(null)}} toolContext={{
+      <AgentDock language={language} records={originalMinerals} remoteEnabled={site.isAdmin} open={agentOpen} onOpenChange={value => {setAgentOpen(value);if(value)setSelectedId(null)}} toolContext={{
         records:originalMinerals, user, favoriteIds, toggleFavorite:toggle,
         search:text => retrieve(originalMinerals,text),
         openMineral:focusMineral,

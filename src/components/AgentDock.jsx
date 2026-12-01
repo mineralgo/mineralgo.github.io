@@ -7,9 +7,11 @@ import { executeTool } from '../agent/tools.js'
 import { validateImage } from '../agent/images.js'
 import { localizeMineral } from '../lib/i18n.js'
 
-const provider = createAgentProvider({mode:import.meta.env.VITE_MIGO_MODE==='remote'?'remote':'mock',remote:createRemoteProvider({endpoint:`${publicApi.url}/functions/v1/migo-agent`,publishableKey:publicApi.publishableKey,getSession:()=>supabase.auth.getSession()})})
+const mockProvider = createAgentProvider()
+const remoteProvider = createAgentProvider({mode:'remote',remote:createRemoteProvider({endpoint:`${publicApi.url}/functions/v1/migo-agent`,publishableKey:publicApi.publishableKey,getSession:()=>supabase.auth.getSession()})})
 
-export default function AgentDock({ language, records, toolContext, open, onOpenChange }) {
+export default function AgentDock({ language, records, toolContext, open, onOpenChange, remoteEnabled=false }) {
+  const provider=import.meta.env.VITE_MIGO_MODE==='remote'&&remoteEnabled?remoteProvider:mockProvider
   const en = language === 'en'
   const say = (zh,english) => en ? english : zh
   const [text,setText] = useState('')
@@ -28,7 +30,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
   useEffect(() => { alive.current=true; return () => {alive.current=false;generation.current++;requestAbort.current?.abort()} },[])
   useEffect(() => { if (!image) {setPreview(null);return} const url=URL.createObjectURL(image);setPreview(url);return()=>URL.revokeObjectURL(url) },[image])
   useEffect(() => { log.current?.scrollTo({top:log.current.scrollHeight,behavior:'smooth'}) },[messages,busy])
-  useEffect(() => { generation.current++;requestAbort.current?.abort();provider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id])
+  useEffect(() => { generation.current++;requestAbort.current?.abort();remoteProvider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id,provider.mode])
 
   async function upload(event) {
     const file=event.target.files?.[0];event.target.value=''
@@ -72,7 +74,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
   return <section className="agent-dock" aria-label={say('石小广探索助手','Migo exploration assistant')}>
     {open && <div id="agent-panel" className="agent-panel">
       <div className="agent-heading"><div><strong>{say('石小广','Migo')}</strong><span role="status" data-agent-state={status}>{states[status]}</span></div><button type="button" onClick={()=>onOpenChange(false)} aria-label={say('收起对话','Collapse conversation')}>⌄</button></div>
-      <p className="agent-note">{provider.mode==='mock'?say('交互测试 · 使用现有图鉴检索，不调用付费模型','Interaction test · Existing catalog search, no model calls'):say('AI 分析 · 需登录 · 每天最多 5 次 · 照片发送至模型分析','AI analysis · Sign-in required · Up to 5 requests/day · Photos sent for model analysis')}</p>
+      <p className="agent-note">{provider.mode==='mock'?say('图鉴助手 · 本地检索，不调用模型','Catalog assistant · Local search, no model calls'):say('AI 试用 · 仅管理员 · 每天最多 5 次 · 照片发送至模型分析','AI trial · Admin only · Up to 5 requests/day · Photos sent for model analysis')}</p>
       <div ref={log} className="agent-messages thin-scroll" role="log" aria-live="polite" aria-relevant="additions">
         {!messages.length && <div className="agent-welcome"><p>{say('在地图上找矿物、查故事，或比较已收录的资料。','Find minerals, explore stories or compare catalog records on the map.')}</p><button type="button" onClick={()=>setText(say('帮我找找巴西的紫水晶','Find amethyst in Brazil'))}>{say('试试：巴西的紫水晶','Try: amethyst in Brazil')}</button></div>}
         {messages.map((message,index)=><article className="agent-exchange" key={index}>
