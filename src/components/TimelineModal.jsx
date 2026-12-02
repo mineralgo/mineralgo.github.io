@@ -1,9 +1,11 @@
+import {historyEra} from '../lib/mapGeometry.mjs'
 import { t as tr } from '../lib/i18n.js'
 import { useEffect, useMemo, useRef } from 'react'
 import { categoryColor } from '../data/categories.js'
 
 // 把"年份"分段成几个文化时代——线性年份会被远古挤压，分段更易读
 const ERAS = [
+  {id:'prehistory',label:'史前',sublabel:'Prehistory',range:[-Infinity,-3500]},
   { id: 'ancient',    label: '上古',   sublabel: 'Antiquity',     range: [-3500, -500] },
   { id: 'classical',  label: '古典',   sublabel: 'Classical',     range: [-500, 500] },
   { id: 'medieval',   label: '中世纪', sublabel: 'Medieval',      range: [500, 1500] },
@@ -12,12 +14,7 @@ const ERAS = [
   { id: 'modern',     label: '现代',   sublabel: 'Modern',        range: [1950, 2026] },
 ]
 
-function eraOf(year) {
-  for (const e of ERAS) {
-    if (year >= e.range[0] && year < e.range[1]) return e
-  }
-  return ERAS[ERAS.length - 1]
-}
+function eraOf(year) { return ERAS.find(e=>e.id===historyEra(year))||null }
 
 function formatYear(y) {
   if (y < 0) return tr("公元前 {0}", [Math.abs(y)])
@@ -42,7 +39,7 @@ export default function TimelineModal({ open, onClose, minerals, onSelectMineral
     minerals.forEach((m) => {
       if (m.earliest_year == null) return
       const era = eraOf(m.earliest_year)
-      const bucket = buckets.find((b) => b.era.id === era.id)
+      const bucket = buckets.find((b) => b.era.id === era?.id)
       if (bucket) bucket.items.push(m)
     })
     buckets.forEach((b) => b.items.sort((a, b2) => a.earliest_year - b2.earliest_year))
@@ -99,7 +96,7 @@ export default function TimelineModal({ open, onClose, minerals, onSelectMineral
                 <div className="sticky top-0 px-5 py-3 bg-ink-900/95 border-b border-ink-800 backdrop-blur z-10">
                   <div className="text-amber-glow text-base font-serif">{tr(era.label)}</div>
                   <div className="text-[10px] text-stone-500 tracking-widest mt-0.5">
-                    {era.sublabel} · {formatYear(era.range[0])} – {formatYear(era.range[1])}
+                    {era.sublabel} · {era.id==='prehistory'?tr("公元前3500年以前"):<>{formatYear(era.range[0])} – {formatYear(era.range[1])}</>}
                   </div>
                   <div className="text-[10px] text-stone-600 mt-1">{items.length}{tr("条")}</div>
                 </div>

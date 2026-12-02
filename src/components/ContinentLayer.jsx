@@ -18,7 +18,7 @@ function buildBadge(continent, count, language) {
   })
 }
 
-export default function ContinentLayer({ counts, onPick, language }) {
+export default function ContinentLayer({ counts, onPick, language, worldOffset=0 }) {
   const icons = useMemo(() => {
     return CONTINENTS.map((c) => ({
       continent: c,
@@ -32,7 +32,7 @@ export default function ContinentLayer({ counts, onPick, language }) {
       {icons.map(({ continent, icon }) => (
         <Marker
           key={continent.id}
-          position={continent.center}
+          position={[continent.center[0],continent.center[1]+worldOffset]}
           icon={icon}
           eventHandlers={{ click: () => onPick(continent.id) }}
         />

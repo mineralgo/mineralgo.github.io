@@ -1,5 +1,7 @@
+import {t as tr} from '../lib/i18n.js'
 import {track} from '../analytics/runtime.js'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState, Fragment } from 'react'
+import {nearestLongitude,visibleWorlds,tightPoints} from '../lib/mapGeometry.mjs'
 import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { categoryColor } from '../data/categories.js'
@@ -36,7 +38,8 @@ function FlyTo({ coordinates, detailExpanded }) {
       const mobile = window.matchMedia('(max-width: 639px)').matches
       const sheet = document.querySelector('.detail-sheet')
       const bottom = mobile && sheet ? map.getContainer().getBoundingClientRect().bottom - sheet.getBoundingClientRect().top : 80
-      map.flyToBounds([coordinates, coordinates], {
+      const point=[coordinates[0],nearestLongitude(coordinates[1],map.getCenter().lng)]
+      map.flyToBounds([point, point], {
         maxZoom: Math.max(map.getZoom(), 5), duration: 1.2,
         paddingTopLeft: [16, 16], paddingBottomRight: mobile ? [16, Math.max(bottom, 80)] : [sheet ? 436 : 16, 80],
       })
@@ -82,7 +85,7 @@ function AgentMapCommand({ command, entries }) {
       const dock=document.querySelector('.agent-dock')?.getBoundingClientRect()
       const obscured=dock?Math.max(0,container.bottom-dock.top):80
       const bottom=Math.min(Math.max(80,obscured+12),Math.max(16,map.getSize().y-48))
-      map.flyToBounds(points,{maxZoom:5,paddingTopLeft:[40,12],paddingBottomRight:[40,bottom],duration:0.8})
+      map.flyToBounds(tightPoints(points,map.getCenter().lng),{maxZoom:5,paddingTopLeft:[40,12],paddingBottomRight:[40,bottom],duration:0.8})
     })
     return ()=>cancelAnimationFrame(frame)
   },[command,map])
@@ -93,24 +96,34 @@ function AgentMapCommand({ command, entries }) {
 // continent 模式优先用「实际矿物的外接框」(dynamicBounds)，
 // 没有的话退回到 continents.js 里写死的 bounds——这样像大溪地这种
 // 在 oceania 框外的远岛也能被纳入视野。
-function ViewTransition({ viewMode, continentId, dynamicBounds }) {
-  const map = useMap()
-  useEffect(() => {
-    if (viewMode === 'continent' && continentId) {
-      const bounds =
-        dynamicBounds || (CONTINENT_MAP[continentId] && CONTINENT_MAP[continentId].bounds)
-      if (bounds) {
-        map.flyToBounds(bounds, {
-          duration: 1.6,
-          easeLinearity: 0.25,
-          padding: [40, 40],
-        })
-      }
-    } else if (viewMode === 'world') {
-      map.flyTo([20, 30], 2, { duration: 1.6, easeLinearity: 0.25 })
-    }
-  }, [viewMode, continentId, dynamicBounds, map])
-  return null
+function ViewTransition({viewMode,continentId,dynamicBounds}){
+ const map=useMap()
+ const bounds=dynamicBounds||(CONTINENT_MAP[continentId]?.bounds?L.latLngBounds(CONTINENT_MAP[continentId].bounds):null)
+ const signature=bounds?[bounds.getSouth(),bounds.getWest(),bounds.getNorth(),bounds.getEast()].join(','):''
+ useEffect(()=>{
+  if(viewMode==='continent'&&continentId&&signature){
+   const [south,west,north,east]=signature.split(',').map(Number),shift=360*Math.round((map.getCenter().lng-(west+east)/2)/360)
+   map.flyToBounds([[south,west+shift],[north,east+shift]],{duration:.8,padding:[40,40]})
+  }else if(viewMode==='world')map.flyTo([20,nearestLongitude(30,map.getCenter().lng)],2,{duration:.8})
+ },[viewMode,continentId,signature,map])
+ return null
+}
+function BaseTiles(){
+ const ref=useRef(null),failed=useRef(new Set()),[errors,setErrors]=useState(0)
+ const events=useMemo(()=>({tileerror:e=>{failed.current.add([e.coords.x,e.coords.y,e.coords.z].join(':'));setErrors(failed.current.size)},tileload:e=>{failed.current.delete([e.coords.x,e.coords.y,e.coords.z].join(':'));setErrors(failed.current.size)}}),[])
+ return <><TileLayer ref={ref} className="atlas-basemap-tile" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" keepBuffer={3} updateWhenIdle={false} updateInterval={120} updateWhenZooming={false} noWrap={false} eventHandlers={events}/>
+ {errors>0&&<div className="map-tile-status" role="status">{tr('部分底图暂未加载')} · {errors}<button onClick={e=>{e.stopPropagation();failed.current.clear();setErrors(0);ref.current?.redraw()}}>{tr('重试')}</button></div>}</>
+}
+function WorldLayers({entries,icons,showContinents,language,continentCounts,onPickContinent,onSelect}){
+ const map=useMap(),[worlds,setWorlds]=useState(()=>visibleWorlds(map.getBounds().getWest(),map.getBounds().getEast(),map.getCenter().lng)),worldKey=useRef(worlds.join(','))
+ useEffect(()=>{
+  let frame=0
+  const update=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;const next=visibleWorlds(map.getBounds().getWest(),map.getBounds().getEast(),map.getCenter().lng);if(worldKey.current!==next.join(',')){worldKey.current=next.join(',');setWorlds(next)}})}
+  map.on('move',update);map.on('zoomend',update)
+  if(import.meta.env.DEV)window.__mineralgoPreviewMap=map
+  return()=>{cancelAnimationFrame(frame);map.off('move',update);map.off('zoomend',update);if(window.__mineralgoPreviewMap===map)delete window.__mineralgoPreviewMap}
+ },[map])
+ return <>{worlds.map(world=><Fragment key={world}>{showContinents?<ContinentLayer language={language} counts={continentCounts} onPick={onPickContinent} worldOffset={world*360}/>:entries.map(entry=><Marker key={entry.id} position={[entry.coordinates[0],entry.coordinates[1]+world*360]} icon={icons(entry)} eventHandlers={{click:()=>onSelect(entry.id)}}/>)}</Fragment>)}</>
 }
 
 export default function MapView({
@@ -128,19 +141,14 @@ export default function MapView({
 }) {
   const selected = entries.find((e) => e.id === selectedId)
 
-  const icons = useMemo(() => {
-    const cache = new Map()
-    return (entry) => {
-      const isSelected = entry.id === selectedId
-      const isFavorited = favoriteIds?.has(entry.id) || false
-      const color = entry.marker_color || categoryColor(entry.category)
-      const key = color + (isSelected ? ':sel' : '') + (isFavorited ? ':fav' : '')
-      if (!cache.has(key)) {
-        cache.set(key, buildIcon(color, isSelected, isFavorited))
-      }
-      return cache.get(key)
-    }
-  }, [selectedId, favoriteIds])
+  const iconCache=useRef(new Map())
+  const icons=entry=>{
+   const selected=entry.id===selectedId,favorited=favoriteIds?.has(entry.id)||false
+   const candidate=entry.marker_color||categoryColor(entry.category),color=/^#[a-f0-9]{3}([a-f0-9]{3})?$/i.test(candidate)?candidate:'#a7b69c'
+   const key=[color,selected,favorited].join(':')
+   if(!iconCache.current.has(key))iconCache.current.set(key,buildIcon(color,selected,favorited))
+   return iconCache.current.get(key)
+  }
 
   const showContinents = viewMode === 'world'
   const showMarkers = !showContinents
@@ -167,14 +175,7 @@ export default function MapView({
     if (viewMode !== 'continent' || !selectedContinent || validEntries.length === 0) {
       return null
     }
-    const coords = validEntries.map((e) => e.coordinates)
-    const lngs = coords.map(([, lng]) => lng)
-    const span = Math.max(...lngs) - Math.min(...lngs)
-    const shifted =
-      span > 180
-        ? coords.map(([lat, lng]) => [lat, lng < 0 ? lng + 360 : lng])
-        : coords
-    return L.latLngBounds(shifted).pad(0.25)
+    return L.latLngBounds(tightPoints(validEntries.map(e=>e.coordinates),0)).pad(0.25)
   }, [viewMode, selectedContinent, validEntries])
 
   return (
@@ -183,42 +184,21 @@ export default function MapView({
       zoom={2}
       minZoom={2}
       maxZoom={8}
-      worldCopyJump
+      worldCopyJump={false}
+      fadeAnimation={false}
       className="h-full w-full"
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        className="atlas-basemap-tile"
-      />
-      <ResizeMap />
+      <BaseTiles/>
+      <ResizeMap/>
       <MapAnalytics count={entries.length}/>
-      <AgentMapCommand command={mapCommand} entries={entries} />
-
-      {showContinents && (
-        <ContinentLayer language={language} counts={continentCounts} onPick={onPickContinent} />
-      )}
-
-      {showMarkers &&
-        validEntries.map((entry) => (
-          <Marker
-            key={entry.id}
-            position={entry.coordinates}
-            icon={icons(entry)}
-            eventHandlers={{
-              click: () => onSelect(entry.id),
-            }}
-          />
-        ))}
-
+      <AgentMapCommand command={mapCommand} entries={entries}/>
+      <WorldLayers entries={validEntries} icons={icons} showContinents={showContinents} language={language} continentCounts={continentCounts} onPickContinent={onPickContinent} onSelect={onSelect}/>
       <ViewTransition
         viewMode={viewMode}
         continentId={selectedContinent}
         dynamicBounds={dynamicBounds}
       />
-      {selected && Array.isArray(selected.coordinates) && (
-        <FlyTo coordinates={selected.coordinates} detailExpanded={detailExpanded} />
-      )}
+      <FlyTo coordinates={selected?.coordinates} detailExpanded={detailExpanded}/>
     </MapContainer>
   )
 }

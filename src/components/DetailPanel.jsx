@@ -1,8 +1,8 @@
-import {useEffect,useRef} from 'react'
+import {useEffect,useRef,useLayoutEffect} from 'react'
 import {track} from '../analytics/runtime.js'
 import { t as tr } from '../lib/i18n.js'
 import LegalStatusCard from './LegalStatusCard.jsx'
-import { themeLabel, themeEmoji } from '../data/themes.js'
+import { themeLabel,themeEmoji } from '../data/themes.js'
 import FavoriteButton from './FavoriteButton.jsx'
 import SourcesList from './SourcesList.jsx'
 import ListingsByMineral from './ListingsByMineral.jsx'
@@ -11,6 +11,11 @@ import { categoryColor, categoryLabel } from '../data/categories.js'
 
 export default function DetailPanel({
   entry,
+  onThemeClick,
+  scrollRestore,
+  themeContext,
+  onReturnToOrigin,
+  onReturnToTheme,
   expanded = false,
   onToggleExpanded,
   marketplaceEnabled,
@@ -28,7 +33,8 @@ export default function DetailPanel({
   canCart,
   onOpenSeller,
 }) {
-  const panel=useRef(null)
+  const panel=useRef(null),scroll=useRef(null)
+  useLayoutEffect(()=>{if(scroll.current)scroll.current.scrollTop=scrollRestore?.id===entry?.id?scrollRestore.top:0},[entry?.id,scrollRestore])
   useEffect(()=>{
     if(!entry||typeof IntersectionObserver==='undefined')return
     const targets=panel.current?.querySelectorAll('[data-mineral-story]')||[]
@@ -41,10 +47,12 @@ export default function DetailPanel({
   const catColor = categoryColor(entry.category)
 
   return (
-    <aside ref={panel} className="detail-sheet absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col" data-expanded={expanded} aria-label={tr('矿物详情')}>
+    <aside ref={panel} className="detail-sheet absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col" onWheel={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchMove={e=>e.stopPropagation()} data-expanded={expanded} aria-label={tr('矿物详情')}>
       <button type="button" className="detail-sheet-handle" aria-expanded={expanded} onClick={onToggleExpanded}>{expanded ? tr('收起详情') : tr('展开详情')}</button>
+      <div ref={scroll} className="detail-scroll min-h-0 flex-1 overflow-y-auto thin-scroll" role="region" aria-label={tr("矿物详情内容")} tabIndex={0}>
       <div className="detail-panel-header flex items-start justify-between px-5 py-4 border-b border-ink-700">
         <div className="flex-1 min-w-0">
+          {themeContext&&<nav className="detail-theme-return" aria-label={tr('意象导航')}><button type="button" onClick={onReturnToOrigin} aria-label={tr("返回原详情")}>← {tr('返回原详情')}</button><button type="button" onClick={onReturnToTheme}>{tr('返回“{0}”意象结果',[themeLabel(themeContext)])}</button></nav>}
           <div className="text-xs text-stone-500 tracking-widest uppercase flex items-center gap-1.5">
             <span
               className="inline-block w-2 h-2 rounded-full"
@@ -68,14 +76,17 @@ export default function DetailPanel({
           {Array.isArray(entry.themes) && entry.themes.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {entry.themes.map((t) => (
-                <span
+                <button
+                  type="button"
+                  onClick={()=>onThemeClick?.(t)}
+                  aria-label={tr('查看“{0}”意象矿物',[themeLabel(t)])}
                   key={t}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ink-800 border border-ink-700 text-[10px] text-stone-400"
+                  className="detail-theme-tag inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ink-800 border border-ink-700 text-[10px] text-stone-400"
                   title={tr(themeLabel(t))}
                 >
                   <span>{themeEmoji(t)}</span>
-                  <span>{tr(themeLabel(t))}</span>
-                </span>
+                  <span>{themeLabel(t)}</span>
+                </button>
               ))}
             </div>
           )}
@@ -99,7 +110,6 @@ export default function DetailPanel({
         </button>
       </div>
 
-      <div className="detail-scroll min-h-0 flex-1 overflow-y-auto thin-scroll">
         {entry.image && (
           <div className="px-5 pt-5">
             <img
