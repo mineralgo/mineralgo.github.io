@@ -1,6 +1,15 @@
 import english from '../data/english.json'
 
 const interfaceEnglish = {
+ '部分底图暂未加载':'Some map tiles could not load','重试':'Retry',
+ '史前':'Prehistory','公元前3500年以前':'Before 3500 BCE',
+ '查看“{0}”意象矿物':'Explore minerals with the {0} theme',
+ '返回原详情':'Back to original mineral',
+ '返回“{0}”意象结果':'Back to {0} results',
+ '意象导航':'Theme navigation',
+ '{0} · 意象矿物':'{0} · Minerals',
+ '矿物详情内容':'Mineral details content',
+ '意象内容':'Theme content',
   '矿物目录':'Mineral directory', '展开目录':'Expand directory', '收起目录':'Collapse directory',
   '矿物详情':'Mineral details', '展开详情':'Expand details', '收起详情':'Collapse details',
 }

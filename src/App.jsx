@@ -1,3 +1,4 @@
+import {THEME_MAP} from './data/themes.js'
 import {track} from './analytics/runtime.js'
 import AnalyticsPrivacy from './components/AnalyticsPrivacy.jsx'
 import { t as tr } from './lib/i18n.js'
@@ -70,6 +71,9 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false)
   const [timelineOpen, setTimelineOpen] = useState(false)
   const [themesOpen, setThemesOpen] = useState(false)
+  const [themeFilter,setThemeFilter]=useState(null)
+  const [themeOrigin,setThemeOrigin]=useState(null)
+  const [detailScrollRestore,setDetailScrollRestore]=useState(null)
   const [profileUserId, setProfileUserId] = useState(null)
   const [listingsRefreshKey, setListingsRefreshKey] = useState(0)
 
@@ -166,7 +170,9 @@ export default function App() {
   // 从时间线 / 用户主页里点矿物：确保它一定出现在地图上。
   // 清掉搜索 / 分类筛选，并切到它所属大洲——否则在别的大洲 / 筛选态下
   // 这颗矿物不在 entries 里，标记不渲染、FlyTo 也不触发（空地图 bug）。
-  function focusMineral(id,source='other') {
+  function focusMineral(id,source='other',preserveTheme=false) {
+    if(!preserveTheme)setThemeOrigin(null)
+    setDetailScrollRestore(null)
     setSelectionSource(source)
     const m = minerals.find((x) => x.id === id)
     setSelectedId(id)
@@ -178,6 +184,19 @@ export default function App() {
     if (category !== 'all') setCategory('all')
     const cs = getContinents(m.coordinates, m.continent)
     if (cs[0]) setSelectedContinent(cs[0])
+  }
+
+  function openDetailTheme(key){
+    if(!selected||!THEME_MAP[key])return
+    setThemeOrigin({id:selectedId,expanded:detailExpanded,continent:selectedContinent,query,category,agentIds,scrollTop:document.querySelector('.detail-scroll')?.scrollTop||0})
+    setThemeFilter(key);setThemesOpen(true)
+  }
+  function returnToThemeOrigin(){
+    if(!themeOrigin)return
+    setSelectedId(themeOrigin.id);setDetailExpanded(themeOrigin.expanded);setSelectedContinent(themeOrigin.continent)
+    setQuery(themeOrigin.query);setCategory(themeOrigin.category);setAgentIds(themeOrigin.agentIds)
+    setDetailScrollRestore({id:themeOrigin.id,top:themeOrigin.scrollTop,token:Date.now()})
+    setAgentOpen(false);setThemesOpen(false);setThemeOrigin(null)
   }
 
   const currentContinent = selectedContinent
@@ -220,7 +239,7 @@ export default function App() {
           </svg>
         </button>
         <button
-          onClick={() => {track('myth_view',{source:'themes'});setThemesOpen(true)}}
+          onClick={() => {track('myth_view',{source:'themes'});setThemeFilter(null);setThemeOrigin(null);setThemesOpen(true)}}
           className="text-stone-300 hover:text-amber-glow transition-colors"
           aria-label={tr("意象浏览")}
           title={tr("按神话意象浏览")}
@@ -290,7 +309,7 @@ export default function App() {
           mapCommand={mapCommand}
           language={language}
           selectedId={selectedId}
-          onSelect={id => {setSelectionSource('map');setAgentOpen(false);setDetailExpanded(false);setSelectedId(id)}}
+          onSelect={id => {setThemeOrigin(null);setDetailScrollRestore(null);setSelectionSource('map');setAgentOpen(false);setDetailExpanded(false);setSelectedId(id)}}
           favoriteIds={favoriteIds}
           viewMode={viewMode}
           selectedContinent={selectedContinent}
@@ -311,6 +330,11 @@ export default function App() {
         )}
 
         <DetailPanel
+          onThemeClick={openDetailTheme}
+          scrollRestore={detailScrollRestore}
+          themeContext={themeOrigin&&selectedId!==themeOrigin.id?themeFilter:null}
+          onReturnToOrigin={returnToThemeOrigin}
+          onReturnToTheme={()=>setThemesOpen(true)}
           entry={selected}
           expanded={detailExpanded}
           onToggleExpanded={() => setDetailExpanded(value => !value)}
@@ -412,10 +436,12 @@ export default function App() {
       {themesOpen && (
         <Suspense fallback={null}>
           <ThemesModal
+            themeKey={themeFilter}
+            onReturnToOrigin={themeOrigin?returnToThemeOrigin:undefined}
             open
             onClose={() => setThemesOpen(false)}
             minerals={minerals}
-            onSelectMineral={focusMineral}
+            onSelectMineral={id=>focusMineral(id,'other',true)}
           />
         </Suspense>
       )}
