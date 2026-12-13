@@ -63,7 +63,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
       if (!alive.current||turn!==generation.current||userId!==activeUser.current) return
       resultRoute=reply.cacheHit?'cache':reply.provider==='local'?'local':reply.provider==='openrouter'?'remote':'mock'
       remoteRequestId=reply.requestId
-      if (reply.ids.length) await observedTool({name:'show_on_map',args:{ids:reply.ids}},toolContext,null,interactionId)
+      if (reply.ids.length&&!(reply.provider==='local'&&reply.suppressMap)) await observedTool({name:'show_on_map',args:{ids:reply.ids}},toolContext,null,interactionId)
       for(const action of reply.actions||[])await observedTool(action,toolContext,null,interactionId)
       track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:true,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:'NONE'})
       if(reply.diagnostic)rememberDiagnostic(reply.diagnostic)
@@ -109,7 +109,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
           {message.saved&&<p role="status">{say('收藏设置已保存。','Favorite setting saved.')}</p>}
         </article>)}
       </div>
-      <div className="agent-panel-footer"><button type="button" onClick={()=>{setMessages([]);memory.current={};setError('');setStatus('idle')}} disabled={busy}>{say('清空对话','Clear conversation')}</button><span>{say('对话仅保留在本次页面中','Conversation kept only in this page session')}</span></div>
+      <div className="agent-panel-footer"><button type="button" onClick={()=>{remoteProvider.clear?.();setMessages([]);memory.current={};setError('');setStatus('idle')}} disabled={busy}>{say('清空对话','Clear conversation')}</button><span>{say('对话仅保留在本次页面中','Conversation kept only in this page session')}</span></div>
     </div>}
     {error&&<div className="agent-error"><p role="alert">{error}</p><div className="diagnostic-actions">{[['detect',say('检测问题','Run diagnostics')],['feedback',say('提交反馈','Submit feedback')],['export',say('导出诊断报告','Export diagnostic report')]].map(([action,label])=><button type="button" key={action} onClick={()=>diagnosticAction(action,lastDiagnostic)}>{label}</button>)}</div></div>}
     <form className="agent-composer" onSubmit={send}>

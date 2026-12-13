@@ -24,7 +24,7 @@ function explicitScopes(q,terms){
  if(en&&!Object.values(continents).flat().includes(en)&&!groups.some(a=>regionAliases.has(a[0])&&a.includes(en)))scopes.push(en)
  const mineral=terms.filter(a=>!regionAliases.has(a[0])&&!colorAliases.has(a[0])).flat().filter(a=>q.includes(a)).sort((a,b)=>q.indexOf(a)-q.indexOf(b))[0]
  if(mineral){
-  const before=q.slice(0,q.indexOf(mineral)),place=before.match(/(?:来自|产自|位于|在)(.{1,24}?)(?:的)?$/)?.[1]||(before.endsWith('的')?before.slice(0,-1).replace(/^(?:帮我|请|找找|查找|找|搜索)+/g,''):null)
+  const before=q.slice(0,q.indexOf(mineral)),place=before.match(/(?:来自|产自|位于|在)(.{1,24}?)(?:的)?$/)?.[1]||(before.endsWith('的')?before.slice(0,-1).replace(/^(?:帮我|请|找到|找找|查找|找|搜索)+/g,''):null)
   if(place){let rest=place;for(const a of [...groups.flat(),...Object.values(continents).flat(),...Object.values(themes).flat()].sort((a,b)=>b.length-a.length))rest=rest.split(a).join('')
    rest=rest.replace(/色|的|所有|有关|意象|神话|传说|\s/g,'')
    if(rest)scopes.push(place)
@@ -82,6 +82,6 @@ export function isDeterministicQuery(text,previous={}) {
   if(!parsed.terms.length&&!parsed.continent&&!parsed.theme&&!followup)return false
   const known=[...groups.flat(),...Object.values(continents).flat(),...Object.values(themes).flat()].sort((a,b)=>b.length-a.length)
   for(const alias of known)rest=rest.split(alias).join('')
-  rest=rest.replace(/帮我|请|找找|找|搜索|查找|显示|地图|定位|打开|取消|添加|收藏|比较|对比|神话|传说|矿物|色|有哪些|哪些|有关|它们|这些|在|到|与|和|的|有|\b(?:help me|please|find|search|show|on|the|map|in|from|what|which|minerals?|are|there|myths?|legends?|related to|compare|and|versus|vs|favorite|favourite|remove|add|open|these|them)\b/gi,'').replace(/[\s\p{P}]/gu,'')
+  rest=rest.replace(/找到|产地|标记|标注|并|上|帮我|请|找找|找|搜索|查找|显示|地图|定位|打开|取消|添加|收藏|比较|对比|神话|传说|矿物|色|有哪些|哪些|有关|它们|这些|在|到|与|和|的|有|\b(?:locations?|localities|locate|mark|pin|plot|it|help me|please|find|search|show|on|the|map|in|from|what|which|minerals?|are|there|myths?|legends?|related to|compare|and|versus|vs|favorite|favourite|remove|add|open|these|them)\b/gi,'').replace(/[\s\p{P}]/gu,'')
   return rest.length===0
 }
