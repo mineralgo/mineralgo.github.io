@@ -1,3 +1,5 @@
+import {diagnosticAction,rememberDiagnostic} from './DiagnosticCenter.jsx'
+import {cleanReport} from '../diagnostics/schema.mjs'
 import {track,tracker,analyticsEnabled} from '../analytics/runtime.js'
 import {safeError} from '../analytics/schema.js'
 import { useEffect, useRef, useState } from 'react'
@@ -22,6 +24,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
   const [messages,setMessages] = useState([])
   const [status,setStatus] = useState('idle')
   const [error,setError] = useState('')
+  const [lastDiagnostic,setLastDiagnostic]=useState(()=>cleanReport({traceId:crypto.randomUUID()}))
   const [busy,setBusy] = useState(false)
   const [writeBusy,setWriteBusy] = useState(false)
   const fileInput = useRef(null), log = useRef(null), memory = useRef({}), lock = useRef(false)
@@ -63,10 +66,11 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
       if (reply.ids.length) await observedTool({name:'show_on_map',args:{ids:reply.ids}},toolContext,null,interactionId)
       for(const action of reply.actions||[])await observedTool(action,toolContext,null,interactionId)
       track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:true,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:'NONE'})
+      if(reply.diagnostic)rememberDiagnostic(reply.diagnostic)
       memory.current={ids:reply.ids}
       setMessages(old=>[...old,{prompt,image:hasImage,...reply,analyticsInteractionId:interactionId,language,latencyMs:Math.round(performance.now()-start)}].slice(-AGENT_CONFIG.maxTurns))
       setStatus(reply.imagePending?'idle':reply.ids.length?'complete':'idle')
-    } catch(error) {if(alive.current&&turn===generation.current){track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:false,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:safeError(error.code)});setStatus('failure');setError(provider.mode==='remote'?agentErrorText(error,en):say('操作失败，请重试。','The operation failed. Please retry.'));setText(prompt);setImage(photo)}}
+    } catch(error) {if(alive.current&&turn===generation.current){const report=cleanReport({...error.diagnostic,traceId:error.diagnostic?.traceId||crypto.randomUUID(),errorCode:error.code||'BACKEND_UNAVAILABLE',durationMs:Math.round(performance.now()-start)});setLastDiagnostic(report);rememberDiagnostic(report);track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:false,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:safeError(error.code)});setStatus('failure');setError(provider.mode==='remote'?agentErrorText(error,en):say('操作失败，请重试。','The operation failed. Please retry.'));setText(prompt);setImage(photo)}}
     finally {if(turn===generation.current){lock.current=false;setBusy(false)}}
   }
   async function favorite(message,index) {
@@ -107,7 +111,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
       </div>
       <div className="agent-panel-footer"><button type="button" onClick={()=>{setMessages([]);memory.current={};setError('');setStatus('idle')}} disabled={busy}>{say('清空对话','Clear conversation')}</button><span>{say('对话仅保留在本次页面中','Conversation kept only in this page session')}</span></div>
     </div>}
-    {error&&<p className="agent-error" role="alert">{error}</p>}
+    {error&&<div className="agent-error"><p role="alert">{error}</p><div className="diagnostic-actions">{[['detect',say('检测问题','Run diagnostics')],['feedback',say('提交反馈','Submit feedback')],['export',say('导出诊断报告','Export diagnostic report')]].map(([action,label])=><button type="button" key={action} onClick={()=>diagnosticAction(action,lastDiagnostic)}>{label}</button>)}</div></div>}
     <form className="agent-composer" onSubmit={send}>
       <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} hidden />
       <button type="button" className="agent-upload" onClick={()=>fileInput.current?.click()} disabled={busy} aria-label={say('上传矿物照片','Upload mineral photo')} title="JPEG / PNG / WebP · 5 MB">＋</button>

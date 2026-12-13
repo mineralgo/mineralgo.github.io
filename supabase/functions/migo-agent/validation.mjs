@@ -62,7 +62,7 @@ export function validateModel(model,kind){
   if(!model||!model.id?.endsWith(':free'))fail('MODEL_NOT_FREE',503)
   const prices=model.pricing
   if(!prices||!Object.hasOwn(prices,'prompt')||!Object.hasOwn(prices,'completion')||Object.values(prices).some(v=>v===null||v===''||!Number.isFinite(Number(v))||Number(v)!==0))fail('MODEL_NOT_FREE',503)
-  if(!model.supported_parameters?.includes('tools')||!model.supported_parameters?.includes('structured_outputs'))fail('MODEL_CAPABILITY',503)
+  if(!model.supported_parameters?.includes('tool_choice')||!model.supported_parameters?.includes('tools')||!model.supported_parameters?.includes('structured_outputs'))fail('MODEL_CAPABILITY',503)
   if(kind==='vision'&&!model.architecture?.input_modalities?.includes('image'))fail('MODEL_CAPABILITY',503)
 }
 export const REPLY_SCHEMA={type:'object',additionalProperties:false,required:['text','recordIds','actions','observations','candidates'],properties:{

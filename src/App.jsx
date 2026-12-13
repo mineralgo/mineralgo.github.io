@@ -1,3 +1,4 @@
+import DiagnosticCenter from './components/DiagnosticCenter.jsx'
 import {THEME_MAP} from './data/themes.js'
 import {track} from './analytics/runtime.js'
 import AnalyticsPrivacy from './components/AnalyticsPrivacy.jsx'
@@ -255,6 +256,8 @@ export default function App() {
         {site.isAdmin && (
           <button onClick={() => setAdminOpen(true)} className="rounded-full border border-ink-700 px-3 py-1.5 text-sm text-amber-glow">{tr("管理")}</button>
         )}
+        <>{site.isAdmin && <a href="#/admin/billing" className="text-xs text-stone-300 hover:text-amber-glow">{language==='en'?'AI billing':'自动账本'}</a>}</>
+        {site.isAdmin && <a href="#/admin/support" className="text-xs text-stone-300 hover:text-amber-glow">{language==='en'?'Agent support':'Agent诊断后台'}</a>}
         {site.isAdmin && <a href="#/admin/analytics" className="text-xs text-stone-300 hover:text-amber-glow">{language==='en'?'Analytics':'数据后台'}</a>}
         <AnalyticsPrivacy language={language}/>
         <UserMenu
@@ -302,6 +305,7 @@ export default function App() {
       )}
 
       {site.isAdmin && site.preview && <div className="bg-amber-glow/10 px-4 py-2 text-sm text-amber-glow">{tr("管理员草稿预览")}<button onClick={() => site.setPreview(false)} className="ml-4 underline">{tr("退出预览")}</button></div>}
+      <DiagnosticCenter records={originalMinerals} language={language}/>
       <main className="min-h-0 flex-1 relative">
         <MapView
           entries={filtered}

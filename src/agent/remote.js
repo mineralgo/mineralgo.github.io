@@ -10,7 +10,7 @@ const messages={
   REQUEST_ALREADY_USED:['这次请求已处理或正在处理中，未重复调用模型。','This request is already processing or completed; the model was not called again.'],
 }
 export class RemoteAgentError extends Error {
-  constructor(code){super(code);this.code=code}
+  constructor(code,diagnostic=null){super(code);this.code=code;this.diagnostic=diagnostic}
 }
 export function agentErrorText(error,en){const pair=messages[error?.code];return pair?pair[en?1:0]:(en?'AI is temporarily unavailable. It was not automatically retried.':'AI 暂时不可用，未自动重试。')}
 export function boundedHistory(messages){
@@ -45,7 +45,7 @@ export function createRemoteProvider({endpoint,publishableKey,getSession,fetcher
       if(signal?.aborted)throw new RemoteAgentError('REQUEST_TIMEOUT')
       const response=await fetcher(endpoint,{method:'POST',signal:abort.signal,redirect:'error',headers:{'Content-Type':'application/json',Authorization:`Bearer ${data.session.access_token}`,apikey:publishableKey},body:JSON.stringify(body)})
       const value=await response.json()
-      if(!response.ok)throw new RemoteAgentError(value.error||'BACKEND_UNAVAILABLE')
+      if(!response.ok)throw new RemoteAgentError(value.error||'BACKEND_UNAVAILABLE',value.diagnostic)
       if(typeof value.text!=='string'||value.text.length>12000||!Array.isArray(value.ids)||value.ids.length>114||!value.ids.every(id=>typeof id==='string')||!Array.isArray(value.actions||[])||(value.actions||[]).some(call=>call.name!=='open_mineral'||typeof call.args?.id!=='string'))throw new RemoteAgentError('INVALID_MODEL_RESPONSE')
       if(!image){if(cache.size>=24)cache.delete(cache.keys().next().value);cache.set(key,{time:now(),reply:value})}
       return value

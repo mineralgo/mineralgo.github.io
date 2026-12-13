@@ -12,7 +12,7 @@ test('deterministic catalog queries bypass remote authentication, models and quo
   const provider=createAgentProvider({mode:'remote',remote:{reply:async()=>{calls++;return {text:'fixture',ids:[]}}}})
   for(const text of ['帮我找找巴西的紫水晶','Find amethyst in Brazil','欧洲有哪些蓝色矿物？','有哪些与月亮有关的矿物神话？']){assert.equal(isDeterministicQuery(text),true);const reply=await provider.reply({text,records,previous:{}});assert.equal(reply.provider,'local');assert.equal(reply.usage.providerCalls,0)}
   assert.equal(calls,0)
-  for(const text of ['帮我找智利的紫水晶','为什么紫水晶是紫色的？','深入研究海蓝宝的历史']){assert.equal(isDeterministicQuery(text),false);await provider.reply({text,records})}
+  for(const text of ['帮我找亚特兰蒂斯的紫水晶','为什么紫水晶是紫色的？','深入研究海蓝宝的历史']){assert.equal(isDeterministicQuery(text),false);await provider.reply({text,records})}
   assert.equal(calls,3)
 })
 test('remote requires a session and never sends a private vendor key',async()=>{

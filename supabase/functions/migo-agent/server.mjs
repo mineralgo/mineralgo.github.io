@@ -1,3 +1,7 @@
+import {receipt} from '../migo-billing/core.mjs'
+import {metadata,emit,usageFields,upstreamCode,retryAfter,assistantToolMessage,safeCode} from './diagnostics.mjs'
+import {healthResult} from './health.mjs'
+import {PRODUCT_VERSION} from '../../../src/diagnostics/schema.mjs'
 import { retrieve } from '../../../src/agent/catalog.js'
 import { AgentError,fail,fields,uuid,readJSON,validateInput,validateModel,REPLY_SCHEMA,validateReply } from './validation.mjs'
 
@@ -26,7 +30,7 @@ function addUsage(total,usage){
   if(total.cost!==null)total.cost=typeof cost==='number'&&Number.isFinite(cost)&&cost>=0?total.cost+cost:null
   if(typeof cost==='number'&&cost>0)total.costAnomaly=true
 }
-export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=async value=>{
+export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),logger=e=>console.info(JSON.stringify(e)),digest=async value=>{
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));return [...new Uint8Array(bytes)].map(v=>v.toString(16).padStart(2,'0')).join('')
 }}={}){
   const url=env.SUPABASE_URL||''
@@ -35,27 +39,52 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
   return async request=>{
     const origin=request.headers.get('origin')
     const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin'}
-    if(origin===ORIGIN)Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS'})
+    if(origin===ORIGIN)Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, GET, OPTIONS'})
     const answer=(value,status=200)=>new Response(JSON.stringify(value),{status,headers})
     if(origin!==ORIGIN)return answer({error:'ORIGIN_DENIED'},403)
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers})
-    if(request.method==='GET'&&new URL(request.url).pathname.endsWith('/health'))return answer({keyPresent:!!env.OPENROUTER_API_KEY,backendKeysPresent:!!(publishable&&secret),runtimeReady:env.MIGO_ENABLED==='true',freeOnly:true})
-    if(request.method!=='POST')return answer({error:'METHOD_NOT_ALLOWED'},405)
-    if(env.MIGO_ENABLED!=='true')return answer({error:'AI_DISABLED'},503)
-    if(!env.OPENROUTER_API_KEY||!publishable||!secret||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url))return answer({error:'BACKEND_NOT_CONFIGURED'},503)
-    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),25000)
+    const isHealth=request.method==='GET'&&new URL(request.url).pathname.endsWith('/health')
+    if(request.method!=='POST'&&!isHealth)return answer({error:'METHOD_NOT_ALLOWED'},405)
+    if(!isHealth&&env.MIGO_ENABLED!=='true')return answer({error:'AI_DISABLED'},503)
+    if(!env.OPENROUTER_API_KEY||!publishable||!secret||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url))return isHealth?answer(healthResult({configured:false}).body,503):answer({error:'BACKEND_NOT_CONFIGURED'},503)
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),isHealth?4000:25000)
     const started=clock(), usage={rounds:0,promptTokens:0,completionTokens:0,cost:0,costAnomaly:false}
-    let reservation=null,userId=null,attempts=0,complete=false,backendFailure=false,activeTool=null,activeToolStarted=0
+    let stage=isHealth?'health':'auth',selectedModel=null,inputRequestId=null
+    const traceId=crypto.randomUUID(),entries=[]
+    const diagnostic=entry=>{const row={...metadata({traceId,requestId:inputRequestId,model:selectedModel,stage,...entry}),productVersion:PRODUCT_VERSION,sequence:entries.length};entries.push(row);try{logger(row)}catch{}return row}
+    let reservation=null,userId=null,attempts=0,complete=false,backendFailure=false,activeTool=null,activeToolStarted=0,activeBillingId=null
+    const billingEnabled=env.MIGO_BILLING_ENABLED==='true'
+    const bill=(action,p,signal)=>rpc('migo_billing_service',{p_action:action,p},signal)
+    async function finishLedger(p,signal){return billingEnabled?bill('finish',{requestId:p.p_request_id,userId:p.p_user_id,outcome:complete?'succeeded':'failed',durationMs:p.p_latency_ms,errorCode:p.p_error_code||null,failureStage:p.p_error_code?stage:null},signal):rpc('migo_finish',p,signal)}
     async function jsonFetch(endpoint,options={},maximum=1024*1024){
-      const response=await fetcher(endpoint,{...options,signal:abort.signal,redirect:'error'})
-      if(!response.ok){await response.body?.cancel();fail('UPSTREAM_UNAVAILABLE',502)}
-      return readJSON(response,maximum)
+      const start=clock(),round=endpoint.endsWith('/chat/completions')?attempts:null
+      let response=null,result=null,recorded=false,billingRecorded=false
+      async function saveBilling(status){if(!round||!billingEnabled||!activeBillingId||billingRecorded)return;const data=receipt(result||{});await bill('receipt',{id:activeBillingId,...data,status,durationMs:Math.max(0,Math.min(120000,Math.round(clock()-start))),httpStatus:response?.status||null,errorCode:status==='succeeded'?null:response?upstreamCode(response.status):'UPSTREAM_NETWORK_ERROR'},AbortSignal.timeout(2000));billingRecorded=true}
+      try{
+        response=await fetcher(endpoint,{...options,signal:abort.signal,redirect:'error'})
+        result=await readJSON(response,maximum)
+        await saveBilling(response.ok&&!result?.error?'succeeded':'failed')
+        const info={round,httpStatus:response.status,generationId:result?.id,upstreamRequestId:response.headers.get('x-request-id'),retryAfterSeconds:retryAfter(response.headers.get('retry-after'),clock()),durationMs:clock()-start,...usageFields(result?.usage)}
+        if(!response.ok||result?.error){
+          const status=response.ok?Number(result.error?.code)||502:response.status
+          const code=upstreamCode(status)
+          recorded=true;diagnostic({...info,outcome:'failed',errorCode:code,upstreamCode:typeof result.error?.code==='number'?result.error.code:null,providerCode:result.error?.metadata?.provider_code})
+          fail(code,status===429?429:502)
+        }
+        recorded=true;diagnostic({...info,outcome:'succeeded',errorCode:'NONE'})
+        return result
+      }catch(error){
+        if(round&&billingEnabled&&!billingRecorded){try{await saveBilling('unknown')}catch{fail('AUDIT_UNAVAILABLE',503)}}
+        if(!recorded&&response&&!response.ok){const code=upstreamCode(response.status);diagnostic({round,httpStatus:response.status,durationMs:clock()-start,outcome:'failed',errorCode:code});fail(code,response.status===429?429:502)}
+        if(!recorded)diagnostic({round,httpStatus:response?.status,durationMs:clock()-start,outcome:'failed',errorCode:abort.signal.aborted?'REQUEST_TIMEOUT':response?'INVALID_MODEL_RESPONSE':'UPSTREAM_NETWORK_ERROR'})
+        throw error
+      }
     }
     async function rpc(name,args,signal=abort.signal){
       const response=await fetcher(`${url}/rest/v1/rpc/${name}`,{method:'POST',signal,redirect:'error',headers:{apikey:secret,...(secret.startsWith('eyJ')?{Authorization:`Bearer ${secret}`}:{ }),'Content-Type':'application/json'},body:JSON.stringify(args)})
       const result=await readJSON(response,64000)
       if(!response.ok){
-        const known=['AI_DISABLED','NOT_ALLOWED','RATE_LIMIT','USER_DAILY_LIMIT','SITE_DAILY_LIMIT','COST_ANOMALY','RECONCILIATION_REQUIRED','REQUEST_CONFLICT']
+        const known=['COST_POLICY_INVALID','PAID_CALLS_DISABLED','AUDIT_UNAVAILABLE','AI_DISABLED','NOT_ALLOWED','RATE_LIMIT','USER_DAILY_LIMIT','SITE_DAILY_LIMIT','COST_ANOMALY','RECONCILIATION_REQUIRED','REQUEST_CONFLICT']
         const code=known.find(c=>result.message===c)||'QUOTA_UNAVAILABLE'
         fail(code,['AI_DISABLED','NOT_ALLOWED'].includes(code)?403:code==='REQUEST_CONFLICT'?409:code==='QUOTA_UNAVAILABLE'?503:429)
       }
@@ -67,6 +96,13 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
       globalThis.EdgeRuntime?.waitUntil?.(job)
     }
     try{
+      if(isHealth){
+        const token=request.headers.get('authorization')
+        if(token){const auth=await fetcher(url+'/auth/v1/user',{headers:{apikey:publishable,Authorization:token},signal:abort.signal,redirect:'error'});if(!auth.ok)fail('AUTH_REQUIRED',401);const user=await readJSON(auth,64000);if(!uuid(user.id)||user.is_anonymous||user.role!=='authenticated')fail('AUTH_REQUIRED',401);userId=user.id}
+        const snapshot=billingEnabled?await bill('health',{userId}):await rpc('migo_health_snapshot',{p_user_id:userId})
+        const h=healthResult({configured:true,runtimeEnabled:env.MIGO_ENABLED==='true',snapshot,now:clock()})
+        return answer(h.body,h.http)
+      }
       if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))fail('CONTENT_TYPE',415)
       const token=request.headers.get('authorization')
       if(!/^Bearer [A-Za-z0-9_.-]{20,8192}$/.test(token||''))fail('AUTH_REQUIRED',401)
@@ -75,17 +111,24 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
       const user=await readJSON(authResponse,64000)
       if(!uuid(user.id)||user.is_anonymous===true||user.role!=='authenticated')fail('AUTH_REQUIRED',401)
       userId=user.id
-      const input=validateInput(await readJSON(request,7200000))
+      diagnostic({stage:'auth',outcome:'succeeded',durationMs:clock()-started})
+      stage='input'
+      const input=validateInput(await readJSON(request,7200000));inputRequestId=input.requestId
       const model={text:env.MIGO_TEXT_MODEL,vision:env.MIGO_VISION_MODEL,research:env.MIGO_RESEARCH_MODEL}[input.kind]
+      selectedModel=model
       if(!model||!model.endsWith(':free'))fail('MODEL_NOT_CONFIGURED',503)
       const requestHash=await digest(JSON.stringify({userId,model,kind:input.kind,text:input.text,history:input.history,previousIds:input.previousIds,image:input.image?.url||null,language:input.language}))
-      const reserved=await rpc('migo_reserve',{p_request_id:input.requestId,p_user_id:userId,p_hash:requestHash,p_model:model,p_kind:input.kind})
+      stage='reserve'
+      const reserved=billingEnabled?await bill('reserve',{requestId:input.requestId,userId,hash:requestHash,model,kind:input.kind}):await rpc('migo_reserve',{p_request_id:input.requestId,p_user_id:userId,p_hash:requestHash,p_model:model,p_kind:input.kind})
       if(reserved?.duplicate)fail('REQUEST_ALREADY_USED',409)
       reservation=input.requestId
+      diagnostic({stage:'reserve',outcome:'succeeded'})
+      stage='model_catalog'
       const catalog=await jsonFetch(`${API}/models`,{},6000000)
       const modelInfo=catalog.data?.find(m=>m.id===model)
       validateModel(modelInfo,input.kind)
       // Read using the user's token: the service key never reads business tables.
+      stage='catalog_read'
       const raw=await jsonFetch(`${url}/rest/v1/minerals?select=id,name,name_en,region,region_en,coordinates,continent,category,mineral_type,color,stories,sources,themes&limit=500`,{headers:{apikey:publishable,Authorization:token}},4000000)
       if(!Array.isArray(raw)||raw.length>500)fail('CATALOG_UNAVAILABLE',503)
       const records=raw.map(m=>({...m,coordinates:Array.isArray(m.coordinates)?m.coordinates:[m.coordinates?.lat,m.coordinates?.lng]}))
@@ -98,8 +141,10 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
       const current=input.image?[{type:'text',text:input.text||'Describe this mineral specimen with uncertainty.'},{type:'image_url',image_url:{url:input.image.url}}]:input.text
       const messages=[{role:'system',content:system},...input.history,{role:'user',content:current}]
       async function modelCall(withTools){
+        stage=withTools?'model_initial':'model_final'
+        if(billingEnabled){const row=await bill('start',{requestId:reservation,userId,model,round:attempts+1,traceId,stage});if(!uuid(row?.id))fail('AUDIT_UNAVAILABLE',503);activeBillingId=row.id}
         attempts++
-        const result=await jsonFetch(`${API}/chat/completions`,{method:'POST',headers:{Authorization:`Bearer ${env.OPENROUTER_API_KEY}`,'Content-Type':'application/json','HTTP-Referer':ORIGIN,'X-Title':'MineralGo Migo'},body:JSON.stringify({model,messages,max_tokens:MAX_OUTPUT,temperature:0.2,stream:false,provider:{allow_fallbacks:false,require_parameters:true,max_price:{prompt:0,completion:0,request:0,image:0}},...(modelInfo.supported_parameters.includes('reasoning')&&!modelInfo.reasoning?.mandatory?{reasoning:{enabled:false}}:{}),...(withTools?{tools:functions,tool_choice:'auto',...(modelInfo.supported_parameters.includes('parallel_tool_calls')?{parallel_tool_calls:false}:{})}:{response_format:{type:'json_schema',json_schema:{name:'mineralgo_reply',strict:true,schema:REPLY_SCHEMA}}})})},128000)
+        const result=await jsonFetch(`${API}/chat/completions`,{method:'POST',headers:{Authorization:`Bearer ${env.OPENROUTER_API_KEY}`,'Content-Type':'application/json','HTTP-Referer':ORIGIN,'X-Title':'MineralGo Migo'},body:JSON.stringify({model,messages,max_tokens:MAX_OUTPUT,temperature:0.2,stream:false,provider:{allow_fallbacks:false,require_parameters:true,max_price:{prompt:0,completion:0,request:0,image:0}},...(modelInfo.supported_parameters.includes('reasoning')&&!modelInfo.reasoning?.mandatory?{reasoning:{enabled:false}}:{}),tools:functions,tool_choice:withTools?'auto':'none',...(withTools?{...(modelInfo.supported_parameters.includes('parallel_tool_calls')?{parallel_tool_calls:false}:{})}:{response_format:{type:'json_schema',json_schema:{name:'mineralgo_reply',strict:true,schema:REPLY_SCHEMA}}})})},128000)
         addUsage(usage,result.usage)
         if(result.model&&result.model!==model)fail('MODEL_MISMATCH',502)
         if(usage.costAnomaly)fail('COST_ANOMALY',502)
@@ -110,7 +155,8 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
       let message=await modelCall(true)
       if(message.tool_calls?.length){
         if(message.tool_calls.length>2)fail('TOOL_LIMIT',502)
-        messages.push({role:'assistant',content:message.content||null,tool_calls:message.tool_calls})
+        try{messages.push(assistantToolMessage(message))}catch{fail('INVALID_MODEL_RESPONSE',502)}
+        stage='tool_execution'
         for(const call of message.tool_calls){
           activeTool=['search_minerals','get_mineral_record'].includes(call.function?.name)?call.function.name:null;activeToolStarted=clock()
           if(typeof call.id!=='string'||call.id.length>200||call.type!=='function'||!['search_minerals','get_mineral_record'].includes(call.function?.name)||typeof call.function?.arguments!=='string'||call.function.arguments.length>2000)fail('INVALID_TOOL',502)
@@ -125,6 +171,7 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
             found=records.filter(m=>m.id===args.id).slice(0,1)
           }
           span('tool',call.function.name,found.length?'succeeded':'empty',null,clock()-toolStarted)
+          diagnostic({stage:'tool_execution',tool:call.function.name,outcome:'succeeded',durationMs:clock()-toolStarted})
           activeTool=null
           found.forEach(m=>allowedIds.add(m.id))
           messages.push({role:'tool',tool_call_id:call.id,content:JSON.stringify(found.map(evidence)).slice(0,14000)})
@@ -133,20 +180,33 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),digest=
         if(message.tool_calls?.length)fail('TOOL_LIMIT',502)
       }
       let parsed;try{parsed=JSON.parse(message.content)}catch{fail('INVALID_MODEL_RESPONSE',502)}
+      stage='reply_validation'
       const reply=validateReply(parsed,allowedIds,!!input.image,input.language==='en')
       complete=true
-      const finalized=await rpc('migo_finish',{p_request_id:reservation,p_user_id:userId,p_status:usage.cost===null?'uncertain':'succeeded',p_prompt_tokens:usage.promptTokens,p_completion_tokens:usage.completionTokens,p_actual_cost_usd:usage.cost,p_latency_ms:Math.max(0,Math.round(clock()-started)),p_provider_calls:attempts})
+      stage='finalize'
+      const finalized=await finishLedger({p_request_id:reservation,p_user_id:userId,p_status:usage.cost===null?'uncertain':'succeeded',p_prompt_tokens:usage.promptTokens,p_completion_tokens:usage.completionTokens,p_actual_cost_usd:usage.cost,p_latency_ms:Math.max(0,Math.round(clock()-started)),p_provider_calls:attempts})
       if(finalized!==true){backendFailure=true;fail('AUDIT_UNAVAILABLE',503)}
       reservation=null
-      return answer({...reply,usage:{model,promptTokens:usage.promptTokens,completionTokens:usage.completionTokens,costUsd:usage.cost,providerCalls:usage.rounds},requestId:input.requestId})
+      diagnostic({stage:'request',outcome:'succeeded',durationMs:clock()-started})
+      return answer({...reply,diagnostic:metadata({traceId,requestId:inputRequestId,stage:'request',model:selectedModel,durationMs:clock()-started,...usageFields({prompt_tokens:usage.promptTokens,completion_tokens:usage.completionTokens,cost:usage.cost})}),usage:{model,promptTokens:usage.promptTokens,completionTokens:usage.completionTokens,costUsd:usage.cost,providerCalls:usage.rounds},requestId:input.requestId})
     }catch(error){
+      diagnostic({stage,outcome:'failed',errorCode:error instanceof AgentError?safeCode(error.code):abort.signal.aborted?'REQUEST_TIMEOUT':'BACKEND_UNAVAILABLE',durationMs:clock()-started})
+      if(!isHealth)diagnostic({stage:'request',outcome:'failed',errorCode:error instanceof AgentError?safeCode(error.code):'BACKEND_UNAVAILABLE',durationMs:clock()-started})
+      if(isHealth){if(error instanceof AgentError&&error.code==='AUTH_REQUIRED')return answer({error:'AUTH_REQUIRED'},401);const h=healthResult({configured:true,runtimeEnabled:env.MIGO_ENABLED==='true',snapshot:null,now:clock()});return answer(h.body,h.http)}
       if(activeTool)span('tool',activeTool,'failed',error instanceof AgentError?error.code:'BACKEND_UNAVAILABLE',clock()-activeToolStarted)
       span('error',null,'failed',error instanceof AgentError&&/^[A-Z_]{1,64}$/.test(error.code)?error.code:abort.signal.aborted?'REQUEST_TIMEOUT':'BACKEND_UNAVAILABLE',clock()-started)
       if(reservation&&!backendFailure){
         const uncertain=attempts>usage.rounds||usage.cost===null||complete
-        try{await rpc('migo_finish',{p_request_id:reservation,p_user_id:userId,p_status:uncertain?'uncertain':'failed',p_prompt_tokens:attempts>usage.rounds?null:usage.promptTokens,p_completion_tokens:attempts>usage.rounds?null:usage.completionTokens,p_actual_cost_usd:attempts>usage.rounds?null:usage.cost,p_latency_ms:Math.max(0,Math.round(clock()-started)),p_provider_calls:attempts},AbortSignal.timeout(2000))}catch{/* Keep reservation; never release an uncertain request or log secrets. */}
+        try{await finishLedger({p_request_id:reservation,p_user_id:userId,p_status:uncertain?'uncertain':'failed',p_error_code:error instanceof AgentError?safeCode(error.code):'BACKEND_UNAVAILABLE',p_prompt_tokens:attempts>usage.rounds?null:usage.promptTokens,p_completion_tokens:attempts>usage.rounds?null:usage.completionTokens,p_actual_cost_usd:attempts>usage.rounds?null:usage.cost,p_latency_ms:Math.max(0,Math.round(clock()-started)),p_provider_calls:attempts},AbortSignal.timeout(2000))}catch{/* Keep reservation; never release an uncertain request or log secrets. */}
       }
-      return answer({error:error instanceof AgentError?error.code:abort.signal.aborted?'REQUEST_TIMEOUT':'BACKEND_UNAVAILABLE'},error instanceof AgentError?error.status:abort.signal.aborted?504:503)
-    }finally{clearTimeout(timer)}
+      return answer({diagnostic:metadata({traceId,requestId:inputRequestId,model:selectedModel,stage,errorCode:error instanceof AgentError?error.code:abort.signal.aborted?'REQUEST_TIMEOUT':'BACKEND_UNAVAILABLE',durationMs:clock()-started}),error:error instanceof AgentError?error.code:abort.signal.aborted?'REQUEST_TIMEOUT':'BACKEND_UNAVAILABLE'},error instanceof AgentError?error.status:abort.signal.aborted?504:503)
+    }finally{
+      clearTimeout(timer)
+      if(!isHealth&&userId&&env.MIGO_SUPPORT_ENABLED==='true'){
+        // Diagnostic persistence is independent from authoritative billing audit.
+        // The existing migo_finish / uncertain protection is unchanged.
+        try{await rpc('migo_diagnostic_write',{p_user_id:userId,p_trace_id:traceId,p_records:entries},AbortSignal.timeout(1500))}catch{emit(logger,{traceId,stage:'finalize',outcome:'failed',errorCode:'AUDIT_UNAVAILABLE'})}
+      }
+    }
   }
 }

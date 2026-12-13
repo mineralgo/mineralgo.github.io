@@ -1,6 +1,7 @@
 import english from '../data/english.json'
 
 const interfaceEnglish = {
+ '帮助与反馈':'Help and feedback','检测问题':'Run diagnostics','提交反馈':'Submit feedback','导出诊断报告':'Export diagnostic report',
  '部分底图暂未加载':'Some map tiles could not load','重试':'Retry',
  '史前':'Prehistory','公元前3500年以前':'Before 3500 BCE',
  '查看“{0}”意象矿物':'Explore minerals with the {0} theme',
