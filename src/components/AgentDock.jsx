@@ -1,3 +1,4 @@
+import {createRouteRecorder} from '../agent/routingDiagnostics.js'
 import {agentErrorExperience} from '../agent/errorExperience.js'
 import {classifyIntent} from '../agent/intent.js'
 import {taskState,FAILURE_REASONS} from '../agent/taskState.js'
@@ -17,8 +18,10 @@ import { localizeMineral } from '../lib/i18n.js'
 
 function alignInlineError(root){const log=root?.querySelector('.agent-messages'),error=log?.querySelector('.agent-error-inline');if(log&&error)log.scrollTop+=error.getBoundingClientRect().top-log.getBoundingClientRect().top}
 
-const mockProvider = createAgentProvider()
-const remoteProvider = createAgentProvider({mode:'remote',remote:createRemoteProvider({endpoint:`${publicApi.url}/functions/v1/migo-agent`,publishableKey:publicApi.publishableKey,getSession:()=>supabase.auth.getSession()})})
+const routeRecorder=createRouteRecorder({enabled:import.meta.env.DEV})
+if(import.meta.env.DEV&&typeof window!=='undefined')window.__MIGO_ROUTING__={read:routeRecorder.read,clear:routeRecorder.clear}
+const mockProvider = createAgentProvider({onRouteDecision:routeRecorder.record})
+const remoteProvider = createAgentProvider({mode:'remote',onRouteDecision:routeRecorder.record,remote:createRemoteProvider({endpoint:`${publicApi.url}/functions/v1/migo-agent`,publishableKey:publicApi.publishableKey,getSession:()=>supabase.auth.getSession()})})
 
 export default function AgentDock({ language, records, toolContext, open, onOpenChange, remoteEnabled=false }) {
   const provider=import.meta.env.VITE_MIGO_MODE==='remote'&&remoteEnabled?remoteProvider:mockProvider
@@ -43,7 +46,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
   useEffect(() => { alive.current=true; return () => {alive.current=false;generation.current++;requestAbort.current?.abort()} },[])
   useEffect(() => { if (!image) {setPreview(null);return} const url=URL.createObjectURL(image);setPreview(url);return()=>URL.revokeObjectURL(url) },[image])
   useEffect(() => {const frame=requestAnimationFrame(()=>{if(error)alignInlineError(dock.current);else log.current?.scrollTo({top:log.current.scrollHeight,behavior:'smooth'})});return()=>cancelAnimationFrame(frame)},[messages,busy,error,open])
-  useEffect(() => { generation.current++;requestAbort.current?.abort();remoteProvider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id])
+  useEffect(() => { generation.current++;requestAbort.current?.abort();routeRecorder.clear();remoteProvider.clear?.();setMessages([]);memory.current={};setImage(null);setError('');setBusy(false);lock.current=false;writeLock.current=false;setWriteBusy(false);setStatus('idle') },[toolContext.user?.id])
 
   useEffect(()=>{
     const vv=window.visualViewport,node=dock.current
@@ -85,9 +88,9 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
       remoteRequestId=reply.requestId
       if (reply.ids.length&&!(reply.provider==='local'&&reply.suppressMap)) await observedTool({name:'show_on_map',args:{ids:reply.ids}},toolContext,null,interactionId)
       for(const action of reply.actions||[])await observedTool(action,toolContext,null,interactionId)
-      track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:true,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:'NONE'})
+      track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:!reply.requiresModel,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:reply.requiresModel?safeError(import.meta.env.VITE_MIGO_MODE==='remote'&&!remoteEnabled?'NOT_ALLOWED':'MODEL_NOT_CONFIGURED'):'NONE'})
       if(reply.diagnostic)rememberDiagnostic(reply.diagnostic)
-      memory.current={ids:reply.ids,filters:!classifyIntent(prompt,{image:hasImage}).allowCatalogTools?undefined:reply.provider==='local'&&reply.reference?memory.current.filters:resolveQueryFilters(prompt,memory.current)}
+      memory.current={ids:reply.ids,intent:reply.answerIntent||classifyIntent(prompt,{image:hasImage,history:messages}).kind,filters:reply.routeDecision?.filters||(!classifyIntent(prompt,{image:hasImage}).allowCatalogTools?undefined:reply.provider==='local'&&reply.reference?memory.current.filters:undefined)}
       setMessages(old=>[...old,{prompt,image:hasImage,...reply,analyticsInteractionId:interactionId,language,latencyMs:Math.round(performance.now()-start)}].slice(-AGENT_CONFIG.maxTurns))
       setStatus(taskState(reply))
     } catch(error) {if(alive.current&&turn===generation.current){const report=cleanReport({...error.diagnostic,traceId:error.diagnostic?.traceId||crypto.randomUUID(),errorCode:error.code||'BACKEND_UNAVAILABLE',durationMs:Math.round(performance.now()-start)});setLastDiagnostic(report);rememberDiagnostic(report);setCanRetry(agentErrorExperience(error,en).canRetry);track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:false,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:safeError(error.code)});setStatus('failure');setError(provider.mode==='remote'?agentErrorText(error,en):say('操作失败，请重试。','The operation failed. Please retry.'));setText(prompt);setImage(photo)}}
@@ -120,7 +123,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
     setMessages(old=>old.map(m=>m.analyticsInteractionId===key?{...m,feedbackDelivery:result.status}:m))
   }
   const feedbackLabel=message=>message.feedbackDelivery==='sending'?say('正在提交反馈…','Sending feedback…'):message.feedbackDelivery==='sent'?say(message.taskFeedback?'已提交：任务完成。':'已提交：任务未完成。可补充原因。',message.taskFeedback?'Submitted: task completed.':'Submitted: task not completed. You may add a reason.'):message.feedbackDelivery==='local_only'?say('已在本页标记；未开启统计或受隐私设置限制，尚未上传。','Marked on this page; analytics is unavailable or restricted, so it has not been uploaded.'):message.feedbackDelivery==='identity_changed'?say('账户已变化，未确认本次提交状态。','The account changed; submission status is unconfirmed.'):say('已在本页标记，但提交失败。请重试。','Marked on this page, but submission failed. Please retry.')
-  const states={results:say('已展示结果','Results ready'),responded:say('已回复，待评价','Answer ready'),no_match:say('未找到匹配','No match'),awaiting_confirmation:say('等待确认','Awaiting confirmation'),needs_review:say('需要核对','Needs review'),idle:say('待机','Ready'),thinking:say('思考','Thinking'),searching:say('检索','Searching'),discovering:say('发现矿物','Discovery'),explaining:say('科普讲解','Explaining'),complete:say('任务完成','Complete'),failure:say('任务失败','Failed')}
+  const states={needs_model:say('需要 AI 解答','AI reasoning needed'),results:say('已展示结果','Results ready'),responded:say('已回复，待评价','Answer ready'),no_match:say('未找到匹配','No match'),awaiting_confirmation:say('等待确认','Awaiting confirmation'),needs_review:say('需要核对','Needs review'),idle:say('待机','Ready'),thinking:say('思考','Thinking'),searching:say('检索','Searching'),discovering:say('发现矿物','Discovery'),explaining:say('科普讲解','Explaining'),complete:say('任务完成','Complete'),failure:say('任务失败','Failed')}
   return <section ref={dock} data-panel-expanded={expanded} className="agent-dock" aria-label={say('石小广探索助手','Migo exploration assistant')}>
     {open && <div id="agent-panel" className="agent-panel">
       <div className="agent-heading"><div><strong>{say('石小广','Migo')}</strong><span role="status" data-agent-state={status}>{(status==='failure'?say('稍作休息','Taking a pause'):states[status])}</span></div><div><button className="agent-expand" type="button" aria-expanded={expanded} aria-label={say(expanded?'收起对话内容':'展开对话内容',expanded?'Compact conversation':'Expand conversation')} onClick={()=>setExpanded(v=>!v)}>{expanded?'−':'↗'}</button><button type="button" onClick={()=>onOpenChange(false)} aria-label={say('收起对话','Collapse conversation')}>⌄</button></div></div>
@@ -131,7 +134,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
           <p className="agent-prompt">{message.prompt}{message.image&&say(' [已附照片]',' [Photo attached]')}</p>
           <p className="agent-reply" lang={message.language}>{message.text}</p>
           {message.knowledgeSource==='model_knowledge'&&<small className="text-stone-400">{message.answerIntent==='time_sensitive'?say('背景知识 · 未查询实时行情或纪录','Background knowledge · No live prices or records checked'):say('通用知识解答 · 未联网核验','General knowledge · Not live verified')}</small>}
-          {(message.provider==='local'||message.cacheHit)&&<small className="text-stone-400">{message.cacheHit?say('本次使用缓存，未调用模型','Cached reply; no model call'):say('本地图鉴查询，未消耗 AI 额度','Local catalog query; no AI allowance used')}</small>}
+          {(message.provider==='local'||message.cacheHit)&&!message.requiresModel&&<small className="text-stone-400">{message.cacheHit?say('本次使用缓存，未调用模型','Cached reply; no model call'):say('本地图鉴查询，未消耗 AI 额度','Local catalog query; no AI allowance used')}</small>}
           {message.ids.length>0 && <div className="agent-cards">{message.ids.slice(0,8).map(id=>{const raw=records.find(m=>m.id===id);if(!raw)return null;const m=localizeMineral(raw);return <div key={id} className="agent-card">
             <button type="button" onClick={async()=>{await observedTool({name:'open_mineral',args:{id}},toolContext,null,message.analyticsInteractionId);onOpenChange(false)}}><strong>{m.name}</strong><span>{m.region}</span></button>
             {message.comparison&&<p>{m.mineral_type} · {m.color}</p>}
@@ -163,7 +166,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
           </details>
         </article>}
       </div>
-      <div className="agent-panel-footer"><button type="button" onClick={()=>{remoteProvider.clear?.();setMessages([]);memory.current={};setError('');setStatus('idle')}} disabled={busy}>{say('清空对话','Clear conversation')}</button><span>{messages.at(-1)?.feedbackDelivery?(messages.at(-1).feedbackDelivery==='sent'?say('反馈已提交','Feedback submitted'):messages.at(-1).feedbackDelivery==='sending'?say('正在提交反馈…','Sending feedback…'):messages.at(-1).feedbackDelivery==='local_only'?say('仅本页标记，未上传','Marked locally, not uploaded'):say('反馈提交未确认，可重试','Feedback unconfirmed; retry')):say('对话仅保留在本次页面中','Conversation kept only in this page session')}</span></div>
+      <div className="agent-panel-footer"><button type="button" onClick={()=>{remoteProvider.clear?.();routeRecorder.clear();setMessages([]);memory.current={};setError('');setStatus('idle')}} disabled={busy}>{say('清空对话','Clear conversation')}</button><span>{messages.at(-1)?.feedbackDelivery?(messages.at(-1).feedbackDelivery==='sent'?say('反馈已提交','Feedback submitted'):messages.at(-1).feedbackDelivery==='sending'?say('正在提交反馈…','Sending feedback…'):messages.at(-1).feedbackDelivery==='local_only'?say('仅本页标记，未上传','Marked locally, not uploaded'):say('反馈提交未确认，可重试','Feedback unconfirmed; retry')):say('对话仅保留在本次页面中','Conversation kept only in this page session')}</span></div>
     </div>}
     <form ref={form} className="agent-composer" onSubmit={send}>
       <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} hidden />

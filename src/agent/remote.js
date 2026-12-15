@@ -22,7 +22,8 @@ async function encodeImage(image){
 }
 export function createRemoteProvider({endpoint,publishableKey,getSession,fetcher=fetch,makeId=()=>crypto.randomUUID(),now=()=>Date.now()}){
   const cache=new Map()
-  return {mode:'remote',clear:()=>cache.clear(),async reply({text,image,previous={},english,history=[],signal}){
+  return {mode:'remote',clear:()=>cache.clear(),async reply({text,image,previous={},english,history=[],signal,onInvocation=()=>{}}){
+    try{onInvocation({proxyRequestMade:false,modelCallStatus:'reported_not_called',reportedModelCalls:0})}catch{}
     const {data,error}=await getSession()
     if(error||!data?.session?.user?.id||!data.session.access_token)throw new RemoteAgentError('AUTH_REQUIRED')
     const userId=data.session.user.id
@@ -34,8 +35,11 @@ export function createRemoteProvider({endpoint,publishableKey,getSession,fetcher
     const timer=setTimeout(cancel,28000)
     try{
       if(signal?.aborted)throw new RemoteAgentError('REQUEST_TIMEOUT')
+      try{onInvocation({proxyRequestMade:true,modelCallStatus:'unknown',reportedModelCalls:null})}catch{}
       const response=await fetcher(endpoint,{method:'POST',signal:abort.signal,redirect:'error',headers:{'Content-Type':'application/json',Authorization:`Bearer ${data.session.access_token}`,apikey:publishableKey},body:JSON.stringify(body)})
       const value=await response.json()
+      const early=['auth','input','reserve','model_catalog','catalog_read'].includes(value.diagnostic?.stage)
+      try{onInvocation({proxyRequestMade:true,modelCallStatus:early&&!response.ok?'reported_not_called':'unknown',...(early&&!response.ok?{reportedModelCalls:0}:{})})}catch{}
       if(!response.ok)throw new RemoteAgentError(value.error||'BACKEND_UNAVAILABLE',value.diagnostic)
       if(typeof value.text!=='string'||value.text.length>12000||!Array.isArray(value.ids)||value.ids.length>114||!value.ids.every(id=>typeof id==='string')||!Array.isArray(value.actions||[])||(value.actions||[]).some(call=>call.name!=='open_mineral'||typeof call.args?.id!=='string'))throw new RemoteAgentError('INVALID_MODEL_RESPONSE')
       if(!image){if(cache.size>=24)cache.delete(cache.keys().next().value);cache.set(key,{time:now(),reply:value})}

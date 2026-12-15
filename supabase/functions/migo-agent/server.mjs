@@ -129,19 +129,19 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),logger=
       const catalog=await jsonFetch(`${API}/models`,{},6000000)
       const modelInfo=catalog.data?.find(m=>m.id===model)
       validateModel(modelInfo,input.kind)
-      const policy=classifyIntent(input.text,{image:!!input.image})
+      const policy=classifyIntent(input.text,{image:!!input.image,history:input.history,previous:{ids:input.previousIds}})
       // Read records only when needed using user RLS, never the service key.
       stage='catalog_read'
       const raw=policy.allowCatalogTools?await jsonFetch(`${url}/rest/v1/minerals?select=id,name,name_en,region,region_en,coordinates,continent,category,mineral_type,color,stories,sources,themes&limit=500`,{headers:{apikey:publishable,Authorization:token}},4000000):[]
       if(!Array.isArray(raw)||raw.length>500)fail('CATALOG_UNAVAILABLE',503)
       const records=raw.map(m=>({...m,coordinates:Array.isArray(m.coordinates)?m.coordinates:[m.coordinates?.lat,m.coordinates?.lng]}))
-      let contextFilters=null
+      let contextFilters=null,contextIntent=null
       for(const message of input.history.filter(h=>h.role==='user')){
-        const parsed=resolveQueryFilters(message.content,{filters:contextFilters})
-        if(parsed.terms.length||parsed.continent||parsed.theme||parsed.scopes.length)contextFilters=parsed
+        const prior=classifyIntent(message.content,{previous:{intent:contextIntent,filters:contextFilters}})
+        contextFilters=prior.filters||(prior.kind==='action'?contextFilters:null);contextIntent=prior.kind
       }
-      const previous={ids:input.previousIds.filter(id=>records.some(m=>m.id===id)),filters:contextFilters}
-      const first=retrieve(records,input.text,previous).slice(0,4)
+      const previous={ids:input.previousIds.filter(id=>records.some(m=>m.id===id)),filters:contextFilters,intent:contextIntent}
+      const first=(policy.filters?searchCatalog(records,policy.filters):retrieve(records,input.text,previous)).slice(0,4)
       const allowedIds=new Set(first.map(m=>m.id))
       const short=value=>String(value||'').slice(0,100)
       const index=records.map(m=>({id:m.id,name:short(m.name),en:short(m.name_en),region:short(m.region_en||m.region)})).slice(0,114)
