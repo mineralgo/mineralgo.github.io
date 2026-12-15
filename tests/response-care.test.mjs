@@ -48,6 +48,7 @@ test('error copy distinguishes format/auth/quota/safety in both languages withou
   const zh=agentErrorExperience({code}),en=agentErrorExperience({code},true);assert.ok(zh.text&&en.text);assert.notEqual(zh.text,en.text)
  }
  assert.match(agentErrorExperience('INVALID_MODEL_RESPONSE').text,/格式/)
+ assert.equal(agentErrorExperience('INVALID_FIELDS').kind,'input')
  assert.equal(agentErrorExperience('AUTH_REQUIRED').canRetry,false)
  assert.equal(agentErrorExperience('COST_ANOMALY').canRetry,false)
  assert.ok(!agentErrorExperience('secret=private').text.includes('private'))
