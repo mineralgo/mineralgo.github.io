@@ -1,4 +1,5 @@
 import {agentErrorExperience} from '../agent/errorExperience.js'
+import {classifyIntent} from '../agent/intent.js'
 import {taskState,FAILURE_REASONS} from '../agent/taskState.js'
 import {constrainResultIds,resolveQueryFilters} from '../agent/catalog.js'
 import {diagnosticAction,rememberDiagnostic} from './DiagnosticCenter.jsx'
@@ -86,7 +87,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
       for(const action of reply.actions||[])await observedTool(action,toolContext,null,interactionId)
       track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:true,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:'NONE'})
       if(reply.diagnostic)rememberDiagnostic(reply.diagnostic)
-      memory.current={ids:reply.ids,filters:reply.provider==='local'&&reply.reference?memory.current.filters:resolveQueryFilters(prompt,memory.current)}
+      memory.current={ids:reply.ids,filters:!classifyIntent(prompt,{image:hasImage}).allowCatalogTools?undefined:reply.provider==='local'&&reply.reference?memory.current.filters:resolveQueryFilters(prompt,memory.current)}
       setMessages(old=>[...old,{prompt,image:hasImage,...reply,analyticsInteractionId:interactionId,language,latencyMs:Math.round(performance.now()-start)}].slice(-AGENT_CONFIG.maxTurns))
       setStatus(taskState(reply))
     } catch(error) {if(alive.current&&turn===generation.current){const report=cleanReport({...error.diagnostic,traceId:error.diagnostic?.traceId||crypto.randomUUID(),errorCode:error.code||'BACKEND_UNAVAILABLE',durationMs:Math.round(performance.now()-start)});setLastDiagnostic(report);rememberDiagnostic(report);setCanRetry(agentErrorExperience(error,en).canRetry);track('agent_result',{interaction_id:interactionId,...(remoteRequestId?{request_id:remoteRequestId}:{}),route:resultRoute,ok:false,duration_ms:Math.min(120000,Math.round(performance.now()-start)),error_code:safeError(error.code)});setStatus('failure');setError(provider.mode==='remote'?agentErrorText(error,en):say('操作失败，请重试。','The operation failed. Please retry.'));setText(prompt);setImage(photo)}}
@@ -129,6 +130,7 @@ export default function AgentDock({ language, records, toolContext, open, onOpen
         {messages.map((message,index)=><article className="agent-exchange" key={index}>
           <p className="agent-prompt">{message.prompt}{message.image&&say(' [已附照片]',' [Photo attached]')}</p>
           <p className="agent-reply" lang={message.language}>{message.text}</p>
+          {message.knowledgeSource==='model_knowledge'&&<small className="text-stone-400">{message.answerIntent==='time_sensitive'?say('背景知识 · 未查询实时行情或纪录','Background knowledge · No live prices or records checked'):say('通用知识解答 · 未联网核验','General knowledge · Not live verified')}</small>}
           {(message.provider==='local'||message.cacheHit)&&<small className="text-stone-400">{message.cacheHit?say('本次使用缓存，未调用模型','Cached reply; no model call'):say('本地图鉴查询，未消耗 AI 额度','Local catalog query; no AI allowance used')}</small>}
           {message.ids.length>0 && <div className="agent-cards">{message.ids.slice(0,8).map(id=>{const raw=records.find(m=>m.id===id);if(!raw)return null;const m=localizeMineral(raw);return <div key={id} className="agent-card">
             <button type="button" onClick={async()=>{await observedTool({name:'open_mineral',args:{id}},toolContext,null,message.analyticsInteractionId);onOpenChange(false)}}><strong>{m.name}</strong><span>{m.region}</span></button>

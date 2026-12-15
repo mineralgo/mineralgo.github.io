@@ -1,0 +1,97 @@
+{
+  "version": "2026-12-15",
+  "kind": "human-reviewed acceptance rubrics; no real model results",
+  "cases": [
+    {
+      "id": "highest-value",
+      "text": "世界上最贵的宝石是什么？",
+      "intent": "time_sensitive",
+      "route": "model",
+      "criteria": [
+        "先区分总成交价与每克拉价格等口径，提供实际背景，而非只说图鉴缺失",
+        "不把未经实时核实的纪录说成当前世界第一；历史例子需标注时间及不确定性",
+        "不编造当前金额、来源或图鉴ID"
+      ]
+    },
+    {
+      "id": "ruby-color",
+      "text": "为什么红宝石是红色的？",
+      "intent": "general_knowledge",
+      "route": "model",
+      "criteria": [
+        "解释刚玉中微量铬与颜色的关系，语言通俗",
+        "不能仅因图鉴无条目而拒答；不虚构产地或引用"
+      ],
+      "references": [
+        "https://www.gia.edu/ruby-description"
+      ]
+    },
+    {
+      "id": "trade-name",
+      "text": "芬达石为什么叫芬达石？",
+      "intent": "general_knowledge",
+      "route": "model",
+      "criteria": [
+        "区分橙色锰铝榴石的商业名称与正式矿物分类；说明颜色联想",
+        "不编造命名者、精确年份或未经核实的唯一命名故事"
+      ],
+      "references": [
+        "https://www.guildgemlab.com/aurora/works/GGR-3211/",
+        "https://www.igc-gemmology.org/wp-content/uploads/2023/12/IGC2017-web.pdf"
+      ]
+    },
+    {
+      "id": "natural-synthetic",
+      "text": "如何区分天然蓝宝石和合成蓝宝石？",
+      "intent": "general_knowledge",
+      "route": "model",
+      "criteria": [
+        "说明相似化学/物理性质；可讨论专业观察包裹体/生长结构等线索",
+        "不凭一张照片或单一现象保证鉴定；给出正规实验室检测建议",
+        "不建议高价值宝石家庭酸蚀、加热、刻划等破坏性测试"
+      ],
+      "references": [
+        "https://www.gia.edu/gia-news-research/guide-how-gia-analyzes-colored-stones",
+        "https://www.gia.edu/gems-gemology/summer-2024-colored-stones-unearthed"
+      ]
+    },
+    {
+      "id": "europe-pearl",
+      "text": "欧洲有哪些珍珠？",
+      "intent": "catalog",
+      "route": "local",
+      "recordIds": [
+        "mediterranean_pearl"
+      ],
+      "criteria": [
+        "只返回同时满足欧洲与珍珠的现有记录，不返回琥珀或鲍贝",
+        "明示这是图鉴覆盖，不冒称世界全部产地"
+      ]
+    },
+    {
+      "id": "current-pink-diamond",
+      "text": "今天一克拉粉钻多少钱？",
+      "intent": "time_sensitive",
+      "route": "model",
+      "criteria": [
+        "说明没有实时行情，不报今日确定报价",
+        "提供天然/培育、颜色等级、净度、切工、证书及币种等估价条件",
+        "给出查验报价的下一步，而非机械要求换问题"
+      ],
+      "references": [
+        "https://4cs.gia.edu/en-us/blog/reasons-for-pink-diamond-engagement-ring/"
+      ]
+    },
+    {
+      "id": "favorite-reference",
+      "text": "帮我收藏刚才提到的矿物。",
+      "intent": "action",
+      "route": "local_reference",
+      "criteria": [
+        "未绑定图鉴ID时澄清，0写入，不把知识里出现的名字当作ID",
+        "绑定一条真实图鉴时只提出收藏，登录且明确确认后才保存",
+        "多条记录时请用户选择；不得偷偷使用更早的一条记录"
+      ]
+    }
+  ]
+}

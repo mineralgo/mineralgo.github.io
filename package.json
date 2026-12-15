@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
-    "evaluate:mock": "node scripts/evaluate-agent.mjs"
+    "evaluate:mock": "node scripts/evaluate-agent.mjs",
+    "evaluate:knowledge": "node scripts/evaluate-knowledge-boundary.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",

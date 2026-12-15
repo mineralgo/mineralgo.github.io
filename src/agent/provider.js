@@ -1,3 +1,4 @@
+import {classifyIntent} from './intent.js'
 import {localReferenceReply} from './localCommands.js'
 import { mockReply } from './mock.js'
 import { isDeterministicQuery } from './catalog.js'
@@ -12,7 +13,7 @@ export function createAgentProvider({ mode='mock', remote=null }={}) {
   if (mode==='remote' && typeof remote?.reply==='function') return {...remote,async reply(input){
     const reference=!input.image?localReferenceReply(input):null
     if(reference)return {...reference,provider:'local',usage:{providerCalls:0,costUsd:0}}
-    if(!input.image&&isDeterministicQuery(input.text,input.previous))return {...await mockReply(input),provider:'local',usage:{providerCalls:0,costUsd:0}}
+    if(!input.image&&classifyIntent(input.text).allowCatalogTools&&isDeterministicQuery(input.text,input.previous))return {...await mockReply(input),provider:'local',usage:{providerCalls:0,costUsd:0}}
     return remote.reply(input)
   }}
   throw new Error('An authenticated backend provider is required')
