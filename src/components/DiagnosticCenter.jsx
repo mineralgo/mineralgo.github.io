@@ -1,8 +1,9 @@
+import {agentErrorExperience} from '../agent/errorExperience.js'
 import {useEffect,useRef,useState} from 'react'
 import {useAuth} from '../hooks/useAuth.jsx'
 import {supabase,publicApi} from '../lib/supabase.js'
 import {useDialog} from '../hooks/useDialog.js'
-import {cleanReport,redact,explain,PRODUCT_VERSION} from '../diagnostics/schema.mjs'
+import {cleanReport,redact,PRODUCT_VERSION} from '../diagnostics/schema.mjs'
 import {createSupportClient,runDiagnostics} from '../diagnostics/client.mjs'
 const names={network:['浏览器联网提示','Browser network hint'],backend:['后端服务','Backend'],model:['模型通路（不调用模型）','Model path (no inference)'],quota:['调用额度','Allowance'],retrieval:['本地图鉴检索自检','Local retrieval self-check'],tools:['只读工具自检','Read-only tool self-check']}
 export const supportClient=createSupportClient({endpoint:publicApi.url+'/functions/v1/migo-support',publishableKey:publicApi.publishableKey,getSession:()=>supabase.auth.getSession(),enabled:import.meta.env.VITE_MIGO_SUPPORT_ENABLED==='true'})
@@ -38,12 +39,13 @@ export default function DiagnosticCenter({records,language}){
   finally{if(turn===generation.current)setBusy(false)}
  }
  if(!open)return null
- return <div className="diagnostic-backdrop" onClick={close}><section ref={dialog} className="diagnostic-panel" role="dialog" aria-modal="true" aria-label={say('问题诊断与反馈','Diagnostics and feedback')} onClick={e=>e.stopPropagation()}>
- <header><h2>{say('问题诊断与反馈','Diagnostics and feedback')}</h2><button onClick={close} aria-label={say('关闭诊断','Close diagnostics')}>×</button></header>
- <div className="diagnostic-body"><p>{explain(report.errorCode,en)}</p><p className="diagnostic-note">{say('不调用大模型。未验证的项目保持“未知”；本地自检不等于上次任务已完成。','No model calls. Unverified checks stay unknown; self-checks do not prove task completion.')}</p>
+ return <div className="diagnostic-backdrop" onClick={close}><section ref={dialog} className="diagnostic-panel" role="dialog" aria-modal="true" aria-label={say('石小广 · 一起解决问题','Migo · Let’s sort this out')} onClick={e=>e.stopPropagation()}>
+ <header><h2>{say('石小广 · 一起解决问题','Migo · Let’s sort this out')}</h2><button onClick={close} aria-label={say('关闭诊断','Close diagnostics')}>×</button></header>
+ <div className="diagnostic-body"><p>{report.errorCode==='NONE'?say('我会帮你检查连接和图鉴。这些检查不需要调用模型。','I can check the connection and catalog without calling a model.'):agentErrorExperience(report.errorCode,en).text}</p><p className="diagnostic-note">{say('不调用大模型。未验证的项目保持“未知”；本地自检不等于上次任务已完成。','No model calls. Unverified checks stay unknown; self-checks do not prove task completion.')}</p>
  <button onClick={()=>detect()} disabled={busy}>{say('检测问题','Run diagnostics')}</button>
- <ul>{report.checks.map(c=><li key={c.name}>{names[c.name][en?1:0]}：{({pass:en?'Passed':'通过',fail:en?'Failed':'失败',unknown:en?'Unknown':'未知',blocked:en?'Blocked':'已阻止'})[c.status]}</li>)}</ul>
+ <details><summary>{say('查看检测细节','Check details')}</summary><ul>{report.checks.map(c=><li key={c.name}>{names[c.name][en?1:0]}：{({pass:en?'Passed':'通过',fail:en?'Failed':'失败',unknown:en?'Unknown':'未知',blocked:en?'Blocked':'已阻止'})[c.status]}</li>)}</ul></details>
  <details><summary>{say('展开详细诊断报告','Detailed diagnostic report')}</summary><pre>{JSON.stringify(cleanReport(report),null,2)}</pre></details>
+ {!supportClient.enabled&&<p role="status">{say('在线反馈暂未开放；你仍可预览并导出报告保存，未确认提交就不会上传。','Online feedback is not enabled. You can preview and export the report; nothing is submitted without confirmation.')}</p>}
  <label>{say('补充说明（可选，请勿填写密码、密钥或私人信息）','Optional note — do not enter credentials or personal information')}<textarea maxLength={3000} value={note} onChange={e=>{setNote(e.target.value);setConfirmed(false)}}/></label>
  <details><summary>{say('预览脱敏后的补充说明','Preview redacted note')}</summary><p className="diagnostic-note-preview">{redact(note)||'—'}</p></details>
  <p className="diagnostic-note">{say('默认不上传聊天原文、搜索原文或原始图片。将提交上方报告和脱敏后的补充说明；服务端追踪保留期方案为90天，尚待上线审批。','No chat/search text or original images are uploaded by default. Only this report and your redacted note are submitted. Proposed retention: 90 days, pending approval.')}</p>

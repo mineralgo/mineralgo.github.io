@@ -10,7 +10,7 @@ export function createSupportClient({endpoint,publishableKey,getSession,fetcher=
  }
  return {submit:({id,report,note,confirmed,identity})=>{if(confirmed!==true)throw Error('CONFIRMATION_REQUIRED');return request('feedback',{id,report:cleanReport(report),note:redact(note),confirmed:true},identity)},
  list:(filters,identity)=>request('admin-list',filters,identity),update:(body,identity)=>request('admin-update',{...body,resolution:redact(body.resolution),regression:redact(body.regression)},identity),
- async health(url){if(!enabled)return {unavailable:true};const {data}=await getSession();try{const response=await fetcher(url,{headers:{apikey:publishableKey,...(data?.session?.access_token?{Authorization:'Bearer '+data.session.access_token}:{})},signal:AbortSignal.timeout(5000)});return {httpStatus:response.status,...await response.json()}}catch{return{unavailable:true}}},enabled}
+ async health(url){const {data}=await getSession();try{const response=await fetcher(url,{headers:{apikey:publishableKey,...(data?.session?.access_token?{Authorization:'Bearer '+data.session.access_token}:{})},signal:AbortSignal.timeout(5000)});return {httpStatus:response.status,...await response.json()}}catch{return{unavailable:true}}},enabled}
 }
 export async function runDiagnostics({records=[],last={},online=true,health=async()=>({unavailable:true}),tool=executeTool}={}){
  const report=cleanReport({...last,createdAt:new Date().toISOString()}),checks=[]

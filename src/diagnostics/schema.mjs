@@ -1,5 +1,5 @@
 import {metadata} from '../../supabase/functions/migo-agent/diagnostics.mjs'
-export const PRODUCT_VERSION='real-loop-20261214'
+export const PRODUCT_VERSION='response-care-20261215'
 export const CHECKS=['network','backend','model','quota','retrieval','tools']
 export function redact(value){
  return String(value||'').slice(0,3000).replace(/(?:sk-[a-z0-9_-]+|gh[opusr]_[a-z0-9]+|github_pat_[a-z0-9_]+|sb_secret_[a-z0-9_-]+|Bearer\s+\S+|eyJ[\w-]+\.[\w-]+\.[\w-]+)/gi,'[凭证已移除]')

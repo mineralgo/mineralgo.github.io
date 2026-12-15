@@ -37,6 +37,7 @@ const UserProfileModal = lazy(() => import('./components/UserProfileModal.jsx'))
 export default function App() {
   useAppViewport()
   const [agentOpen, setAgentOpen] = useState(false)
+  const [catalogBrowsing,setCatalogBrowsing]=useState(false)
   const [agentIds, setAgentIds] = useState(null)
   const [mapCommand, setMapCommand] = useState(null)
   const [language, setCurrentLanguage] = useState(readLanguage)
@@ -214,10 +215,11 @@ export default function App() {
         <div className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:flex-1 sm:max-w-xl">
           <SearchBar
             value={query}
-            onChange={value => {setAgentIds(null);setQuery(value)}}
+            onChange={value => {setCatalogBrowsing(false);setAgentIds(null);setQuery(value)}}
             results={filtered}
-            onSelect={id=>focusMineral(id,'search')}
-            visibleResults={query.trim().length > 0}
+            onSelect={id=>{setCatalogBrowsing(false);focusMineral(id,'search')}}
+            visibleResults={query.trim().length > 0||catalogBrowsing}
+            browseOpen={catalogBrowsing} onCloseBrowse={()=>setCatalogBrowsing(false)} closeBrowseLabel={language==='en'?'Close catalog':'收起图鉴'}
           />
         </div>
         <div className="text-xs text-stone-500 hidden sm:block">
@@ -361,6 +363,7 @@ export default function App() {
 
       <AgentDock language={language} records={originalMinerals} remoteEnabled={site.isAdmin} open={agentOpen} onOpenChange={value => {setAgentOpen(value);if(value)setSelectedId(null)}} toolContext={{
         records:originalMinerals, user, favoriteIds, toggleFavorite:toggle,
+        browseCatalog:()=>{setCatalogBrowsing(true);setSelectedId(null);setQuery('');setCategory('all');setSelectedContinent(null);setAgentIds(originalMinerals.map(m=>m.id));setAgentOpen(false)},
         search:text => retrieve(originalMinerals,text),
         openMineral:id=>focusMineral(id,'agent'),
         showOnMap:ids => {track('map_explore',{action:'agent',count:Math.min(ids.length,10000)});setSelectedId(null);setSelectedContinent(null);setQuery('');setCategory('all');setAgentIds(ids);setMapCommand({ids,nonce:Date.now()})},

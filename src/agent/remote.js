@@ -1,20 +1,9 @@
+import {agentErrorExperience} from './errorExperience.js'
 // No vendor key is accepted here. All model requests use the authenticated proxy.
-const messages={
-  RESULT_CONSTRAINT_MISMATCH:['检索结果未满足你指定的矿物和地区条件，未执行地图或收藏操作。可重试或提交反馈。','The result did not match your mineral and region constraints. No map or favorite action was performed.'],
-  MODEL_NOT_AVAILABLE:['当前免费模型未在可用目录中，未转用付费模型。请联系管理员更新配置。','The selected free model is unavailable; no paid fallback was used. Contact the administrator.'],
-  AUTH_REQUIRED:['请先登录后使用 AI 分析。','Sign in to use AI analysis.'],
-  AI_DISABLED:['AI 分析尚未启用，可继续使用图鉴和地图。','AI analysis is not enabled. The catalog and map remain available.'],
-  USER_DAILY_LIMIT:['今天的 AI 额度已用完，明天再来探索吧。','Your daily AI allowance is used up. Try again tomorrow.'],
-  SITE_DAILY_LIMIT:['今天全站 AI 额度已用完，请稍后再试。','The site AI allowance is used up for today.'],
-  NOT_ALLOWED:['AI 正在小范围测试，你的账户暂未开放。','AI is in a limited trial and is not yet available to your account.'],
-  RATE_LIMIT:['请求过于频繁，请稍等再试。','Please wait before sending another AI request.'],
-  REQUEST_TIMEOUT:['分析超时，未自动重试。可稍后检查并重试。','Analysis timed out. It was not automatically retried.'],
-  REQUEST_ALREADY_USED:['这次请求已处理或正在处理中，未重复调用模型。','This request is already processing or completed; the model was not called again.'],
-}
 export class RemoteAgentError extends Error {
   constructor(code,diagnostic=null){super(code);this.code=code;this.diagnostic=diagnostic}
 }
-export function agentErrorText(error,en){const pair=messages[error?.code];return pair?pair[en?1:0]:(en?'AI is temporarily unavailable. It was not automatically retried.':'AI 暂时不可用，未自动重试。')}
+export function agentErrorText(error,en){return agentErrorExperience(error,en).text}
 export function boundedHistory(messages){
   const result=[];let remaining=6000
   for(const message of messages.slice(-3).reverse()){
