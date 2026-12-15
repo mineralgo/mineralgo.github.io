@@ -30,7 +30,17 @@ export function createTracker({enabled=false,storage,sessionStorage,now=()=>Date
   inflight=Promise.resolve().then(()=>send(body,generation))
   try{await inflight;if(version===epoch&&generation===identity&&allowed())queue.splice(0,body.events.length);return true}catch{return false}finally{inflight=null}
  }
- return {track,flush,allowed,
+ async function submit(name,props={},eventId=id()){
+  if(!allowed())return {status:'local_only'}
+  const generation=identity,version=epoch
+  try{
+   const v=visitor(),event=validateEvent({id:eventId,name,props})
+   const body={visitorId:v.id,sessionId:session(),utm:v.utm,events:[event]}
+   await send(body,generation)
+   return version===epoch&&generation===identity&&allowed()?{status:'sent'}:{status:'identity_changed'}
+  }catch{return {status:'failed'}}
+ }
+ return {track,submit,flush,allowed,
   consent:()=>consent,
   setConsent(value){epoch++;consent=value===true;put(CONSENT_KEY,consent?'yes':'no');queue=[];lastHeartbeat=now();if(!consent){visitorState=null;sessionState=null;try{storage?.removeItem(VISITOR_KEY);sessionStorage?.removeItem(SESSION_KEY)}catch{}}else if(allowed()){track('page_view');if(identity)track('auth_identified')}},
   identify(user){const next=user||null;if(next===identity)return;epoch++;identity=next;queue=[];sessionState=null;try{sessionStorage?.removeItem(SESSION_KEY)}catch{};if(allowed()){track('page_view');if(identity)track('auth_identified')}},

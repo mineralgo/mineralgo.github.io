@@ -13,6 +13,9 @@ export const tracker=createTracker({
   const response=await fetch(publicApi.url+'/functions/v1/atlas-analytics/collect',{method:'POST',redirect:'error',keepalive:true,
    headers:{'Content-Type':'application/json',apikey:publicApi.publishableKey,...(session?{Authorization:'Bearer '+session.access_token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(8000)})
   if(!response.ok)throw Error('COLLECTION_UNAVAILABLE')
+  const receipt=await response.json()
+  if(receipt.excluded||!Number.isInteger(receipt.accepted)||receipt.accepted<0||receipt.accepted>body.events.length)throw Error('COLLECTION_NOT_ACKNOWLEDGED')
+  return receipt
  }
 })
 export const track=(name,props)=>{try{return tracker.track(name,props)}catch{return false}}

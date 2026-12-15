@@ -82,7 +82,7 @@ export default function AnalyticsDashboard(){
      <Metric label="服务端平均 / P95耗时" value={number(report.agent.meanLatencyMs)+' / '+number(report.agent.p95LatencyMs)+' ms'} note={'已知时长样本 '+report.agent.latencySamples}/>
      <Metric label="输入 / 输出 Token（已知）" value={number(report.agent.promptTokens.value)+' / '+number(report.agent.completionTokens.value)} note={'未知请求 '+report.agent.promptTokens.unknown+' / '+report.agent.completionTokens.unknown}/>
      <Metric label="实际费用 USD（已知部分）" value={number(report.agent.costUsd.value)} note={'未知费用请求 '+report.agent.costUsd.unknown+'；未知不算0'}/>
-    </div><h3>请求状态</h3><Table headers={['状态','数量']} rows={Object.entries(report.agent.statuses)}/>
+    </div><h3>用户补充的未完成原因</h3><Table headers={['原因代码','任务数']} rows={Object.entries(report.agent.failureReasons||{})}/><h3>请求状态</h3><Table headers={['状态','数量']} rows={Object.entries(report.agent.statuses)}/>
     <h3>模型检索工具（服务端）</h3><Table headers={['工具:结果','次数']} rows={Object.entries(report.agent.serverTools)}/>
     <h3>网站工具（客户端上报，非数据库权威凭证）</h3><Table headers={['工具:结果','次数']} rows={Object.entries(report.agent.clientTools)}/>
     <h3>异常类型（已到预占后的服务端记录）</h3><Table headers={['错误代码','次数']} rows={Object.entries(report.agent.errors)}/></section>

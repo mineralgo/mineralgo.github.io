@@ -2,14 +2,14 @@ import {receipt} from '../migo-billing/core.mjs'
 import {metadata,emit,usageFields,upstreamCode,retryAfter,assistantToolMessage,safeCode} from './diagnostics.mjs'
 import {healthResult} from './health.mjs'
 import {PRODUCT_VERSION} from '../../../src/diagnostics/schema.mjs'
-import { retrieve } from '../../../src/agent/catalog.js'
+import { retrieve,searchCatalog,resolveQueryFilters,constrainResultIds,CATEGORY_KEYS } from '../../../src/agent/catalog.js'
 import { AgentError,fail,fields,uuid,readJSON,validateInput,validateModel,REPLY_SCHEMA,validateReply } from './validation.mjs'
 
 const ORIGIN='https://mineralgo.github.io'
 const API='https://openrouter.ai/api/v1'
 const MAX_OUTPUT=900
 const functions=[
-  {type:'function',function:{name:'search_minerals',description:'Search existing MineralGo mineral, region, color or mythology records. No external search.',parameters:{type:'object',properties:{query:{type:'string',maxLength:1000}},required:['query'],additionalProperties:false}}},
+  {type:'function',function:{name:'search_minerals',description:'Search existing MineralGo mineral, region, color or mythology records. No external search.',parameters:{type:'object',properties:{query:{type:'string',maxLength:1000},category:{type:'string',enum:CATEGORY_KEYS},continent:{type:'string',enum:['europe','asia','africa','north_america','south_america','oceania']},region:{type:'string',maxLength:100}},required:['query'],additionalProperties:false}}},
   {type:'function',function:{name:'get_mineral_record',description:'Read an existing catalog record and its cultural narratives. These narratives are not scientific evidence.',parameters:{type:'object',properties:{id:{type:'string'}},required:['id'],additionalProperties:false}}},
 ]
 function key(env,name,legacy){
@@ -101,7 +101,7 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),logger=
         if(token){const auth=await fetcher(url+'/auth/v1/user',{headers:{apikey:publishable,Authorization:token},signal:abort.signal,redirect:'error'});if(!auth.ok)fail('AUTH_REQUIRED',401);const user=await readJSON(auth,64000);if(!uuid(user.id)||user.is_anonymous||user.role!=='authenticated')fail('AUTH_REQUIRED',401);userId=user.id}
         const snapshot=billingEnabled?await bill('health',{userId}):await rpc('migo_health_snapshot',{p_user_id:userId})
         const h=healthResult({configured:true,runtimeEnabled:env.MIGO_ENABLED==='true',snapshot,now:clock()})
-        return answer(h.body,h.http)
+        return answer({...h.body,productVersion:PRODUCT_VERSION,models:Object.fromEntries(['text','vision','research'].map(kind=>{const value={text:env.MIGO_TEXT_MODEL,vision:env.MIGO_VISION_MODEL,research:env.MIGO_RESEARCH_MODEL}[kind];return [kind,typeof value==='string'&&/^[a-z0-9._/-]{1,180}:free$/i.test(value)?value:null]}))},h.http)
       }
       if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))fail('CONTENT_TYPE',415)
       const token=request.headers.get('authorization')
@@ -132,7 +132,12 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),logger=
       const raw=await jsonFetch(`${url}/rest/v1/minerals?select=id,name,name_en,region,region_en,coordinates,continent,category,mineral_type,color,stories,sources,themes&limit=500`,{headers:{apikey:publishable,Authorization:token}},4000000)
       if(!Array.isArray(raw)||raw.length>500)fail('CATALOG_UNAVAILABLE',503)
       const records=raw.map(m=>({...m,coordinates:Array.isArray(m.coordinates)?m.coordinates:[m.coordinates?.lat,m.coordinates?.lng]}))
-      const previous={ids:input.previousIds.filter(id=>records.some(m=>m.id===id))}
+      let contextFilters=null
+      for(const message of input.history.filter(h=>h.role==='user')){
+        const parsed=resolveQueryFilters(message.content,{filters:contextFilters})
+        if(parsed.terms.length||parsed.continent||parsed.theme||parsed.scopes.length)contextFilters=parsed
+      }
+      const previous={ids:input.previousIds.filter(id=>records.some(m=>m.id===id)),filters:contextFilters}
       const first=retrieve(records,input.text,previous).slice(0,4)
       const allowedIds=new Set(first.map(m=>m.id))
       const short=value=>String(value||'').slice(0,100)
@@ -164,12 +169,21 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),logger=
           const toolStarted=clock()
           let found
           if(call.function.name==='search_minerals'){
-            fields(args,['query']);if(typeof args.query!=='string'||!args.query.trim()||args.query.length>1000)fail('INVALID_TOOL',502)
-            found=retrieve(records,args.query,previous).slice(0,4)
+            try{fields(args,['query','category','continent','region'],['query'])}catch{fail('INVALID_TOOL',502)}
+            if(args.category!==undefined&&!CATEGORY_KEYS.includes(args.category)||args.continent!==undefined&&!['europe','asia','africa','north_america','south_america','oceania'].includes(args.continent)||args.region!==undefined&&(typeof args.region!=='string'||args.region.length>100))fail('INVALID_TOOL',502)
+            if(typeof args.query!=='string'||!args.query.trim()||args.query.length>1000)fail('INVALID_TOOL',502)
+            found=searchCatalog(retrieve(records,args.query,previous),{category:args.category,continent:args.continent,region:args.region}).slice(0,4)
           }else{
-            fields(args,['id']);if(typeof args.id!=='string')fail('INVALID_TOOL',502)
+            try{fields(args,['id'])}catch{fail('INVALID_TOOL',502)};if(typeof args.id!=='string')fail('INVALID_TOOL',502)
             found=records.filter(m=>m.id===args.id).slice(0,1)
           }
+          if(!input.image){
+            const checked=constrainResultIds(records,input.text,found.map(m=>m.id),previous)
+            found=found.filter(m=>checked.ids.includes(m.id))
+          }
+          const filters=call.function.name==='search_minerals'?resolveQueryFilters(args.query,previous):null
+          const safeArguments=call.function.name==='get_mineral_record'?{recordId:records.some(m=>m.id===args.id)?args.id:null}:{querySha256:await digest(args.query),queryTerms:(filters.terms||[]).map(a=>a[0]),excludedTerms:(filters.excludedTerms||[]).map(a=>a[0]),continent:args.continent||filters.continent||null,category:args.category||null,unrecognizedScopeCount:filters.scopes.length}
+          try{logger({event:'migo.tool_evidence',traceId,requestId:inputRequestId,productVersion:PRODUCT_VERSION,model:selectedModel,tool:call.function.name,arguments:safeArguments,resultIds:found.map(m=>m.id),resultCount:found.length,durationMs:clock()-toolStarted})}catch{}
           span('tool',call.function.name,found.length?'succeeded':'empty',null,clock()-toolStarted)
           diagnostic({stage:'tool_execution',tool:call.function.name,outcome:'succeeded',durationMs:clock()-toolStarted})
           activeTool=null
@@ -182,6 +196,7 @@ export function createHandler({env={},fetcher=fetch,clock=()=>Date.now(),logger=
       let parsed;try{parsed=JSON.parse(message.content)}catch{fail('INVALID_MODEL_RESPONSE',502)}
       stage='reply_validation'
       const reply=validateReply(parsed,allowedIds,!!input.image,input.language==='en')
+      if(!input.image&&constrainResultIds(records,input.text,reply.ids,previous).rejectedIds.length)fail('RESULT_CONSTRAINT_MISMATCH',502)
       complete=true
       stage='finalize'
       const finalized=await finishLedger({p_request_id:reservation,p_user_id:userId,p_status:usage.cost===null?'uncertain':'succeeded',p_prompt_tokens:usage.promptTokens,p_completion_tokens:usage.completionTokens,p_actual_cost_usd:usage.cost,p_latency_ms:Math.max(0,Math.round(clock()-started)),p_provider_calls:attempts})

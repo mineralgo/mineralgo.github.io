@@ -298,3 +298,19 @@ body {
  .billing-page dl>div{display:flex;flex-wrap:wrap;gap:.5rem;padding:.25rem 0} .billing-page dt{min-width:12rem;color:#a8a29e} .billing-page dd{overflow-wrap:anywhere} .billing-page .analytics-card form label{display:inline-flex;flex-direction:column;margin:.5rem;max-width:100%} .billing-page .analytics-card input{max-width:100%;background:#1b2329;border:1px solid #45504d;padding:.4rem}
 
 .billing-page .analytics-card{border:1px solid #344349;border-radius:10px;background:#172226;padding:16px;margin-bottom:16px;min-width:0;overflow-wrap:anywhere}.billing-page header{flex-wrap:wrap}.billing-page .analytics-card details{margin:.6rem 0}.billing-page .analytics-card svg{display:block}
+
+/* Bounded mobile conversation: compact by default; existing desktop layout retained. */
+.agent-feedback{align-items:center}.agent-feedback-status{flex-basis:100%;font-size:11px;line-height:1.5}
+.agent-feedback-reason{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;max-width:100%}
+.agent-feedback-reason select{min-width:0;max-width:100%;background:#18202d;color:#d3d6da;border:1px solid #43584a;padding:5px;border-radius:5px}
+.agent-feedback button[aria-pressed="true"]{border-color:#c49b59;background:#3a3326}
+.agent-expand{display:none}
+@media(max-width:639px){
+ .agent-dock{bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + var(--agent-keyboard-offset,0px))}
+ .agent-expand{display:inline-block}
+ .agent-panel{display:flex;flex-direction:column;max-height:min(calc(var(--agent-vh,1dvh)*22),180px)}
+ .agent-heading,.agent-panel-footer{flex-shrink:0}.agent-note{display:none}
+ .agent-messages{min-height:0;flex:1;max-height:none}
+ .agent-dock[data-panel-expanded="true"] .agent-panel{max-height:min(calc(var(--agent-vh,1dvh)*48),400px)}
+ .agent-heading{padding-top:2px}.agent-panel-footer{padding-bottom:2px}
+}

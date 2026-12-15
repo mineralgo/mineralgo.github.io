@@ -1,5 +1,7 @@
 // No vendor key is accepted here. All model requests use the authenticated proxy.
 const messages={
+  RESULT_CONSTRAINT_MISMATCH:['检索结果未满足你指定的矿物和地区条件，未执行地图或收藏操作。可重试或提交反馈。','The result did not match your mineral and region constraints. No map or favorite action was performed.'],
+  MODEL_NOT_AVAILABLE:['当前免费模型未在可用目录中，未转用付费模型。请联系管理员更新配置。','The selected free model is unavailable; no paid fallback was used. Contact the administrator.'],
   AUTH_REQUIRED:['请先登录后使用 AI 分析。','Sign in to use AI analysis.'],
   AI_DISABLED:['AI 分析尚未启用，可继续使用图鉴和地图。','AI analysis is not enabled. The catalog and map remain available.'],
   USER_DAILY_LIMIT:['今天的 AI 额度已用完，明天再来探索吧。','Your daily AI allowance is used up. Try again tomorrow.'],

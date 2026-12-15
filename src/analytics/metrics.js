@@ -63,7 +63,7 @@ export function buildReport(snapshot,options,now=Date.now()){
    statuses:Object.fromEntries(['reserved','succeeded','failed','uncertain'].map(s=>[s,requests.filter(r=>r.status===s).length])),
    providerAttempts:requests.reduce((n,r)=>n+(r.provider_calls||0),0),promptTokens:sumKnown('prompt_tokens'),completionTokens:sumKnown('completion_tokens'),costUsd:sumKnown('actual_cost_usd'),
    latencySamples:latencies.length,meanLatencyMs:latencies.length?latencies.reduce((a,b)=>a+b,0)/latencies.length:null,p95LatencyMs:latencies.length?latencies[Math.ceil(latencies.length*.95)-1]:null,
-   taskCompletionRate:ratio(rated.filter(e=>e.props.completed).length,rated.length),feedbackSamples:rated.length,feedbackCoverage:ratio(rated.length,lastResults.size),
+   failureReasons:rated.filter(e=>e.props.completed===false&&e.props.reason).reduce((o,e)=>{o[e.props.reason]=(o[e.props.reason]||0)+1;return o},{}),taskCompletionRate:ratio(rated.filter(e=>e.props.completed).length,rated.length),feedbackSamples:rated.length,feedbackCoverage:ratio(rated.length,lastResults.size),
    clientResponseSuccessRate:ratio(results.filter(e=>e.props.ok).length,results.length),cacheHitRate:ratio(routes.cache,routes.cache+routes.remote),routes,
    serverTools:spans.filter(s=>s.kind==='tool').reduce((o,s)=>{const k=s.tool+':'+s.outcome;o[k]=(o[k]||0)+1;return o},{}),
    clientTools:events.filter(e=>e.name==='agent_tool').reduce((o,e)=>{const k=e.props.tool+':'+(e.props.ok?'succeeded':'failed');o[k]=(o[k]||0)+1;return o},{}),errors:errorCounts},

@@ -20,5 +20,5 @@ export async function mockReply({ text, image, records, previous, english }) {
       ? (english ? 'These records contain related cultural stories. They are cataloged narratives, not scientific evidence; consult the record sources for historical verification.' : '这些图鉴含有相关文化故事。故事属于资料中的叙事与传说，不是科学证据；历史真实性请结合图鉴所附来源核实。')
       : (english ? `Found ${ids.length} catalog records. Their known localities are shown on the map. Open a card to inspect the existing information and sources.` : `找到 ${ids.length} 条图鉴，已将资料中的已知产地显示在地图上。点击卡片可查看现有资料和来源。`)
   const warning = comparison && /蓝色托帕|blue topaz/i.test(text) ? (english ? '\nThe catalog has imperial topaz, but no separate blue topaz record; it cannot substitute for blue topaz.' : '\n当前只有帝王托帕石记录，没有单独的蓝色托帕石图鉴，不能将其当作蓝色托帕石。') : ''
-  return { text:textResult+warning, ids, comparison, culture, pendingFavorite: favorite && ids.length === 1 ? { id:ids[0],value:!remove } : null, needsFavoriteChoice:favorite && ids.length>1 }
+  return { text:textResult+warning, ids, actions:ids.length===1&&/打开|查看详情|\bopen\b|view details/i.test(text)?[{name:'open_mineral',args:{id:ids[0]}}]:[], comparison, culture, pendingFavorite: favorite && ids.length === 1 ? { id:ids[0],value:!remove } : null, needsFavoriteChoice:favorite && ids.length>1 }
 }
