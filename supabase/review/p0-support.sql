@@ -40,14 +40,22 @@ returns jsonb language plpgsql security definer set search_path='' as $fn$
 declare existing atlas_support.feedback%rowtype;result jsonb;feedback_rows jsonb;trace_rows jsonb;report jsonb;k text;
 begin
  if coalesce((auth.jwt()->>'is_anonymous')::boolean,false)then raise exception 'AUTH_REQUIRED' using errcode='42501';end if;
- if auth.uid() is null or auth.uid()<>p_actor then raise exception 'AUTH_REQUIRED' using errcode='42501';end if;
+ if p_actor is null or auth.uid() is null or auth.uid() is distinct from p_actor then raise exception 'AUTH_REQUIRED' using errcode='42501';end if;
  if p_action='status'then return jsonb_build_object('ready',true,'enabled',(select enabled from atlas_support.settings where id));end if;
- if p_action='feedback'and not(select enabled from atlas_support.settings where id)then raise exception 'SUPPORT_DISABLED';end if;
+ if p_action='feedback' and (select enabled from atlas_support.settings where id) is not true then raise exception 'SUPPORT_DISABLED';end if;
  if p_action='feedback' then
   if p_data->'confirmed' is distinct from 'true'::jsonb then raise exception 'CONFIRMATION_REQUIRED';end if;
-  if p_data is null or jsonb_typeof(p_data)<>'object' or jsonb_typeof(p_data->'report')<>'object' or length(coalesce(p_data->>'note',''))>3000 then raise exception 'INVALID_REPORT';end if;
+  if jsonb_typeof(p_data) is distinct from 'object'
+     or jsonb_typeof(p_data->'report') is distinct from 'object'
+     or coalesce(p_data->>'id','') !~* '^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$'
+     or (p_data ? 'note' and jsonb_typeof(p_data->'note') is distinct from 'string')
+     or length(coalesce(p_data->>'note',''))>3000 then raise exception 'INVALID_REPORT';end if;
   report:=p_data->'report';
-  if length(report::text)>12000 then raise exception 'INVALID_REPORT';end if;
+  if jsonb_typeof(report->'checks') is distinct from 'array' then raise exception 'INVALID_REPORT';end if;
+  if jsonb_array_length(report->'checks')>11 or length(report::text)>12000 then raise exception 'INVALID_REPORT';end if;
+  if exists(select 1 from jsonb_array_elements(report->'checks') c
+      where jsonb_typeof(c) is distinct from 'object' or jsonb_typeof(c->'name') is distinct from 'string'
+         or jsonb_typeof(c->'status') is distinct from 'string') then raise exception 'INVALID_REPORT';end if;
   if exists(select 1 from jsonb_each_text(report)e where e.key in('traceId','requestId')and e.value is not null and e.value!~*'^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$')then raise exception 'INVALID_REPORT';end if;
   for k in select jsonb_object_keys(report) loop
    if k<>all(array['schemaVersion','productVersion','traceId','requestId','stage','errorCode','model','durationMs','httpStatus','promptTokens','completionTokens','costUsd','checks','createdAt'])then raise exception 'INVALID_REPORT';end if;
@@ -59,14 +67,13 @@ begin
   if exists(select 1 from jsonb_array_elements(report->'checks')c where c?'reason'and (jsonb_typeof(c->'reason')<>'string'or c->>'reason'<>all(array['NOT_CHECKED','BROWSER_OFFLINE','HTTP_REACHABLE','FETCH_FAILED','BACKEND_RESPONDED','BACKEND_DEPENDENCY_FAILED','SESSION_VERIFIED','SIGN_IN_REQUIRED','SESSION_REJECTED','CONFIG_READY_NO_INFERENCE','KEY_NOT_CONFIGURED','MODEL_NOT_CONFIGURED','MODEL_NOT_ALLOWED','MODEL_DISABLED','MODEL_NOT_LISTED','MODEL_NOT_FREE','MODEL_CAPABILITY_MISSING','BUDGET_POLICY_BLOCKED','PUBLIC_API_REACHABLE_AUTH_UNTESTED','PUBLIC_API_UNREACHABLE','RECENT_API_RESPONSE','RECENT_API_FAILURE','NO_RECENT_AUTHENTICATED_PROBE','ALLOWANCE_AVAILABLE','ALLOWANCE_EXHAUSTED','USER_NOT_ALLOWED','SNAPSHOT_UNAVAILABLE','NO_REQUEST_EVIDENCE','REQUEST_SUCCEEDED','REQUEST_FAILED','REQUEST_PENDING','TOOL_EXECUTED','TOOL_FAILED','NO_TOOL_EVIDENCE','CATALOG_READABLE','CATALOG_EMPTY','CATALOG_READ_FAILED','LOCAL_SELF_CHECK','SELF_CHECK_FAILED','FEEDBACK_READY','SUPPORT_DISABLED','SUPPORT_NOT_DEPLOYED','DIAGNOSTIC_RATE_LIMITED','LEGACY_HEALTH_ONLY'])))then raise exception 'INVALID_REPORT';end if;
   if exists(select 1 from jsonb_array_elements(report->'checks')c where c?'source'and (jsonb_typeof(c->'source')<>'string'or c->>'source'<>all(array['none','browser_hint','http','auth','database','public_catalog','request_record','local_self_check','edge'])))then raise exception 'INVALID_REPORT';end if;
   if exists(select 1 from jsonb_array_elements(report->'checks')c where c->>'checkedAt'is not null and (jsonb_typeof(c->'checkedAt')<>'string'or c->>'checkedAt'!~'^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$'))then raise exception 'INVALID_REPORT';end if;
-  if jsonb_typeof(report->'checks')<>'array' or jsonb_array_length(report->'checks')>11 then raise exception 'INVALID_REPORT';end if;
   if exists(select 1 from jsonb_array_elements(report->'checks') c where jsonb_typeof(c)<>'object' or exists(select 1 from jsonb_object_keys(c) ck where ck<>all(array['name','status','reason','source','checkedAt'])))then raise exception 'INVALID_REPORT';end if;
   -- Defense in depth against direct RPC calls bypassing browser/proxy redaction.
   if (report::text||coalesce(p_data->>'note','')) ~* '(sk-|sb_secret_|ghp_|github_pat_|Bearer[ ]|eyJ[A-Za-z0-9_-]+[.]|Cookie[ ]*[:=]|password[ ]*[:=]|api[_ -]?key[ ]*[:=])' then raise exception 'INVALID_REPORT';end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext(p_actor::text),19013);
   select * into existing from atlas_support.feedback where id=(p_data->>'id')::uuid;
   if found then
-   if existing.user_id<>p_actor or existing.report<>report or existing.note<>coalesce(p_data->>'note','')then raise exception 'FEEDBACK_CONFLICT';end if;
+   if existing.user_id is distinct from p_actor or existing.report is distinct from report or existing.note is distinct from coalesce(p_data->>'note','')then raise exception 'FEEDBACK_CONFLICT';end if;
    return jsonb_build_object('id',existing.id,'saved',true,'duplicate',true);
   end if;
   perform pg_catalog.pg_advisory_xact_lock(19013,0);
@@ -75,7 +82,7 @@ begin
   insert into atlas_support.feedback(id,user_id,report,note)values((p_data->>'id')::uuid,p_actor,report,coalesce(p_data->>'note',''));
   return jsonb_build_object('id',p_data->>'id','saved',true);
  end if;
- if not public.is_atlas_admin()then raise exception 'ADMIN_REQUIRED' using errcode='42501';end if;
+ if public.is_atlas_admin() is not true then raise exception 'ADMIN_REQUIRED' using errcode='42501';end if;
  if p_action='admin-list'then
   if p_data->>'from' is null or p_data->>'to' is null or (p_data->>'to')::date<(p_data->>'from')::date or (p_data->>'to')::date-(p_data->>'from')::date>89 or (p_data->>'to')::date>(clock_timestamp()at time zone'UTC')::date then raise exception 'INVALID_FILTERS';end if;
   select coalesce(jsonb_agg(to_jsonb(x)-'user_id'),'[]')into feedback_rows from(
