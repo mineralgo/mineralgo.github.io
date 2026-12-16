@@ -361,7 +361,7 @@ export default function App() {
         />
       </main>
 
-      <AgentDock language={language} records={originalMinerals} remoteEnabled={site.isAdmin} open={agentOpen} onOpenChange={value => {setAgentOpen(value);if(value)setSelectedId(null)}} toolContext={{
+      <AgentDock language={language} records={originalMinerals} remoteEnabled={!!user} open={agentOpen} onOpenChange={value => {setAgentOpen(value);if(value)setSelectedId(null)}} toolContext={{
         records:originalMinerals, user, favoriteIds, toggleFavorite:toggle,
         browseCatalog:()=>{setCatalogBrowsing(true);setSelectedId(null);setQuery('');setCategory('all');setSelectedContinent(null);setAgentIds(originalMinerals.map(m=>m.id));setAgentOpen(false)},
         search:text => retrieve(originalMinerals,text),
