@@ -41,7 +41,8 @@ declare existing atlas_support.feedback%rowtype;result jsonb;feedback_rows jsonb
 begin
  if coalesce((auth.jwt()->>'is_anonymous')::boolean,false)then raise exception 'AUTH_REQUIRED' using errcode='42501';end if;
  if auth.uid() is null or auth.uid()<>p_actor then raise exception 'AUTH_REQUIRED' using errcode='42501';end if;
- if not(select enabled from atlas_support.settings where id)then raise exception 'SUPPORT_DISABLED';end if;
+ if p_action='status'then return jsonb_build_object('ready',true,'enabled',(select enabled from atlas_support.settings where id));end if;
+ if p_action='feedback'and not(select enabled from atlas_support.settings where id)then raise exception 'SUPPORT_DISABLED';end if;
  if p_action='feedback' then
   if p_data->'confirmed' is distinct from 'true'::jsonb then raise exception 'CONFIRMATION_REQUIRED';end if;
   if p_data is null or jsonb_typeof(p_data)<>'object' or jsonb_typeof(p_data->'report')<>'object' or length(coalesce(p_data->>'note',''))>3000 then raise exception 'INVALID_REPORT';end if;
@@ -54,9 +55,12 @@ begin
   if exists(select 1 from jsonb_each(report) e where e.key in('productVersion','traceId','requestId','stage','errorCode','model','createdAt')and jsonb_typeof(e.value)not in('string','null'))then raise exception 'INVALID_REPORT';end if;
   if exists(select 1 from jsonb_each(report) e where e.key in('schemaVersion','durationMs','httpStatus','promptTokens','completionTokens','costUsd')and jsonb_typeof(e.value)not in('number','null'))then raise exception 'INVALID_REPORT';end if;
   if report->>'productVersion'!~'^[A-Za-z0-9._-]{1,80}$'or report->>'errorCode'!~'^[A-Z_]{1,64}$'or report->>'stage'<>all(array['health','auth','input','reserve','model_catalog','catalog_read','model_initial','tool_execution','model_final','reply_validation','finalize','request'])then raise exception 'INVALID_REPORT';end if;
-  if exists(select 1 from jsonb_array_elements(report->'checks')c where c->>'name'<>all(array['network','backend','model','quota','retrieval','tools'])or c->>'status'<>all(array['pass','fail','unknown','blocked']))then raise exception 'INVALID_REPORT';end if;
-  if jsonb_typeof(report->'checks')<>'array' or jsonb_array_length(report->'checks')>6 then raise exception 'INVALID_REPORT';end if;
-  if exists(select 1 from jsonb_array_elements(report->'checks') c where jsonb_typeof(c)<>'object' or exists(select 1 from jsonb_object_keys(c) ck where ck<>all(array['name','status'])))then raise exception 'INVALID_REPORT';end if;
+  if exists(select 1 from jsonb_array_elements(report->'checks')c where c->>'name'<>all(array['network','backend','auth','model','api','quota','response','retrieval','tools','localTools','feedback'])or c->>'status'<>all(array['pass','fail','unknown','blocked']))then raise exception 'INVALID_REPORT';end if;
+  if exists(select 1 from jsonb_array_elements(report->'checks')c where c?'reason'and (jsonb_typeof(c->'reason')<>'string'or c->>'reason'<>all(array['NOT_CHECKED','BROWSER_OFFLINE','HTTP_REACHABLE','FETCH_FAILED','BACKEND_RESPONDED','BACKEND_DEPENDENCY_FAILED','SESSION_VERIFIED','SIGN_IN_REQUIRED','SESSION_REJECTED','CONFIG_READY_NO_INFERENCE','KEY_NOT_CONFIGURED','MODEL_NOT_CONFIGURED','MODEL_NOT_ALLOWED','MODEL_DISABLED','MODEL_NOT_LISTED','MODEL_NOT_FREE','MODEL_CAPABILITY_MISSING','BUDGET_POLICY_BLOCKED','PUBLIC_API_REACHABLE_AUTH_UNTESTED','PUBLIC_API_UNREACHABLE','RECENT_API_RESPONSE','RECENT_API_FAILURE','NO_RECENT_AUTHENTICATED_PROBE','ALLOWANCE_AVAILABLE','ALLOWANCE_EXHAUSTED','USER_NOT_ALLOWED','SNAPSHOT_UNAVAILABLE','NO_REQUEST_EVIDENCE','REQUEST_SUCCEEDED','REQUEST_FAILED','REQUEST_PENDING','TOOL_EXECUTED','TOOL_FAILED','NO_TOOL_EVIDENCE','CATALOG_READABLE','CATALOG_EMPTY','CATALOG_READ_FAILED','LOCAL_SELF_CHECK','SELF_CHECK_FAILED','FEEDBACK_READY','SUPPORT_DISABLED','SUPPORT_NOT_DEPLOYED','DIAGNOSTIC_RATE_LIMITED','LEGACY_HEALTH_ONLY'])))then raise exception 'INVALID_REPORT';end if;
+  if exists(select 1 from jsonb_array_elements(report->'checks')c where c?'source'and (jsonb_typeof(c->'source')<>'string'or c->>'source'<>all(array['none','browser_hint','http','auth','database','public_catalog','request_record','local_self_check','edge'])))then raise exception 'INVALID_REPORT';end if;
+  if exists(select 1 from jsonb_array_elements(report->'checks')c where c->>'checkedAt'is not null and (jsonb_typeof(c->'checkedAt')<>'string'or c->>'checkedAt'!~'^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$'))then raise exception 'INVALID_REPORT';end if;
+  if jsonb_typeof(report->'checks')<>'array' or jsonb_array_length(report->'checks')>11 then raise exception 'INVALID_REPORT';end if;
+  if exists(select 1 from jsonb_array_elements(report->'checks') c where jsonb_typeof(c)<>'object' or exists(select 1 from jsonb_object_keys(c) ck where ck<>all(array['name','status','reason','source','checkedAt'])))then raise exception 'INVALID_REPORT';end if;
   -- Defense in depth against direct RPC calls bypassing browser/proxy redaction.
   if (report::text||coalesce(p_data->>'note','')) ~* '(sk-|sb_secret_|ghp_|github_pat_|Bearer[ ]|eyJ[A-Za-z0-9_-]+[.]|Cookie[ ]*[:=]|password[ ]*[:=]|api[_ -]?key[ ]*[:=])' then raise exception 'INVALID_REPORT';end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext(p_actor::text),19013);
@@ -140,6 +144,32 @@ from atlas_ai.configuration c where id;
 $fn$;
 revoke all on function public.migo_health_snapshot(uuid)from public,anon,authenticated;
 grant execute on function public.migo_health_snapshot(uuid)to service_role;
+-- Service-only, read-only narrow snapshot. Never returns user identities or raw content.
+create function public.migo_support_snapshot(p_user_id uuid,p_request_id uuid default null)
+returns jsonb language plpgsql security invoker set search_path=''as $fn$
+declare c atlas_ai.configuration%rowtype;r atlas_ai.requests%rowtype;user_used integer;site_used integer;request_data jsonb;tool_data jsonb;upstream_at timestamptz;upstream_status integer;paid boolean:=false;
+begin
+ select * into strict c from atlas_ai.configuration where id;
+ select count(*) into user_used from atlas_ai.requests where user_id=p_user_id and day=(clock_timestamp()at time zone'UTC')::date;
+ select count(*) into site_used from atlas_ai.requests where day=(clock_timestamp()at time zone'UTC')::date;
+ select * into r from atlas_ai.requests where user_id=p_user_id and(p_request_id is null or id=p_request_id)order by created_at desc limit 1;
+ if r.id is not null then
+  if to_regclass('atlas_billing.calls')is not null then
+   select created_at,http_status into upstream_at,upstream_status from atlas_billing.calls where request_id=r.id and user_id=p_user_id and round>0 order by round desc limit 1;
+  end if;
+  request_data:=jsonb_build_object('status',r.status,'at',r.created_at,'upstreamAt',upstream_at,'upstreamStatus',upstream_status);
+  select jsonb_build_object('failed',bool_or(payload->>'outcome'='failed'),'at',max(created_at))into tool_data from atlas_support.traces where user_id=p_user_id and payload->>'requestId'=r.id::text and payload->>'stage'='tool_execution'having count(*)>0;
+ end if;
+ if to_regclass('atlas_billing.policy')is not null then select paid_enabled into paid from atlas_billing.policy where id;end if;
+ return jsonb_build_object('enabled',c.enabled,'freeOnly',c.free_only,'dailyBudgetUsd',c.daily_budget_usd,'allowedModels',c.allowed_models,'paidEnabled',paid,
+ 'supportEnabled',(select enabled from atlas_support.settings where id),
+ 'userAllowed',coalesce(p_user_id=any(c.allowed_users),false),'siteExhausted',site_used>=c.site_daily_limit,'userExhausted',user_used>=c.user_daily_limit,
+ 'siteRemaining',greatest(0,c.site_daily_limit-site_used),'userRemaining',greatest(0,c.user_daily_limit-user_used),'request',request_data,'tool',tool_data);
+end $fn$;
+revoke all on function public.migo_support_snapshot(uuid,uuid)from public,anon,authenticated;
+grant execute on function public.migo_support_snapshot(uuid,uuid)to service_role;
+
+
 -- Explicit maintenance only. No cron is installed. Unresolved billing traces stay.
 grant select,delete on atlas_support.feedback to service_role;
 grant delete on atlas_support.traces to service_role;

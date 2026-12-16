@@ -1,3 +1,4 @@
+import {analyzeTask,normalizeTask} from './taskGrammar.js'
 import { getContinents } from '../data/continents.js'
 
 const groups = [
@@ -82,9 +83,9 @@ export function searchCatalog(records,filters){
  })
 }
 export function constrainResultIds(records,text,ids,previous={}){
- let filters=resolveQueryFilters(text,previous)
+ let filters=catalogTask(text,previous)?.filters||resolveQueryFilters(text,previous)
  // Comparison targets are alternatives, not an impossible intersection.
- if(/比较|对比|\b(?:compare|versus|vs)\b/i.test(text))filters={...filters,terms:filters.terms.filter(a=>regionAliases.has(a[0]))}
+ if(analyzeTask(text).families.includes('comparison'))filters={...filters,terms:filters.terms.filter(a=>regionAliases.has(a[0]))}
  const allowed=new Set(searchCatalog(records,filters).map(r=>r.id))
  return {ids:ids.filter(id=>allowed.has(id)),rejectedIds:ids.filter(id=>!allowed.has(id)),filters}
 }
@@ -101,16 +102,23 @@ export function retrieve(records, text, previous = {}) {
   return searchCatalog(records, filters)
 }
 
-// Conservative local routing: unexplained words (e.g. an unknown country) must
-// reach the model rather than silently being discarded by the alias parser.
-export function isDeterministicQuery(text,previous={}) {
-  let rest=normalize(text)
-  const parsed=resolveQueryFilters(text,previous)
-  const followup=previous.ids?.length&&/它们|这些|them|these/i.test(rest)
-  if(parsed.scopes.length)return false
-  if(!parsed.terms.length&&!parsed.continent&&!parsed.theme&&!followup)return false
-  const known=[...groups.flat(),...Object.values(continents).flat(),...Object.values(themes).flat()].sort((a,b)=>b.length-a.length)
-  for(const alias of known)rest=rest.split(alias).join('')
-  rest=rest.replace(/不要其他矿物|不要别的矿物|不要|排除|不是|只要|只找|仍然|还是|再次|not other minerals|only|still|same|找到|产地|标记|标注|并|上|帮我|请|找找|找|搜索|查找|显示|地图|定位|打开|取消|添加|收藏|比较|对比|神话|传说|矿物|色|有哪些|哪些|有关|它们|这些|在|到|与|和|的|有|\b(?:locations?|localities|locate|mark|pin|plot|it|help me|please|find|search|show|on|the|map|in|from|what|which|minerals?|are|there|myths?|legends?|related to|compare|and|versus|vs|favorite|favourite|remove|add|open|these|them)\b/gi,'').replace(/[\s\p{P}]/gu,'')
-  return rest.length===0
+// 2026-12-15: complete task form first; alias coverage validates only its target.
+export function catalogTask(text,previous={}){
+ const task=analyzeTask(text);if(task.families.length)return null
+ let form=task.form
+ if(!form&&task.followup&&((previous.intent?previous.intent==='catalog':!!previous.filters)))form={rule:'context.filter_followup',operation:'filter',requiresContext:true,target:task.followup}
+ if(form?.rule==='filter.keep'&&previous.filters&&(!previous.intent||previous.intent==='catalog'))return {rule:form.rule,operation:'filter',filters:previous.filters}
+ if(!form||form.requiresContext&&!(previous.intent==='catalog'||previous.filters))return null
+ let target=normalizeTask(form.target).replace(/(?:的)?(?:已知)?产地(?:并|，)?在地图上(?:标记|标注|显示)$/,'').replace(/(?:的)?(?:已知)?产地$/,'').replace(/\s+(?:and\s+)?(?:mark|pin|plot|show)\s+(?:it|them)?\s*on (?:the )?map$/,'').replace(/\s+on (?:the )?map$/,'').trim()
+ if(/^(?:它们|这些|它|it|them|these)$/.test(target)&&/地图|\bmap\b/.test(text))return {rule:form.rule,operation:'reference_map',filters:null}
+ let rest=target
+ for(const alias of [...groups.flat(),...Object.values(continents).flat(),...Object.values(themes).flat()].sort((a,b)=>b.length-a.length))rest=rest.split(alias).join('')
+ rest=rest.replace(/不要其他矿物|不要别的矿物|只要|只找|不要|排除|不是|仍然|还是|再次|有关|与|和|的|色|矿物|宝石|图鉴|记录|神话|传说|\b(?:only|not|other|minerals?|gems?|records?|related to|myths?|legends?|and|with|in|from|the|all)\b/gi,'').replace(/[\s\p{P}]/gu,'')
+ if(rest)return null
+ const query=form.rule==='context.filter_followup'?'仍然只要'+target:form.operation==='filter'?text:target
+ const filters=resolveQueryFilters(query,previous)
+ if(filters.scopes.length||!filters.terms.length&&!filters.continent&&!filters.theme)return null
+ const types=filters.terms.filter(a=>!regionAliases.has(a[0])&&!colorAliases.has(a[0]));if(types.length>1)return null
+ return {rule:form.rule,operation:form.operation,filters}
 }
+export function isDeterministicQuery(text,previous={}){return !!catalogTask(text,previous)}

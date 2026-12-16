@@ -1,9 +1,9 @@
 import { t as tr } from '../lib/i18n.js'
 import { useState } from 'react'
 
-export default function SearchBar({ value, onChange, results, onSelect, visibleResults }) {
+export default function SearchBar({ value, onChange, results, onSelect, visibleResults, browseOpen=false, onCloseBrowse, closeBrowseLabel }) {
   const [focused, setFocused] = useState(false)
-  const showDropdown = visibleResults && focused && results.length > 0
+  const showDropdown = visibleResults && (focused||browseOpen) && results.length > 0
 
   return (
     <div className="relative">
@@ -31,6 +31,7 @@ export default function SearchBar({ value, onChange, results, onSelect, visibleR
 
       {showDropdown && (
         <div className="mineral-search-results absolute top-full left-0 right-0 mt-2 bg-ink-800 border border-ink-700 rounded-md shadow-2xl max-h-72 overflow-y-auto thin-scroll z-[1100]">
+          {browseOpen&&<button type="button" className="w-full text-right px-3 py-2 text-xs text-stone-400" onClick={onCloseBrowse}>{closeBrowseLabel||tr("收起图鉴")}</button>}
           {results.map((r) => (
             <button
               key={r.id}

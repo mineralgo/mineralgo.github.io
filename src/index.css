@@ -314,3 +314,15 @@ body {
  .agent-dock[data-panel-expanded="true"] .agent-panel{max-height:min(calc(var(--agent-vh,1dvh)*48),400px)}
  .agent-heading{padding-top:2px}.agent-panel-footer{padding-bottom:2px}
 }
+
+/* 2026-12-15: inline Migo recovery, technical details closed by default. */
+.agent-error-inline{margin-top:8px;color:#d6d3d1;background:#242329;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.agent-error-inline>strong{color:#d8bd8e}.agent-error-inline>p{margin:4px 0 8px}.agent-error-inline small,.agent-error-inline details{display:block;margin-top:8px;color:#aaa59e;font-size:11px}.agent-error-inline summary{cursor:pointer}.agent-error-inline .diagnostic-actions{gap:6px}.agent-error-inline button{min-height:32px;padding:4px 8px}
+/* 2026-12-16: friendly report handoff; technical evidence stays folded. */
+.diagnostic-body>p:first-child{font-size:14px;line-height:1.8;color:#e0d8cb}
+.diagnostic-body details{border-top:1px solid #303544;padding-top:10px}
+.diagnostic-body summary{cursor:pointer;color:#bfb7a9;font-size:12px}
+.diagnostic-body li{border-bottom:1px solid #303544;padding:8px 0;overflow-wrap:anywhere}
+.diagnostic-body li p{margin:4px 0;color:#bdb6ac}.diagnostic-body li small{color:#8b909c}
+.feedback-receipt{padding:10px;border:1px solid #526052;border-radius:8px;line-height:1.7}.feedback-receipt span{display:block;font-size:12px}
+@media(max-width:639px){.diagnostic-actions button{min-height:40px}.diagnostic-body{padding:14px}.diagnostic-panel{max-height:calc(100dvh - 24px)}}

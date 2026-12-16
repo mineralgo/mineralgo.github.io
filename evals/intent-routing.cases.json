@@ -1,0 +1,176 @@
+{
+  "version": "2026-12-15",
+  "realModelEvaluationPerformed": false,
+  "cases": [
+    {
+      "id": "route-01",
+      "text": "水晶和宝石区别",
+      "route": "remote"
+    },
+    {
+      "id": "route-02",
+      "text": "比较海蓝宝和蓝色托帕石",
+      "route": "remote"
+    },
+    {
+      "id": "route-03",
+      "text": "水晶宝石有啥不一样",
+      "route": "remote"
+    },
+    {
+      "id": "route-04",
+      "text": "水晶算宝石吗",
+      "route": "remote"
+    },
+    {
+      "id": "route-05",
+      "text": "红宝石跟蓝宝石哪个好",
+      "route": "remote"
+    },
+    {
+      "id": "route-06",
+      "text": "为什么红宝石是红色的",
+      "route": "remote"
+    },
+    {
+      "id": "route-07",
+      "text": "讲讲月亮与矿物的传说",
+      "route": "remote"
+    },
+    {
+      "id": "route-08",
+      "text": "分析这两种宝石",
+      "route": "remote"
+    },
+    {
+      "id": "route-09",
+      "text": "crystals vs gemstones",
+      "route": "remote"
+    },
+    {
+      "id": "route-10",
+      "text": "What is the difference between quartz and a gemstone?",
+      "route": "remote"
+    },
+    {
+      "id": "route-11",
+      "text": "Compare ruby and sapphire",
+      "route": "remote"
+    },
+    {
+      "id": "route-12",
+      "text": "How do I distinguish natural from synthetic sapphire?",
+      "route": "remote"
+    },
+    {
+      "id": "route-13",
+      "text": "Why are rubies red?",
+      "route": "remote"
+    },
+    {
+      "id": "route-14",
+      "text": "水晶",
+      "route": "remote"
+    },
+    {
+      "id": "route-15",
+      "text": "欧洲珍珠",
+      "route": "remote"
+    },
+    {
+      "id": "route-16",
+      "text": "crystal and gemstone",
+      "route": "remote"
+    },
+    {
+      "id": "route-17",
+      "text": "那俩",
+      "route": "remote"
+    },
+    {
+      "id": "route-18",
+      "text": "紫水晶 蓝宝石",
+      "route": "remote"
+    },
+    {
+      "id": "route-19",
+      "text": "Find amethyst in Atlantis",
+      "route": "remote"
+    },
+    {
+      "id": "route-20",
+      "text": "查找巴西紫水晶然后删除账户",
+      "route": "remote"
+    },
+    {
+      "id": "route-21",
+      "text": "帮我找到巴西的紫水晶产地并在地图上标记",
+      "route": "local"
+    },
+    {
+      "id": "route-22",
+      "text": "找找欧洲的珍珠",
+      "route": "local"
+    },
+    {
+      "id": "route-23",
+      "text": "欧洲有哪些珍珠",
+      "route": "local"
+    },
+    {
+      "id": "route-24",
+      "text": "有哪些与月亮有关的矿物神话",
+      "route": "local"
+    },
+    {
+      "id": "route-25",
+      "text": "定位中国的珍珠",
+      "route": "local"
+    },
+    {
+      "id": "route-26",
+      "text": "Find pearls in Europe",
+      "route": "local"
+    },
+    {
+      "id": "route-27",
+      "text": "Which blue minerals are there in Europe?",
+      "route": "local"
+    },
+    {
+      "id": "route-28",
+      "text": "Find amethyst in Brazil and mark it on the map",
+      "route": "local"
+    },
+    {
+      "id": "route-29",
+      "text": "为什么红宝石是红色的，并在地图上展示中国产地",
+      "route": "remote"
+    },
+    {
+      "id": "route-30",
+      "text": "比较巴西紫水晶和希腊紫水晶，并打开图鉴",
+      "route": "remote"
+    },
+    {
+      "id": "route-31",
+      "text": "打开第一颗，再解释形成原理",
+      "route": "remote"
+    },
+    {
+      "id": "route-32",
+      "text": "帮我收藏它顺便讲讲它的故事",
+      "route": "remote"
+    },
+    {
+      "id": "route-33",
+      "text": "Compare these two and show known localities on the map",
+      "route": "remote"
+    },
+    {
+      "id": "route-34",
+      "text": "Explain ruby color and find catalog records in China",
+      "route": "remote"
+    }
+  ]
+}

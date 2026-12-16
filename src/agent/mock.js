@@ -1,14 +1,14 @@
-import { retrieve } from './catalog.js'
+import { searchCatalog, retrieve } from './catalog.js'
 
 export const AGENT_CONFIG = Object.freeze({ mode:'mock', dailyFreeCalls:5, maxInputChars:1000, maxTurns:12, maxContextChars:6000, maxImageBytes:5*1024*1024, timeoutMs:25000 })
 export const AGENT_STATES = ['idle','thinking','searching','discovering','explaining','complete','failure']
 
 // No model request or pretend vision inference is performed by this provider.
-export async function mockReply({ text, image, records, previous, english }) {
+export async function mockReply({ text, image, records, previous, english, filters }) {
   if (image) return { text:english ? 'Photo received. Vision analysis is not connected in this test mode; I cannot identify this specimen yet. A photograph alone cannot establish species, origin, authenticity or value.' : '已收到照片。当前为交互测试模式，尚未接入视觉模型，不能识别这件标本。仅凭照片也不能确定准确种类、产地、真伪或价值。', ids:[], imagePending:true }
   const comparison = /比较|对比|compare|versus|\bvs\b/i.test(text)
   const parts = comparison ? text.replace(/帮我|比较|对比|compare/gi,'').split(/和|与|versus|\bvs\b|\band\b/i) : [text]
-  const matches = [...new Map(parts.flatMap(part => retrieve(records,part.trim(),previous)).map(m => [m.id,m])).values()]
+  const matches = filters?searchCatalog(records,filters):[...new Map(parts.flatMap(part => retrieve(records,part.trim(),previous)).map(m => [m.id,m])).values()]
   const favorite = /收藏|favorite|favourite/i.test(text)
   const remove = /取消|移除|删除|unfavorite|remove/i.test(text)
   const culture = /神话|传说|文化|myth|legend|culture|月亮|moon/i.test(text)

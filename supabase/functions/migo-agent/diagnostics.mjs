@@ -11,6 +11,7 @@ export function metadata(input){
  return {version:1,event:'migo.diagnostic',traceId:uuidId(input.traceId),requestId:uuidId(input.requestId),
  model:typeof input.model==='string'&&/^[a-z0-9._/-]{1,180}:free$/i.test(input.model)?input.model:null,
  tool:['search_minerals','get_mineral_record'].includes(input.tool)?input.tool:null,
+ responseIssue:['needs_structured_final','invalid_json','invalid_shape','truncated','missing_message','unexpected_tool'].includes(input.responseIssue)?input.responseIssue:null,
  stage:stages.has(input.stage)?input.stage:'request',round:[1,2].includes(input.round)?input.round:null,
  outcome:outcomes.has(input.outcome)?input.outcome:'failed',errorCode:safeCode(input.errorCode||'NONE'),
  httpStatus:Number.isInteger(input.httpStatus)&&input.httpStatus>=100&&input.httpStatus<=599?input.httpStatus:null,
