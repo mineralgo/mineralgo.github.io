@@ -67,16 +67,16 @@ test('metadata and report sanitizer drop credentials, raw content, images and ar
  for(const secret of ['sk-or','user@test.com','session=value','token-hidden','keep-private'])assert.ok(!note.includes(secret))
  assert.throws(()=>validateFeedback({id:crypto.randomUUID(),report:{prompt:'raw'},note:'',confirmed:true}))
 })
-test('model-free diagnostics make no tool writes or inference requests and leave untested model unknown',async()=>{
+test('model-free diagnostics distinguish checked configuration, untested inference and local tool self-check',async()=>{
  const report=await runDiagnostics({records,last:{costUsd:null},health:async()=>({service:'ok',modelPath:'ready_unverified',quotaState:'available'})})
- assert.equal(report.checks.find(c=>c.name==='model').status,'unknown')
- assert.equal(report.checks.find(c=>c.name==='retrieval').status,'pass');assert.equal(report.checks.find(c=>c.name==='tools').status,'pass');assert.equal(report.costUsd,null)
+ assert.equal(report.checks.find(c=>c.name==='model').status,'pass');assert.equal(report.checks.find(c=>c.name==='api').status,'unknown')
+ assert.equal(report.checks.find(c=>c.name==='retrieval').status,'pass');assert.equal(report.checks.find(c=>c.name==='localTools').status,'pass');assert.equal(report.checks.find(c=>c.name==='tools').status,'unknown');assert.equal(report.costUsd,null)
  const offline=await runDiagnostics({records,online:false,health:()=>{throw Error('must not call')}})
  assert.equal(offline.checks.find(c=>c.name==='network').status,'fail')
 })
 test('feedback requires explicit confirmation and session, strips supplemental secrets',async()=>{
  let sent=null
- const client=createSupportClient({enabled:true,endpoint:'https://fixture/',getSession:async()=>({data:{session:{access_token:'fixture-token'}}}),fetcher:async(url,init)=>{sent=JSON.parse(init.body);return Response.json({saved:true})}})
+ const client=createSupportClient({enabled:true,endpoint:'https://fixture/',getSession:async()=>({data:{session:{access_token:'fixture-token'}}}),fetcher:async(url,init)=>{sent=JSON.parse(init.body);return Response.json({saved:true,id:sent.id})}})
  assert.throws(()=>client.submit({confirmed:false}))
  await client.submit({id:crypto.randomUUID(),report:{prompt:'no'},note:'Cookie: private',confirmed:true})
  assert.equal(sent.report.prompt,undefined);assert.ok(!sent.note.includes('private'))

@@ -1,6 +1,7 @@
+import {CHECK_NAMES,check} from './evidence.mjs'
 import {metadata} from '../../supabase/functions/migo-agent/diagnostics.mjs'
-export const PRODUCT_VERSION='intent-routing-20261215'
-export const CHECKS=['network','backend','model','quota','retrieval','tools']
+export const PRODUCT_VERSION='support-loop-20261216'
+export const CHECKS=CHECK_NAMES
 export function redact(value){
  return String(value||'').slice(0,3000).replace(/(?:sk-[a-z0-9_-]+|gh[opusr]_[a-z0-9]+|github_pat_[a-z0-9_]+|sb_secret_[a-z0-9_-]+|Bearer\s+\S+|eyJ[\w-]+\.[\w-]+\.[\w-]+)/gi,'[凭证已移除]')
  .replace(/(?:authorization|cookie|session|password|api[_ -]?key|access_token|refresh_token|token|secret|密码|密钥|口令)\s*[:=]\s*[^\n,;]+/gi,'[敏感字段已移除]')
@@ -8,8 +9,8 @@ export function redact(value){
  .replace(/https?:\/\/[^\s]+/gi,'[链接已移除]').replace(/\b1[3-9]\d{9}\b/g,'[号码已移除]')
 }
 export function cleanReport(value={}){
- const data=metadata(value),checks=CHECKS.map(name=>({name,status:['pass','fail','unknown','blocked'].includes(value.checks?.find(c=>c.name===name)?.status)?value.checks.find(c=>c.name===name).status:'unknown'}))
- return {schemaVersion:1,productVersion:typeof value.productVersion==='string'&&/^[a-zA-Z0-9._-]{1,80}$/.test(value.productVersion)?value.productVersion:PRODUCT_VERSION,traceId:data.traceId,requestId:data.requestId,
+ const data=metadata(value),checks=CHECKS.map(name=>{const c=value.checks?.find(c=>c.name===name)||{};return check(name,c.status,c.reason,c.source,c.checkedAt)})
+ return {schemaVersion:2,productVersion:typeof value.productVersion==='string'&&/^[a-zA-Z0-9._-]{1,80}$/.test(value.productVersion)?value.productVersion:PRODUCT_VERSION,traceId:data.traceId,requestId:data.requestId,
  stage:data.stage,errorCode:data.errorCode,model:data.model,durationMs:data.durationMs,httpStatus:data.httpStatus,
  promptTokens:data.promptTokens,completionTokens:data.completionTokens,costUsd:data.costUsd,
  checks,createdAt:typeof value.createdAt==='string'&&Number.isFinite(Date.parse(value.createdAt))?new Date(value.createdAt).toISOString():new Date().toISOString()}
