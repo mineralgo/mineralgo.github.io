@@ -6530,5 +6530,305 @@
       "notes": "此条地图点位于国家公园，仅作观察与科普；禁止从园内采集或移走硅化木。本状态只针对该公园点位，不代表所有硅化木均不可交易。"
     },
     "themes": []
+  },
+  {
+    "id": "ural_phenakite",
+    "name": "乌拉尔硅铍石",
+    "name_en": "Ural Phenakite",
+    "region": "俄罗斯乌拉尔 · 伊祖姆鲁德矿区（区域示意）",
+    "region_en": "Izumrudnye Kopi mining area, Urals, Russia (regional marker)",
+    "coordinates": [
+      57.07881,
+      61.39932
+    ],
+    "category": "other",
+    "mineral_type": "硅铍石 / Phenakite (Be₂SiO₄)",
+    "color": "无色、黄至褐 / colorless, yellow to brown",
+    "marker_color": "#d4c7a0",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "乌拉尔宝石学研究",
+        "title": "黄褐色从何而来",
+        "content": "GIA 收录的乌拉尔祖母绿矿区硅铍石研究，用光谱与电子顺磁共振证据讨论黄褐色的成因。硅铍石是独立的铍硅酸盐矿物，透明外观可像其他宝石；单凭颜色不能判断矿物身份或产地。",
+        "culture_en": "Ural gemological research",
+        "title_en": "Investigating a yellow-brown color",
+        "content_en": "A GIA report on phenakite from the Ural emerald mines used spectroscopy and electron paramagnetic resonance to investigate its yellow-brown color. Phenakite is a distinct beryllium silicate; a transparent appearance alone cannot establish species or origin.",
+        "source_url": "https://www.gia.edu/gems-gemology/spring-2018-gemnews-color-origin-of-phenakites-from-the-ural-emerald-mines"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硅铍石",
+        "locator": "PDF 第 494–495 页"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Color Origin of Phenakites from the Ural Emerald Mines",
+        "url": "https://www.gia.edu/gems-gemology/spring-2018-gemnews-color-origin-of-phenakites-from-the-ural-emerald-mines"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Izumrudnye Kopi area",
+        "url": "https://www.mindat.org/loc-4647.html"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Phenakite as a Diamond Imitation",
+        "url": "https://www.gia.edu/gems-gemology/spring-21-gemnews-phenakite-as-a-diamond-imitation"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "california_vesuvianite",
+    "name": "加州符山石",
+    "name_en": "California Vesuvianite",
+    "region": "美国加州 · Happy Camp 附近（产地示意）",
+    "region_en": "Near Happy Camp, California, USA (locality marker)",
+    "coordinates": [
+      41.88,
+      -123.45
+    ],
+    "category": "other",
+    "mineral_type": "符山石 / Vesuvianite (Californite 是品种名)",
+    "color": "黄绿、深绿、褐 / yellow-green, deep green, brown",
+    "marker_color": "#79a579",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "美国地质调查史",
+        "title": "曾被当成“玉”的加州石",
+        "content": "美国地质调查局早期报告记载，Happy Camp 附近发现的绿色块状材料最初曾被认为是玉；随后化学分析确认其为符山石，并有“californite”品种名。这个历史商品名不能让它变成硬玉翡翠或透闪石质软玉；本地图点为 Mindat 记录的近似产地。",
+        "culture_en": "US geological survey history",
+        "title_en": "A Californian stone once called jade",
+        "content_en": "An early US Geological Survey report says green massive material near Happy Camp was initially thought to be jade; chemical analysis identified vesuvianite, also called californite. That variety name does not make it jadeite or nephrite. The map marker is an approximate occurrence recorded by Mindat.",
+        "source_url": "https://pubs.usgs.gov/bul/0262/report.pdf#page=72"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 符山石",
+        "locator": "PDF 第 496–497 页"
+      },
+      {
+        "type": "government",
+        "title": "USGS · On Californite",
+        "url": "https://pubs.usgs.gov/bul/0262/report.pdf#page=72"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Californite occurrence near Happy Camp",
+        "url": "https://www.mindat.org/loc-217167.html"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · California jade simulants",
+        "url": "https://www.gia.edu/dam/jcr%3A187f7f61-2d33-4414-b1a0-ebaa79de765c/FA91.pdf#page=54"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "merelani_axinite_mg",
+    "name": "梅雷拉尼镁斧石",
+    "name_en": "Merelani Axinite-(Mg)",
+    "region": "坦桑尼亚 · 梅雷拉尼山（区域示意）",
+    "region_en": "Merelani Hills, Tanzania (regional marker)",
+    "coordinates": [
+      -3.58306,
+      37.00806
+    ],
+    "category": "other",
+    "mineral_type": "镁斧石 / Axinite-(Mg)（斧石族）",
+    "color": "淡蓝、紫、粉、黄橙 / pale blue, violet, pink, yellow-orange",
+    "marker_color": "#a692b4",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "梅雷拉尼宝石学研究",
+        "title": "斧石族中的镁成员",
+        "content": "GIA 报道了梅雷拉尼地区可切磨的镁斧石，颜色可呈淡蓝、粉紫或黄橙。它是斧石族中以镁为主的成员；同一矿区也产坦桑石，但不能因此把两种矿物混为一谈。Mindat 将梅雷拉尼列为镁斧石的模式产地。",
+        "culture_en": "Merelani gemological research",
+        "title_en": "The magnesium member of the axinite group",
+        "content_en": "GIA reported facetable axinite-(Mg) from Merelani in pale blue, pink-violet and yellow-orange colors. It is the magnesium-dominant axinite-group member; tanzanite from the same area is a different mineral. Mindat lists Merelani as the type locality for axinite-(Mg).",
+        "source_url": "https://my.gia.edu/gems-gemology/spring-2017-gemnews-magnesio-axinite-merelani-tanzania"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 斧石",
+        "locator": "PDF 第 501–502 页"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Magnesio-Axinite from Merelani",
+        "url": "https://my.gia.edu/gems-gemology/spring-2017-gemnews-magnesio-axinite-merelani-tanzania"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Axinite-(Mg) valid species and type locality",
+        "url": "https://www.mindat.org/min-2490.html"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Merelani Hills locality",
+        "url": "https://www.mindat.org/loc-5699.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "dong_nai_augite",
+    "name": "越南同奈普通辉石",
+    "name_en": "Dong Nai Augite",
+    "region": "越南同奈 · Gia Kiệm 地区（区域示意）",
+    "region_en": "Gia Kiệm area, Dong Nai, Vietnam (regional marker)",
+    "coordinates": [
+      11.03333,
+      107.18333
+    ],
+    "category": "other",
+    "mineral_type": "普通辉石 / Augite（单斜辉石）",
+    "color": "深绿或橙褐，反射光下近黑 / dark green or orangy brown, near-black in reflected light",
+    "marker_color": "#53654b",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "越南宝石学野外研究",
+        "title": "近黑色外表下的颜色",
+        "content": "GIA 研究人员在同奈省 Gia Kiệm 地区进行野外采样，结合衍射和成分分析，将当地深色材料确定为富镁普通辉石。样品在反射光下近黑色，透射光下可见深绿或橙褐色；外观曾使其与透辉石、碧玺混淆。地图点仅代表研究区域。",
+        "culture_en": "Vietnamese field gemology",
+        "title_en": "Color beneath a near-black surface",
+        "content_en": "GIA researchers sampled the Gia Kiệm area in Dong Nai and used diffraction and chemical analysis to identify magnesium-rich augite. The material appears nearly black in reflected light but dark green or orangy brown in transmitted light; it had been confused with diopside and tourmaline. The map marker represents the study area.",
+        "source_url": "https://my.gia.edu/gems-gemology/summer-2023-augite-from-vietnam"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 普通辉石",
+        "locator": "PDF 第 348–349 页"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Gem-Quality Augite from Dong Nai, Vietnam",
+        "url": "https://my.gia.edu/gems-gemology/summer-2023-augite-from-vietnam"
+      },
+      {
+        "type": "secondary",
+        "title": "GeoNames/Mapcarta · Gia Kiệm regional coordinates",
+        "url": "https://mapcarta.com/15470300"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "hpakant_albite_jade",
+    "name": "缅甸钠长石玉",
+    "name_en": "Myanmar Albite Jade",
+    "region": "缅甸克钦 · 帕敢玉石产区（区域示意）",
+    "region_en": "Hpakant jade tract, Kachin, Myanmar (regional marker)",
+    "coordinates": [
+      25.61622,
+      96.29603
+    ],
+    "category": "other",
+    "mineral_type": "钠长石玉 / 水沫子 / albite-dominant rock",
+    "color": "白、灰白至淡绿 / white, gray-white to pale green",
+    "marker_color": "#c5d9ce",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "翡翠相似材料鉴别",
+        "title": "“水沫子”不等于翡翠",
+        "content": "《系统宝石学》把钠长石玉列为以钠长石为主的岩石材料。国家珠宝玉石质量监督检验中心也说明“水沫子”主要含钠长石，可能伴有辉石、角闪石；外观可似高透明翡翠，但商品名不能代替实验室鉴定。帕敢地图点仅代表有钠长石记录的玉石产区，不是这件材料的精确采样点。",
+        "culture_en": "Identifying jade-like materials",
+        "title_en": "Albite-rich stone is not automatically jadeite jade",
+        "content_en": "The textbook describes albite jade as an albite-dominant rock. China’s National Gemstone Testing Center likewise describes shui mo zi as mainly albite with possible pyroxene and amphibole; its jade-like appearance does not replace laboratory identification. The Hpakant marker represents a jade tract with recorded albite, not a precise sample site.",
+        "source_url": "https://www.ngtc.com.cn/jiance/zhubao/67542.html"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 钠长石玉",
+        "locator": "PDF 第 442–444 页"
+      },
+      {
+        "type": "secondary",
+        "title": "NGTC · 翡翠的五字鉴真法",
+        "url": "https://www.ngtc.com.cn/jiance/zhubao/67542.html"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Jadeite With High Albite Content",
+        "url": "https://www.gia.edu/gems-gemology/spring-2015-gemnews-jadeite-high-albite-content"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Hpakant jade tract and albite occurrence",
+        "url": "https://www.mindat.org/loc-31469.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "zhaoqing_duan_inkstone",
+    "name": "肇庆端砚石",
+    "name_en": "Zhaoqing Duan Inkstone Rock",
+    "region": "中国广东肇庆 · 中国端砚博物馆（科普观察点）",
+    "region_en": "China Duan Inkstone Museum, Zhaoqing, Guangdong (museum marker)",
+    "coordinates": [
+      23.07029,
+      112.50872
+    ],
+    "category": "other",
+    "mineral_type": "砚石 / 端砚石 / 多矿物岩石材料",
+    "color": "紫、青绿等 / purple, blue-green and other colors",
+    "marker_color": "#776880",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "中国文房用石与非遗",
+        "title": "石砚是工具，端石是岩石",
+        "content": "中国非物质文化遗产数字博物馆记录端砚制作技艺源于肇庆，端溪石来自烂柯山、北岭山一带。中国地质大学对不同端砚品种的研究发现，主要矿物可包括石英、绢云母和金红石。端砚是制墨工具和工艺名称，端砚石是岩石材料，不是单一矿物种；地图点设在博物馆供观察学习。",
+        "culture_en": "Chinese inkstone craft and heritage",
+        "title_en": "An inkstone is a tool made from a rock",
+        "content_en": "China’s intangible-heritage museum documents Duan inkstone craft in Zhaoqing. A China University of Geosciences study found quartz, sericite and rutile among the major constituents of examined varieties. Duan inkstone names an object and craft; its source stone is a rock, not one mineral species. The map marker is a museum learning point.",
+        "source_url": "https://www.ihchina.cn/project_details/19604"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 砚石",
+        "locator": "PDF 第 444–451 页"
+      },
+      {
+        "type": "museum",
+        "title": "中国非物质文化遗产数字博物馆 · 端砚制作技艺",
+        "url": "https://www.ihchina.cn/project_details/19604"
+      },
+      {
+        "type": "university",
+        "title": "中国地质大学 · 紫色端砚的振动光谱学分析与产地特征研究",
+        "url": "https://jogg.cug.edu.cn/cn/article/doi/10.15964/j.cnki.027jgg.2023.06.005"
+      },
+      {
+        "type": "government",
+        "title": "肇庆市端砚石资源保护条例",
+        "url": "https://zqdflf.zqu.edu.cn/info/1014/1134.htm"
+      },
+      {
+        "type": "secondary",
+        "title": "OpenStreetMap/Mapcarta · 端砚博物馆位置",
+        "url": "https://mapcarta.com/zh/N9432882347"
+      }
+    ],
+    "themes": []
   }
 ]
