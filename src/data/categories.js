@@ -8,7 +8,7 @@ export const CATEGORIES = [
   { key: 'sapphire', label: '蓝宝石', color: '#60a5fa' },
   { key: 'emerald', label: '祖母绿', color: '#34d399' },
   { key: 'jade', label: '翡翠', color: '#a3e635' },
-  { key: 'nephrite', label: '和田玉', color: '#e4e4d0' },
+  { key: 'nephrite', label: '软玉', color: '#e4e4d0' },
   { key: 'lapis', label: '青金石', color: '#818cf8' },
   { key: 'turquoise', label: '绿松石', color: '#22d3ee' },
   { key: 'amber', label: '琥珀', color: '#fbbf24' },
