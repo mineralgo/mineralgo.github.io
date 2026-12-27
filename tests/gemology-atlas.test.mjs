@@ -6,7 +6,7 @@ import { getGemologyTheory } from '../src/data/gemologyTheory.js'
 import { applyScienceCorrections } from '../src/data/scienceCorrections.js'
 
 test('every atlas entry has a science explanation and a source list', () => {
-  assert.equal(minerals.length, 114)
+  assert.equal(minerals.length, 117)
   for (const entry of minerals) {
     const explanation = getGemologyTheory(entry)
     assert.ok(explanation.text, entry.id)
@@ -40,4 +40,14 @@ test('published-data overlay retains reviewed corrections after remote fetch', (
     assert.deepEqual(entry.sources, local.sources)
   }
   assert.equal(corrected.find(entry => entry.id === 'andalusite_chiastolite').name, minerals.find(entry => entry.id === 'andalusite_chiastolite').name)
+})
+
+
+test('new book entries survive an older hosted catalog response', () => {
+  const hosted = minerals.filter(entry => !['sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade'].includes(entry.id))
+  const combined = applyScienceCorrections(hosted, minerals)
+  assert.equal(combined.length, 117)
+  for (const id of ['sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade']) {
+    assert.equal(combined.filter(entry => entry.id === id).length, 1)
+  }
 })
