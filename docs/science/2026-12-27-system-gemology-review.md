@@ -29,4 +29,12 @@
 
 ## 验证与发布
 
-待本轮构建、回归和线上检查后补充。
+本地 253 项回归通过，Vite 生产构建通过。定向检查确认“翡翠”筛选仅返回两条翡翠记录，不再包含毛利绿玉和蓝田玉；23 个分类都有科学小卡，新增英文说明均有对应译文。
+
+GitHub 主分支发布 [d9c654b](https://github.com/mineralgo/mineralgo.github.io/commit/d9c654b5a33ea515d1016544d79d500069ed2d9f) 和英文补丁 [6065536](https://github.com/mineralgo/mineralgo.github.io/commit/6065536806fa9dd24220a37608b0f4aa1fc71f72)，两次 Pages 工作流 [52066271173](https://github.com/mineralgo/mineralgo.github.io/actions/runs/52066271173)、[52066872004](https://github.com/mineralgo/mineralgo.github.io/actions/runs/52066872004) 均成功。实际打开网页后确认蓝田玉中文及英文科学小卡、材质字段和勘误故事可见，线上“翡翠”分类显示 2 条，总图鉴仍为 114 条。
+
+更新生产数据库前备份了五条完整记录，并用原行内容作并发校验。事务成功后复查五条的名称、分类、材质、故事标题和来源，表内仍为 114 条。Migo 云函数从 v9 更新到 v10，仅在原部署文件中替换经审核的提示词；部署后状态为 ACTIVE，`verify_jwt=false` 维持原配置，提示词文件与发布版本一致。直开健康端点受现有来源限制返回 `ORIGIN_DENIED`，因此本轮没有把它计作健康接口验收。
+
+本轮没有发起真实模型推理，没有更改免费模型、用户额度、全站额度、预算或历史账本。此次科学内容更新不等同于模型回答准确率验收。
+
+本地 D 盘原有 CHANGELOG 与 GitHub 主分支在本轮开始前已有差异。两边分别保留原有记录并加入本轮条目，未用较旧的本地记录覆盖线上发布史。
