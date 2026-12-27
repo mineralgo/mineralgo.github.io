@@ -14,14 +14,24 @@
     "color": "孔雀绿、铅灰、墨色",
     "stories": [
       {
-        "culture": "波利尼西亚",
+        "kind": "tradition",
+        "culture": "塔希提口述传统",
         "title": "Oro 与 Vairaumati",
-        "content": "传说造物神 Oro 沿着彩虹自天界降临波拉波拉岛，把一枚名为 Te Ufi 的黑唇牡蛎交给了凡间女子 Vairaumati。Te Ufi 在月光下张开壳，吐出第一颗黑珍珠，作为天神与凡人结合的信物。从此波利尼西亚人相信，每一颗黑珍珠都是 Oro 留在海中的低声细语。"
+        "content": "塔希提阿鲁埃市保存的传说讲述神 Oro 与 Vairaumati 成婚：Oro 沿彩虹带来两头猪和红羽作为礼物。这个版本没有“黑唇牡蛎诞生第一颗黑珍珠”的情节，不能把它当作黑珍珠的起源故事。",
+        "source_url": "https://www.arue.pf/patrimoines/fare-nanuu/",
+        "culture_en": "Tahitian oral tradition",
+        "title_en": "Oro and Vairaumati",
+        "content_en": "In the tradition preserved by the municipality of Arue, Oro brings Vairaumati two pigs and red feathers as wedding gifts. This version does not describe a black-lipped oyster producing the first black pearl."
       },
       {
-        "culture": "毛利",
-        "title": "鲨神之泪",
-        "content": "毛利渔人讲，海中的鲨神 Mokarakara 在丢失爱人之后，眼泪沉入海底变成黑珍珠。所以潜水人要先向礁石礼拜，才能采珠，不然鲨神会把潜水人也变成珠子。"
+        "kind": "research",
+        "culture": "现代养殖史",
+        "title": "黑珍珠来自哪种贝",
+        "content": "市场上称作“大溪地珍珠”的深色珍珠，通常由黑唇珠母贝养殖形成；颜色、产地与天然或养殖状态都不能仅凭名称判断。",
+        "source_url": "https://my.gia.edu/gia-news-research/non-bead-cultured-pearls-from-pinctada-margaritifera",
+        "culture_en": "Modern pearl culture",
+        "title_en": "The mollusk behind Tahitian pearls",
+        "content_en": "Dark pearls marketed as Tahitian pearls are commonly cultured in the black-lipped pearl oyster. A trade name alone does not establish color origin, geographic origin, or whether a pearl is natural or cultured."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pinctada_margaritifera_(black-lipped_pearl_oyster)_(Tuamotu_Islands,_French_Polynesia,_Pacific_Ocean).jpg?width=640",
@@ -34,6 +44,18 @@
     "themes": [
       "sea",
       "moon"
+    ],
+    "sources": [
+      {
+        "type": "museum",
+        "title": "阿鲁埃市：Fare Nanuu 与 Oro、Vairaumati 传说",
+        "url": "https://www.arue.pf/patrimoines/fare-nanuu/"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：黑唇珠母贝与大溪地珍珠",
+        "url": "https://my.gia.edu/gia-news-research/non-bead-cultured-pearls-from-pinctada-margaritifera"
+      }
     ]
   },
   {
@@ -51,14 +73,14 @@
     "color": "象牙白、玫瑰金",
     "stories": [
       {
-        "culture": "古希腊",
-        "title": "维纳斯的眼泪",
-        "content": "阿芙洛狄忒（维纳斯）自海中诞生时，海风掀起的浪花在贝壳里凝结成珍珠。罗马博物学家普林尼写道：女神涉水上岸，珍珠便从她的足下滚落。所以希腊人在婚礼上要把珍珠串进新娘的发辫，象征女神亲手给予的祝福。"
-      },
-      {
-        "culture": "拜占庭",
-        "title": "圣母的露珠",
-        "content": "拜占庭人改写了这个故事——珍珠是圣母在清晨流下的露珠，被海里的牡蛎接住。教堂里的圣像画因此常用珍珠装饰圣母的衣襟。"
+        "kind": "record",
+        "culture": "古罗马文献",
+        "title": "普林尼笔下的珍珠",
+        "content": "老普林尼在《自然史》第九卷记载罗马贵族佩戴珍珠，也讲到克利奥帕特拉与珍珠的著名宴席故事。这是古人的记述，不是珍珠形成过程的科学解释；原条目把“女神落泪成珠”归给普林尼，未找到对应原文。",
+        "source_url": "https://attalus.org/pliny/hn9b.html",
+        "culture_en": "Roman literature",
+        "title_en": "Pearls in Pliny’s Natural History",
+        "content_en": "Book 9 of Pliny’s Natural History describes Roman pearl luxury and recounts the famous Cleopatra banquet story. It is an ancient account, not an explanation of pearl formation. The earlier claim that Pliny described pearls forming from a goddess’s tears was not supported by the text."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Akoya_pearls.JPG?width=640",
@@ -71,6 +93,18 @@
     "earliest_year": -500,
     "themes": [
       "sea"
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "Pliny, Natural History, Book IX, pearls",
+        "url": "https://attalus.org/pliny/hn9b.html"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：地中海与欧洲珍珠首饰史",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/Pearl-Fashion-Through-the-Agesv.pdf"
+      }
     ]
   },
   {
@@ -88,14 +122,24 @@
     "color": "银白、淡金、粉霞",
     "stories": [
       {
-        "culture": "汉地",
+        "kind": "tradition",
+        "culture": "中国古籍",
         "title": "鲛人泣珠",
-        "content": "《博物志》《述异记》载：南海之外，有鲛人居水中，能织绡，性近于鱼。鲛人哭泣，泪落为珠。合浦的渔民相信，月夜的海面上若听见女子歌声，便是鲛人在自家屋里抹泪——次日下海，珠贝里多会藏着一颗有暖意的圆珠。"
+        "content": "《搜神记》写南海之外有鲛人，居水中而织，其泪可成珠。这是志怪叙述；原条目附加的合浦渔民月夜听歌、次日得珠等细节，没有在所引古籍中找到。",
+        "source_url": "https://ctext.org/text.pl?if=en&node=548808&show=parallel",
+        "culture_en": "Chinese classical tale",
+        "title_en": "Tears of the jiaoren",
+        "content_en": "The Soushen Ji describes aquatic jiaoren who weave and whose tears become pearls. This is a supernatural tale. The earlier details about Hepu fishers hearing songs at night and finding pearls the next day were not found in the cited classical text."
       },
       {
-        "culture": "汉地",
+        "kind": "record",
+        "culture": "东汉史书",
         "title": "合浦珠还",
-        "content": "东汉孟尝任合浦太守，前任贪取无度，珠蚌竟徙去交趾。孟尝革除苛政、息盗劝农，珠又自交趾归合浦。「合浦珠还」成了清廉政事换回生灵的典故。"
+        "content": "《后汉书·孟尝传》记载，贪求过度时合浦“珠遂渐徙”，孟尝革除弊政后“去珠复还”。这则史书故事表达对清廉施政的赞许，不能按字面理解为珠贝因官吏品德而迁徙。",
+        "source_url": "https://ctext.org/wiki.pl?chapter=720833&if=en",
+        "culture_en": "Eastern Han history",
+        "title_en": "The return of Hepu pearls",
+        "content_en": "The biography of Meng Chang in the History of the Later Han says pearls left Hepu amid official exploitation and returned after reforms. The account praises honest government; it does not establish that pearl oysters literally moved in response to an official’s character."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Akoya_pearls.JPG?width=640",
@@ -109,6 +153,18 @@
     "themes": [
       "sea",
       "sovereignty"
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "《艺文类聚》所引《搜神记》鲛人条",
+        "url": "https://ctext.org/text.pl?if=en&node=548808&show=parallel"
+      },
+      {
+        "type": "primary",
+        "title": "《后汉书》孟尝合浦珠还",
+        "url": "https://ctext.org/wiki.pl?chapter=720833&if=en"
+      }
     ]
   },
   {
@@ -126,14 +182,24 @@
     "color": "鸽血红、玫瑰红",
     "stories": [
       {
-        "culture": "缅甸",
-        "title": "巨蟒之卵",
-        "content": "抹谷山谷里世代相传：一只名叫 Naga 的巨蟒在山中产下三枚卵，孵化时其中一枚卵壳碎裂，化作整座山谷的红宝石。所以矿工进山前要向蛇神献酒，红宝石之色，是 Naga 的血。"
+        "kind": "tradition",
+        "culture": "缅甸传说",
+        "title": "第三枚蛋里的红宝石",
+        "content": "GIA 记录了昆兹在 1915 年转述的抹谷传说：蛇产下三枚蛋，前两枚与国王和皇帝有关，第三枚化出抹谷红宝石。它是传说，不是矿床成因；原条目中“矿工献酒”“蛇血染红”等细节未获该来源支持。",
+        "source_url": "https://www.gia.edu/gia-news-research-expedition-to-the-valley-of-rubies-part-1",
+        "culture_en": "Burmese legend",
+        "title_en": "Rubies from the third egg",
+        "content_en": "GIA recounts a Mogok legend reported by G. F. Kunz in 1915: a serpent laid three eggs, and rubies came from the third. This is folklore, not geology. The earlier details about offerings by miners and serpent blood are not supported by that account."
       },
       {
-        "culture": "印度 / 缅甸",
-        "title": "插于皮下的护身石",
-        "content": "古缅甸战士相信，把一颗抹谷红宝石塞进皮肉里，刀剑就近不了身。马可·波罗在游记中写到「罗刹国」的红宝石，正是经由抹谷流向南亚和波斯的这一脉。"
+        "kind": "tradition",
+        "culture": "缅甸宝石民俗",
+        "title": "红宝石护身信念",
+        "content": "GIA 记录过缅甸战士相信红宝石能在战斗中保护自己，并将宝石置入皮肤的说法。这是历史信念，不代表宝石具有防伤能力；本轮没有核实旧稿与马可·波罗的关联。",
+        "source_url": "https://www.gia.edu/ruby-history-lore",
+        "culture_en": "Burmese gem lore",
+        "title_en": "Ruby as a protective charm",
+        "content_en": "GIA records a belief among Burmese warriors that rubies could protect them in battle, including placing a stone in their flesh. This records a belief, not a protective property. A link to Marco Polo in the earlier draft was not verified."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ruby_gem.JPG?width=640",
@@ -151,6 +217,18 @@
     "themes": [
       "war",
       "blood"
+    ],
+    "sources": [
+      {
+        "type": "secondary",
+        "title": "GIA：抹谷红宝石矿区及三枚蛋传说",
+        "url": "https://www.gia.edu/gia-news-research-expedition-to-the-valley-of-rubies-part-1"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：红宝石民俗",
+        "url": "https://www.gia.edu/ruby-history-lore"
+      }
     ]
   },
   {
@@ -168,14 +246,24 @@
     "color": "夜空蓝、金星点",
     "stories": [
       {
-        "culture": "苏美尔",
-        "title": "伊南娜的下界之行",
-        "content": "苏美尔女神伊南娜下到冥界时，身上佩戴七件饰物，其中一条便是青金石做的项链——象征夜空与神权。在每一道冥门，她被剥去一件，行至最深处赤身。学者认为，青金石就是苏美尔人眼中「把夜空带在身上」的石头，全部出自巴达赫尚的萨雷桑古矿。"
+        "kind": "tradition",
+        "culture": "苏美尔文献",
+        "title": "伊南娜的青金石珠串",
+        "content": "牛津大学苏美尔文献语料库收录的《伊南娜下冥界》写到，她通过冥界第二道门时，颈上的小青金石珠串被取下。故事能证明古代文学使用青金石意象，却不能证明文本中的珠子全部来自今天的巴达赫尚矿。",
+        "source_url": "https://etcsl.orinst.ox.ac.uk/edition2/etcslgloss.php?charenc=gcirc&lookup=c141.135",
+        "culture_en": "Sumerian literature",
+        "title_en": "Inana’s lapis beads",
+        "content_en": "The Oxford Sumerian text records small lapis-lazuli beads being removed from Inana’s neck at the second gate of the netherworld. It documents a literary motif, not the provenance of every bead mentioned in the story."
       },
       {
-        "culture": "古埃及",
-        "title": "法老眼中的天",
-        "content": "图坦卡蒙的黄金面具上，眉骨与眼线嵌的便是巴达赫尚青金石。古埃及人称它 hsbd，认为这石头是「天的碎片」，磨成粉是壁画里最贵的群青色——后来传入欧洲，被叫做 ultramarine，意为「从海那边来的」。"
+        "kind": "record",
+        "culture": "古埃及文物",
+        "title": "黄金面具上的蓝色材料",
+        "content": "GIA 介绍图坦卡蒙黄金面具的眉部和眼周镶有青金石，也指出阿富汗巴达赫尚是青金石的重要历史来源。但没有逐件检测证据时，不能断言面具所用石料必定来自萨雷桑古矿。",
+        "source_url": "https://www.gia.edu/doc/SP00.pdf",
+        "culture_en": "Ancient Egyptian artifact",
+        "title_en": "Blue in Tutankhamun’s mask",
+        "content_en": "GIA identifies lapis lazuli in the eyebrows and around the eyes of Tutankhamun’s gold mask and discusses Badakhshan as a major historic source. Without object-specific provenance analysis, the stone in this mask should not be assigned to the Sar-e-Sang mine as a certainty."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lazurite_polie_(Afghanistan).JPG?width=640",
@@ -195,6 +283,18 @@
     "themes": [
       "stars",
       "sovereignty"
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "牛津大学 ETCSL：《伊南娜下冥界》",
+        "url": "https://etcsl.orinst.ox.ac.uk/edition2/etcslgloss.php?charenc=gcirc&lookup=c141.135"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：青金石历史与萨雷桑古矿",
+        "url": "https://www.gia.edu/doc/SP00.pdf"
+      }
     ]
   },
   {
@@ -212,14 +312,14 @@
     "color": "穆佐绿、深翠",
     "stories": [
       {
-        "culture": "穆伊斯卡 (Muisca)",
+        "kind": "tradition",
+        "culture": "穆佐族传说",
         "title": "Fura 与 Tena",
-        "content": "创世神 Are 在伊塔约河边用泥造出最完美的一男一女，名为 Tena 与 Fura，赐他们永生，唯一的条件是要彼此忠贞。岁月太长，Fura 抵不过另一个男子，破了誓。她开始衰老、流下不能止息的眼泪——泪落入山岩，凝成一颗颗深绿色的石头。她的丈夫 Tena 用 yaraqui 之刀自尽，血染河水。从此穆佐的祖母绿矿脉里，永远夹着她的泪与他的血。"
-      },
-      {
-        "culture": "西班牙征服史",
-        "title": "失落的祖母绿之路",
-        "content": "1537 年西班牙人 Quesada 攻入穆伊斯卡领地，搜走了上千颗祖母绿。一艘载满祖母绿的盖伦船在百慕大海域沉没——四百年后被打捞起来时，绿色仍未褪。这条「从穆佐到欧洲」的祖母绿之路，比黄金之路开通得更早。"
+        "content": "波哥大祖母绿博物馆收录的穆佐族传说中，造物者 Are 创造 Fura 与 Tena；两人的悲剧之后，Fura 的眼泪化作祖母绿。这里说的是矿区的文化叙事，不能用来解释祖母绿的地质成因。原条目将族属写作穆伊斯卡，并加入沉船和宝石数量的细节，均已撤下。",
+        "source_url": "https://www.museodelaesmeralda.com.co/fura-tena/",
+        "culture_en": "Muzo tradition",
+        "title_en": "Fura and Tena",
+        "content_en": "The emerald museum in Bogotá records a Muzo tradition in which the creator Are makes Fura and Tena, and Fura’s tears become emeralds after their tragedy. This is a cultural narrative, not geological formation. The earlier attribution to the Muisca and an unsupported shipwreck account have been removed."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Emerald_crystal_muzo_colombia.jpg?width=640",
@@ -236,6 +336,18 @@
     "earliest_year": 1545,
     "themes": [
       "sovereignty"
+    ],
+    "sources": [
+      {
+        "type": "museum",
+        "title": "Museo Internacional de la Esmeralda：Fura & Tena",
+        "url": "https://www.museodelaesmeralda.com.co/fura-tena/"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：哥伦比亚祖母绿矿区历史",
+        "url": "https://cms.gia.edu/dam/jcr%3A7e1df6b8-d930-4127-a4ce-a8850e7e31d8/The-Coscuez-Mine_-A-Major-Source-of-Colombian-Emeralds.pdf"
+      }
     ]
   },
   {
@@ -253,14 +365,24 @@
     "color": "矢车菊蓝、皇家蓝",
     "stories": [
       {
-        "culture": "古印度 · 吠陀",
-        "title": "沙尼神的礼物",
-        "content": "蓝宝石在印度被称作 Neelam，是土星之神 Sani（沙尼）的护身石。沙尼性情严厉，他给人的礼物有「考验」——佩戴者若与之相合，即得富贵；若不合，则带来灾祸。古印度宝石师会先把蓝宝石放在枕下一夜，做梦祥和方敢佩戴。"
+        "kind": "tradition",
+        "culture": "南亚宝石传统",
+        "title": "蓝宝石与土星",
+        "content": "GIA 对印度九宝传统的介绍指出，蓝宝石对应土星。这是传统象征，不是佩戴后会招福或致祸的科学证据；原条目中“枕下一夜验梦”的做法没有找到可核对的出处。",
+        "source_url": "https://my.gia.edu/jewels-of-india",
+        "culture_en": "South Asian gem tradition",
+        "title_en": "Blue sapphire and Saturn",
+        "content_en": "GIA describes blue sapphire as the gem associated with Saturn in the Indian nine-gem tradition. This is symbolism, not evidence that wearing a stone changes someone’s fortune. The earlier pillow-and-dream test was not verified."
       },
       {
-        "culture": "近代 · 英国王室",
-        "title": "戴安娜的蓝戒",
-        "content": "斯里兰卡的蓝宝石因「矢车菊蓝」闻名，是 1981 年戴安娜王妃订婚戒指上那颗。后来这枚戒指传给了威廉王子，又戴在了凯特中指上。一颗石头跨越三代人，把一个家族的故事缝在自身。"
+        "kind": "record",
+        "culture": "英国王室首饰",
+        "title": "戴安娜的蓝宝石戒指",
+        "content": "GIA 介绍，戴安娜王妃的蓝宝石订婚戒指后来成为威廉送给凯瑟琳的订婚戒指。这个例子说明蓝宝石在现代首饰中的文化意义；它不能证明任一未检测宝石的斯里兰卡产地。",
+        "source_url": "https://www.gia.edu/sapphire-history-lore?wm=8001",
+        "culture_en": "British royal jewelry",
+        "title_en": "Diana’s sapphire ring",
+        "content_en": "GIA recounts that Princess Diana’s sapphire engagement ring later became Catherine’s engagement ring from William. The story shows the gem’s modern cultural role; it cannot establish the origin of an untested sapphire."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Korund_(szafir),_bli%C5%BAniaki_-_Ratnapura,_Sri_Lanka..jpg?width=640",
@@ -276,6 +398,18 @@
     "themes": [
       "protection",
       "astrology"
+    ],
+    "sources": [
+      {
+        "type": "secondary",
+        "title": "GIA：印度九宝传统",
+        "url": "https://my.gia.edu/jewels-of-india"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：蓝宝石历史与戴安娜戒指",
+        "url": "https://www.gia.edu/sapphire-history-lore?wm=8001"
+      }
     ]
   },
   {
@@ -293,9 +427,14 @@
     "color": "紫罗兰、深蓝",
     "stories": [
       {
-        "culture": "马赛 (Maasai)",
-        "title": "闪电烧出的蓝",
-        "content": "1967 年的一场旱季野火席卷梅雷拉尼山脚的草原，闪电点燃了棕草。火过之后，马赛牧人发现地面上出现了一块块前所未见的紫蓝色石头——本是普通的褐色黝帘石，被野火烤过变了色。族里的老人说，那是天神 Engai 给新出生的男孩牛犊的祝福。从此马赛母亲会在初生的孩子身上系一颗坦桑石，祈求生命如那场火一样烧出新的颜色。"
+        "kind": "record",
+        "culture": "坦桑尼亚宝石史",
+        "title": "从发现到命名",
+        "content": "GIA 介绍，常见的发现故事是 1967 年一位马赛族人在梅雷拉尼发现紫蓝色晶体，并引来后续勘探；研究确定它是黝帘石的蓝紫色品种。原条目所写“闪电引燃野火将褐石烤蓝”以及具体祈福仪式，没有在该资料中得到证实。",
+        "source_url": "https://www.gia.edu/tanzanite-history-lore",
+        "culture_en": "Tanzanian gem history",
+        "title_en": "Discovery and naming",
+        "content_en": "GIA presents the common account of a Maasai man finding violet-blue crystals at Merelani in 1967; later study identified them as a variety of zoisite. The earlier lightning-fire transformation and specific blessing ritual were not corroborated by this source."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanzanite_(Merelani_Tanzanite_Deposit,_Merelani_Hills,_Arusha,_Tanzania).JPG?width=640",
@@ -309,6 +448,18 @@
     "themes": [
       "modern",
       "mine_lore"
+    ],
+    "sources": [
+      {
+        "type": "secondary",
+        "title": "GIA：坦桑石的发现与命名",
+        "url": "https://www.gia.edu/tanzanite-history-lore"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：坦桑石是黝帘石品种",
+        "url": "https://www.gia.edu/tanzanite-description?position=4"
+      }
     ]
   },
   {
@@ -326,14 +477,24 @@
     "color": "蜂蜜金、樱桃红",
     "stories": [
       {
-        "culture": "立陶宛",
-        "title": "Jurate 与 Kastytis",
-        "content": "波罗的海底有一座琥珀宫，住着海神 Jurate。年轻的渔夫 Kastytis 在她管辖的海域撒网，本该被惩罚——她却爱上了他，把他领进琥珀宫。雷神 Perkunas 大怒，劈碎宫殿、把 Kastytis 沉入海底、把 Jurate 锁在宫殿废墟里。从此每逢风暴，海浪就把宫殿的金色碎片冲上岸——其中泪滴形的，是她为 Kastytis 哭的眼泪。立陶宛沿海至今仍以「检琥珀」为家族日常。"
+        "kind": "tradition",
+        "culture": "立陶宛传说",
+        "title": "Jūratė 与 Kastytis",
+        "content": "立陶宛帕兰加旅游机构介绍：海神 Jūratė 爱上渔夫 Kastytis，雷神 Perkūnas 击碎她的琥珀宫殿；海滩上的琥珀碎片在故事里被说成宫殿遗迹。这个传说在 19 世纪被记录，不是琥珀的地质成因。",
+        "source_url": "https://www.visit-palanga.lt/en/activities/tourist-route-palanga-yesterday-and-today/",
+        "culture_en": "Lithuanian legend",
+        "title_en": "Jūratė and Kastytis",
+        "content_en": "Palanga’s tourism office describes the legend of the sea goddess Jūratė, the fisherman Kastytis, and an amber palace shattered by Perkūnas. The tale was recorded in the nineteenth century. It is folklore, not the geological origin of amber."
       },
       {
-        "culture": "古罗马",
-        "title": "Phaethon 姐妹的眼泪",
-        "content": "希腊神话里太阳神之子 Phaethon 驾日车坠落，他的姐妹 Heliades 在波河岸边哭泣三月不止，被诸神化为白杨树。她们继续滴下的眼泪沿河漂入海，凝固成琥珀。罗马诗人奥维德在《变形记》里写过这一段。"
+        "kind": "tradition",
+        "culture": "罗马诗歌",
+        "title": "赫利阿得斯的眼泪",
+        "content": "奥维德《变形记》第二卷写法厄同死后，姐妹们在哀悼中化为树，泪滴化作琥珀。这是诗歌中的起源想象；琥珀实际上来自古代树脂。",
+        "source_url": "https://www.poetryintranslation.com/PITBR/Latin/Metamorph2.php",
+        "culture_en": "Roman poetry",
+        "title_en": "Tears of the Heliades",
+        "content_en": "In Book 2 of Ovid’s Metamorphoses, Phaethon’s grieving sisters become trees and their tears become amber. This is a poetic origin story. Amber is fossilized resin."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_piece_of_raw_Baltic_amber_2.jpg?width=640",
@@ -347,6 +508,18 @@
     "themes": [
       "sun",
       "sea"
+    ],
+    "sources": [
+      {
+        "type": "museum",
+        "title": "帕兰加旅游机构：Jūratė 与 Kastytis 传说",
+        "url": "https://www.visit-palanga.lt/en/activities/tourist-route-palanga-yesterday-and-today/"
+      },
+      {
+        "type": "primary",
+        "title": "Ovid, Metamorphoses, Book II",
+        "url": "https://www.poetryintranslation.com/PITBR/Latin/Metamorph2.php"
+      }
     ]
   },
   {
@@ -364,14 +537,14 @@
     "color": "彩虹斑斓、火彩",
     "stories": [
       {
-        "culture": "阿兰达 (Arrernte) 原住民",
-        "title": "彩虹蛇的鳞片",
-        "content": "造物之神彩虹蛇 Wanambi 在梦创时代从天降至大地，鳞片散落沙漠。每一片鳞片落地后埋入红土，变成会发光的石头——白人后来管它叫欧泊。原住民相信欧泊不可随意挖出，因为那是彩虹蛇的身体；现在库柏佩迪的矿区仍保留若干「不可触碰」的圣地。"
-      },
-      {
-        "culture": "近代殖民",
-        "title": "沙漠里的地下城",
-        "content": "1915 年一队矿工的少年发现了欧泊矿脉，澳洲内陆烈日太毒，矿工干脆把家也凿进地下——库柏佩迪因此成为「世界欧泊之都」，半数人口住在地下穴居屋里，连教堂也在地下。"
+        "kind": "record",
+        "culture": "南澳矿区史",
+        "title": "1915 年的发现",
+        "content": "库柏佩迪区议会记载，1915 年寻找金矿的勘探队发现了当地欧泊，后来形成矿区与地下居所。原条目把特定“彩虹蛇鳞片变欧泊”的故事归给 Arrernte，并声称当地有不可触碰的圣地；本轮未找到当地社区的可靠出处，已撤下。",
+        "source_url": "https://www.cooberpedy.sa.gov.au/explore-coober-pedy/history",
+        "culture_en": "South Australian mining history",
+        "title_en": "The 1915 discovery",
+        "content_en": "The District Council of Coober Pedy records that prospectors searching for gold found opal there in 1915; mining and underground homes followed. The earlier claim that a specific Arrernte Rainbow Serpent story explained the local opal, including claims about sacred mining sites, lacked a reliable local community source and has been removed."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Coober_Pedy_opal_at_the_SAM_1.JPG?width=640",
@@ -384,6 +557,18 @@
     "earliest_year": 1915,
     "themes": [
       "creature"
+    ],
+    "sources": [
+      {
+        "type": "museum",
+        "title": "库柏佩迪区议会：矿区历史",
+        "url": "https://www.cooberpedy.sa.gov.au/explore-coober-pedy/history"
+      },
+      {
+        "type": "secondary",
+        "title": "澳大利亚博物馆：欧泊材料与产地",
+        "url": "https://australian.museum/learn/minerals/gemstones/opal/"
+      }
     ]
   },
   {
@@ -401,14 +586,24 @@
     "color": "天空蓝、瓷蓝",
     "stories": [
       {
-        "culture": "琐罗亚斯德教 / 古波斯",
-        "title": "Ahura Mazda 的颜色",
-        "content": "古波斯人相信，绿松石的颜色是天空之神 Ahura Mazda 的颜色——把天空压成一片薄薄的石头佩在身上，就能在地上看到神的目光。古波斯骑士把绿松石嵌在马辔与剑柄上，相信能让自己远离坠马与刀伤。「波斯蓝」（Persian Blue）至今是世界绿松石的标准色。"
+        "kind": "record",
+        "culture": "波斯宝石史",
+        "title": "内沙布尔与“波斯蓝”",
+        "content": "GIA 指出，伊朗内沙布尔是历史悠久的绿松石产地，浓艳天蓝色常被行业称作“波斯蓝”。这个颜色名不等于产地证明；原条目将它说成阿胡拉·马兹达的专属颜色，未找到可靠依据。",
+        "source_url": "https://my.gia.edu/turquoise-description",
+        "culture_en": "Persian gem history",
+        "title_en": "Neyshabur and Persian blue",
+        "content_en": "GIA identifies Neyshabur as a historic turquoise source and notes that trade calls a vivid sky blue Persian blue. That color name is not proof of origin. The earlier claim that it was specifically the color of Ahura Mazda was not verified."
       },
       {
-        "culture": "丝路 · 唐",
-        "title": "胡商驼队",
-        "content": "唐代「胡商」把内沙布尔的绿松石经丝路驮入长安，称之为「瑟瑟」。在唐墓壁画中常见胡商身上垂着的串珠便是这种瑟瑟。绿松石之名「Turquoise」本身在法语里就是「土耳其的」，因为欧洲人最早从土耳其商人手中买到它——其实它来自更东的伊朗。"
+        "kind": "record",
+        "culture": "近世贸易档案",
+        "title": "绿松石如何进入欧洲",
+        "content": "GIA 根据十七世纪商人账簿研究了波斯绿松石经奥斯曼商路进入欧洲的贸易。这比原条目“唐墓壁画里的胡商串珠一定是内沙布尔绿松石”更有可核对的史料基础；壁画人物所佩材料不能凭图像定矿物与产地。",
+        "source_url": "https://my.gia.edu/gems-gemology/spring-2026-gem-merchant-inventory",
+        "culture_en": "Early modern trade records",
+        "title_en": "Turquoise routes to Europe",
+        "content_en": "GIA uses a seventeenth-century merchant inventory to study Persian turquoise traded toward Europe through Ottoman routes. A painted bead on a Tang tomb figure cannot by itself establish the mineral or its Neyshabur origin."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Iran,_nishapur,_coppa,_x_sec_05.JPG?width=640",
@@ -421,6 +616,18 @@
     "themes": [
       "sovereignty",
       "protection"
+    ],
+    "sources": [
+      {
+        "type": "secondary",
+        "title": "GIA：内沙布尔绿松石与“波斯蓝”",
+        "url": "https://my.gia.edu/turquoise-description"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：十七世纪宝石商人账簿",
+        "url": "https://my.gia.edu/gems-gemology/spring-2026-gem-merchant-inventory"
+      }
     ]
   },
   {
@@ -438,14 +645,24 @@
     "color": "羊脂白、青白、糖色",
     "stories": [
       {
-        "culture": "先秦",
-        "title": "和氏璧",
-        "content": "楚人卞和得璞玉，献于厉王，玉工说不过是石头，砍其左足；献于武王，又砍其右足。文王即位，卞和抱璞泣于荆山下，三日三夜，泪尽继之以血。文王使人剖璞，果得宝玉——后世名为「和氏璧」，秦始皇统六国后改琢为传国玉玺，「受命于天，既寿永昌」。"
+        "kind": "tradition",
+        "culture": "先秦典籍",
+        "title": "和氏璧的产地边界",
+        "content": "《韩非子·和氏》记载，卞和在楚山得到玉璞，后来得名和氏璧。原文没有说它来自和田，也没有现代矿物检测结果；把和氏璧当成“和田玉籽料”的实例并不严谨。",
+        "source_url": "https://ctext.org/text.pl?if=gb&node=1952&remap=gb&show=parallel",
+        "culture_en": "Pre-Qin literature",
+        "title_en": "What the He Shi Bi account establishes",
+        "content_en": "Han Feizi says Bian He found a jade boulder in the Chu mountains. It does not identify a Hetian source or provide modern mineral testing. The tale should not be used as an example of Hetian river pebble jade."
       },
       {
-        "culture": "民俗",
-        "title": "玉龙喀什河的捞玉夜",
-        "content": "和田之南有玉龙喀什河，每年秋洪退水后，村人提灯下河摸石——「籽料」即被河水亿万年冲打、温润如肤的玉。古时摸玉以妇女为先，相传女子阴气能引玉出水。如今这一图景多半只剩在老照片里：自 2011 年起，玉龙喀什河禁止机械采挖；2023 年新疆所有和田玉矿停业，籽料只能从存量与少量招标渠道流通。"
+        "kind": "research",
+        "culture": "软玉地质",
+        "title": "河流磨圆不等于产地鉴定",
+        "content": "软玉是以透闪石—阳起石系列矿物为主的细密集合体。河流搬运可将玉料磨圆，表面外观却不能单独证明它来自和田玉龙喀什河，也不能证明是否经过染色、填充等处理。",
+        "source_url": "https://www.gia.edu/gems-gemology/summer-2018-gemnews-nephrite-bracelet-with-filled-cavity",
+        "culture_en": "Nephrite geology",
+        "title_en": "River wear is not provenance",
+        "content_en": "Nephrite is a fine-grained aggregate dominated by tremolite–actinolite. River transport can round a pebble, but appearance alone cannot prove a Yulong Kashi River source or rule out treatments such as dyeing and filling."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Collecting_jade_in_the_White_Jade_River_near_Khotan.jpg?width=640",
@@ -461,6 +678,18 @@
     "themes": [
       "sovereignty",
       "mine_lore"
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "《韩非子·和氏》",
+        "url": "https://ctext.org/text.pl?if=gb&node=1952&remap=gb&show=parallel"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA：软玉仿籽料与填充处理",
+        "url": "https://www.gia.edu/gems-gemology/summer-2018-gemnews-nephrite-bracelet-with-filled-cavity"
+      }
     ]
   },
   {
@@ -676,14 +905,24 @@
     "color": "乳白底 + 蓝光晕（adularescence）",
     "stories": [
       {
-        "culture": "古印度 · 吠陀",
-        "title": "Chandrakanta · 月光所爱",
-        "content": "梵语里月光石叫 Chandrakanta——「Chandra（月神）所爱」。Chandra 是吠陀十大星宿之一，主宰夜晚、植物与情感，与苏摩酒（Soma）同体。古印度人相信月光石是月神身上凝下的光：把它放在舌下，可以预见未来；月圆夜佩戴，能让所求之人入梦。\n\n更古的一则吠陀传说讲：毗湿奴击碎魔神 Bali 的眼睛，眼中的光辉碎落地面，便凝成月光石。从此印度阿育吠陀医学把它列入治疗失眠与「月相失衡」的处方。"
+        "culture": "印度 · 月光石传说",
+        "title": "凝固的月光",
+        "content": "GIA 记录的印度传说认为，月光石由凝固的月光形成；另有满月时含着月光石能预见未来的民俗说法。这些是文化传说，月光石的朦胧光晕实际与长石内部结构的光学效应有关。",
+        "culture_en": "India · moonstone lore",
+        "title_en": "Solidified moonbeams",
+        "content_en": "GIA records a Hindu legend that moonstone forms from solidified moonbeams, as well as a folk belief about foreseeing the future while holding one in the mouth during a full moon. These are cultural traditions; its glow is an optical effect caused by feldspar structure.",
+        "kind": "tradition",
+        "source_url": "https://www.gia.edu/moonstone-history-lore"
       },
       {
-        "culture": "维多利亚英国",
-        "title": "柯林斯的《月亮石》",
-        "content": "1868 年英国作家 Wilkie Collins 写《The Moonstone》——常被誉为第一本现代侦探小说。书里那颗大宝石设定为印度月神 Chandra 雕像额头上的「Chandrakanta」，被殖民军官从印度劫掠到伦敦，引出一连串报应。Collins 用这块石头把英国对印度的掠夺写成了一则鬼故事——殖民史的另一面。"
+        "culture": "维多利亚英国 · 文学辨误",
+        "title": "《月亮石》里其实是钻石",
+        "content": "威尔基·柯林斯 1868 年的小说《月亮石》写一颗从印度带到英国的宝石。虽然书名叫“月亮石”，小说所写的宝石却是钻石，不能据书名把它当成矿物学意义的月光石。",
+        "culture_en": "Victorian Britain · literary clarification",
+        "title_en": "The Moonstone was a diamond",
+        "content_en": "Wilkie Collins’s 1868 novel The Moonstone follows a gem taken from India to Britain. Despite its name, the fictional gem is a diamond, not the mineral gem called moonstone.",
+        "kind": "record",
+        "source_url": "https://www.gutenberg.org/ebooks/155"
       }
     ],
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Moonstone.gem.800pix.jpg/640px-Moonstone.gem.800pix.jpg",
@@ -693,20 +932,14 @@
     },
     "sources": [
       {
+        "type": "institution",
+        "title": "GIA · Moonstone history and lore",
+        "url": "https://www.gia.edu/moonstone-history-lore"
+      },
+      {
         "type": "primary",
-        "author": "Collins, Wilkie",
-        "title": "The Moonstone",
-        "year": 1868
-      },
-      {
-        "type": "secondary",
-        "title": "Chandra · Hindu God of the Moon",
-        "url": "https://worldhistoryedu.com/chandra-hindu-god-of-the-moon/"
-      },
-      {
-        "type": "web",
-        "title": "Moonstone (Hecatolite) – Chandramani Stone",
-        "url": "https://www.iafaforallergy.com/semi-precious-stones-upratnas/chandramani-stone-moonstone-hecatolite/"
+        "title": "Project Gutenberg · Wilkie Collins, The Moonstone",
+        "url": "https://www.gutenberg.org/ebooks/155"
       }
     ],
     "marker_color": "#c9d8eb",
@@ -917,14 +1150,24 @@
     "color": "翠绿、苹果绿、薰衣紫（极稀）",
     "stories": [
       {
-        "culture": "绳文-古坟时代",
-        "title": "弯月形的玉",
-        "content": "勾玉（まがたま）是日本列岛特有的弯月形珠饰，从绳文时代晚期（约公元前 1000 年）一直延续到古坟时代（6 世纪）。早期用各种石头甚至陶土做，到了古坟时代材料几乎统一为糸魚川产的硬玉翡翠——这是东亚唯一的硬玉翡翠产地（缅甸翡翠是另一脉源）。「マガ」意为弯曲、「タマ」意为玉珠。\n\n勾玉的形状被解释为：胎儿、月、动物獠牙、灵魂的化身。考古学没有定论，但确定的是它在弥生-古坟时代成为身份和神圣的标志，常见于豪族墓葬。"
+        "culture": "日本与朝鲜半岛 · 考古",
+        "title": "弯曲的珠饰",
+        "content": "勾玉是弯曲的珠饰，在日本和朝鲜半岛的考古遗址中都有发现。材料并不统一：大都会艺术博物馆的一串日本古坟时代勾玉使用玉髓和绿碧玉。现有考古材料也不能把勾玉的形状确定为某一种象征。",
+        "culture_en": "Japan and Korea · archaeology",
+        "title_en": "Curved beads",
+        "content_en": "Comma-shaped magatama occur in archaeological contexts in both Japan and Korea. Their materials vary: one Kofun-period necklace at The Met is made of chalcedony and green jasper. Archaeology does not establish a single meaning for the shape.",
+        "kind": "research",
+        "source_url": "https://www.metmuseum.org/art/collection/search/44837"
       },
       {
-        "culture": "神道 · 古事记",
-        "title": "天岩戸前的五百颗勾玉",
-        "content": "《古事记》（712 年）与《日本书纪》（720 年）都记下了这则神话：太阳女神天照大神被弟弟须佐之男的暴行激怒，躲进天岩戸（天石窟），世界陷入黑暗。诸神在洞口设法把她引出——女神天宇受卖命跳秽舞引爆笑声，玉祖命（Tamanooya no Mikoto）则串了五百颗勾玉挂在 Sakaki 树上，同时挂上一面八咫镜。天照伸头看自己的倒影，被诱出洞口，光明复还。\n\n那串勾玉名 Yasakani no Magatama（八尺琼勾玉），与八咫镜、草薙剑一起，是日本皇室世代传承的「三神器」，象征仁、智、勇。三神器至今仍参与天皇即位仪式——但据说从未对外公开，外人也从未亲眼见过。"
+        "culture": "日本神道 · 三种神器",
+        "title": "八尺琼勾玉",
+        "content": "日本神道的“三种神器”包括八咫镜、草薙剑和八尺琼勾玉。国学院大学的神道用语资料将勾玉记为皇位正统性的象征之一。这是特定传统中的圣物叙述，不能据此推断出土勾玉的统一材质或含义。",
+        "culture_en": "Japanese Shinto · imperial regalia",
+        "title_en": "Yasakani no Magatama",
+        "content_en": "The Three Imperial Regalia of Japanese Shinto include the mirror Yata no Kagami, the sword Kusanagi no Tsurugi, and the jewels Yasakani no Magatama. Kokugakuin University describes them as symbols of legitimacy. This tradition does not establish a single material or meaning for excavated magatama.",
+        "kind": "tradition",
+        "source_url": "https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3921"
       }
     ],
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Magatama_Tokyo_National_Museum.jpg/640px-Magatama_Tokyo_National_Museum.jpg",
@@ -934,33 +1177,19 @@
     },
     "sources": [
       {
-        "type": "primary",
-        "author": "太安万侶",
-        "title": "古事記",
-        "year": 712,
-        "locator": "上巻 · 天岩戸段"
-      },
-      {
-        "type": "primary",
-        "author": "舎人親王 等",
-        "title": "日本書紀",
-        "year": 720,
-        "locator": "巻一 · 神代上"
+        "type": "museum",
+        "title": "The Metropolitan Museum of Art · Magatama necklace",
+        "url": "https://www.metmuseum.org/art/collection/search/44837"
       },
       {
         "type": "museum",
-        "title": "Tokyo National Museum · Magatama collection",
-        "url": "https://www.tnm.jp/"
+        "title": "The Metropolitan Museum of Art · Precious Punctuation?",
+        "url": "https://www.metmuseum.org/ja/perspectives/precious-punctuation"
       },
       {
-        "type": "web",
-        "title": "Magatama – Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Magatama"
-      },
-      {
-        "type": "secondary",
-        "title": "The Three Imperial Regalia (Sanshu no Jingi) – Green Shinto",
-        "url": "https://www.greenshinto.com/2011/07/09/the-three-imperial-regalia/"
+        "type": "academic",
+        "title": "Kokugakuin University · Sanshu no Shinki",
+        "url": "https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3921"
       }
     ],
     "marker_color": "#00a86b",
@@ -1162,7 +1391,7 @@
     "region": "俄罗斯 · 斯维尔德洛夫斯克州 · 托科瓦亚河流域",
     "region_en": "Tokovaya River, Sverdlovsk Oblast, Russia",
     "coordinates": [
-      57.0,
+      57,
       60.5
     ],
     "category": "other",
@@ -1233,14 +1462,24 @@
     "marker_color": "#9b4ddb",
     "stories": [
       {
-        "culture": "古希腊 · 酒神神话",
-        "title": "不醉之石",
-        "content": "\"Amethystos\"（ἀμέθυστος）在古希腊语里就是\"不醉\"的意思——a 是否定前缀，methystos 是\"醉\"。古希腊人相信用紫水晶杯子盛酒，喝多少都不会醉。雅典考古博物馆藏有几只公元前 4 世纪的紫水晶酒爵。\n\n奥维德《变形记》记载的神话：酒神 Dionysus 被一名凡人冒犯，发怒说要让下一个遇到的人被老虎撕碎。第一个走来的恰是少女 Amethystos。她向月神 Artemis 祈祷，被变成纯白水晶免遭袭击。Dionysus 后悔，把酒洒在水晶上——纯白便染成了紫色。"
+        "culture": "古希腊 · 宝石信念",
+        "title": "“不醉”的名字",
+        "content": "紫水晶的英文名 amethyst 源自古希腊语“不醉”。古人把它与保持清醒联系起来；这是一种历史信念，饮酒时佩戴或使用紫水晶并不能防醉。",
+        "culture_en": "Ancient Greece · gemstone belief",
+        "title_en": "A name meaning “not drunk”",
+        "content_en": "Amethyst derives from a Greek word meaning “not drunk.” Ancient people associated it with sobriety, but wearing or using amethyst cannot prevent intoxication.",
+        "kind": "record",
+        "source_url": "https://gem-a.com/gem-hub/birthstones-february-meaning-colour-amethyst-story-zodiac/"
       },
       {
-        "culture": "中世纪基督教 · 主教之石",
-        "title": "从酒神到主教指环",
-        "content": "中世纪基督教继承了\"紫水晶 = 清醒\"的隐喻，并加以扩展：紫色是主教祭服的颜色，紫水晶因此被指定为主教指环（episcopal ring）的石头，象征清醒、谦逊、领圣体时的克制。教皇本笃十六世 2005 年加冕的渔人戒指就镶有紫水晶。\n\n紫水晶曾是\"五大贵宝石\"之一（与钻石、红蓝绿宝石并列），直到 1727 年巴西米纳斯吉拉斯发现巨型紫晶洞——产量瞬间暴涨千倍，价格跌入百姓家。这是宝石史上最戏剧性的\"贵族跌价\"事件之一。"
+        "culture": "16 世纪法国 · 文学创作",
+        "title": "Amethystos 故事的真实出处",
+        "content": "少女 Amethystos 被变成白水晶、酒神洒酒使水晶变紫的故事，见于法国诗人 Rémy Belleau 在 16 世纪创作的诗歌。它常被误写成古希腊原典或奥维德《变形记》中的故事，二者并无可靠对应。",
+        "culture_en": "16th-century France · literary tale",
+        "title_en": "Where the Amethystos tale came from",
+        "content_en": "The tale of Amethystos becoming white crystal and the wine god staining it purple was created by the French poet Rémy Belleau in the 16th century. It is often misattributed to an ancient Greek source or Ovid’s Metamorphoses.",
+        "kind": "record",
+        "source_url": "https://gem-a.com/gem-hub/birthstones-february-meaning-colour-amethyst-story-zodiac/"
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Iziko_Mineral_Amethyst_geode.JPG?width=640",
@@ -1251,22 +1490,9 @@
     },
     "sources": [
       {
-        "type": "primary",
-        "author": "Ovid",
-        "title": "Metamorphoses",
-        "year": 8,
-        "locator": "Book V (Amethystos transformation)"
-      },
-      {
-        "type": "secondary",
-        "author": "Theophrastus",
-        "title": "On Stones (Περὶ λίθων)",
-        "year": -315
-      },
-      {
-        "type": "web",
-        "title": "Amethyst – Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Amethyst"
+        "type": "institution",
+        "title": "Gem-A · Amethyst: history and mythology",
+        "url": "https://gem-a.com/gem-hub/birthstones-february-meaning-colour-amethyst-story-zodiac/"
       }
     ],
     "earliest_year": -700,
@@ -2066,8 +2292,8 @@
     "region": "俄罗斯 · 萨哈共和国 · 查罗河流域",
     "region_en": "Murun Massif, Chara River, Sakha Republic, Russia",
     "coordinates": [
-      56.0,
-      117.0
+      56,
+      117
     ],
     "category": "other",
     "mineral_type": "查罗石 / Charoite (复杂硅酸盐，俄罗斯独有矿物种)",
@@ -2336,7 +2562,7 @@
     "region": "挪威 · 松恩峡湾",
     "region_en": "Sognefjord, Norway",
     "coordinates": [
-      61.0,
+      61,
       6.5
     ],
     "category": "other",
@@ -2393,8 +2619,8 @@
     "region": "冰岛 · 赫尔古斯塔迪尔",
     "region_en": "Helgustadir, East Iceland",
     "coordinates": [
-      65.0,
-      -14.0
+      65,
+      -14
     ],
     "category": "other",
     "mineral_type": "方解石 / Calcite (CaCO₃) · 高纯度光学级",
@@ -2869,8 +3095,8 @@
     "region": "赞比亚 · 卡富布矿区",
     "region_en": "Kafubu Mining Area, Copperbelt Province, Zambia",
     "coordinates": [
-      -13.0,
-      28.0
+      -13,
+      28
     ],
     "category": "emerald",
     "mineral_type": "绿柱石 / 祖母绿（铬和/或钒致绿，铁可影响蓝绿色调）",
@@ -2977,7 +3203,7 @@
     "region": "多米尼加共和国 · 巴拉奥纳省",
     "region_en": "Filipinas Mine, Barahona Province, Dominican Republic",
     "coordinates": [
-      18.0,
+      18,
       -71.5
     ],
     "category": "other",
@@ -3130,8 +3356,8 @@
     "region": "美国 · 明尼苏达 · 苏必利尔湖北岸",
     "region_en": "North Shore of Lake Superior, Minnesota, USA",
     "coordinates": [
-      47.0,
-      -91.0
+      47,
+      -91
     ],
     "category": "agate",
     "mineral_type": "玛瑙 / Banded agate · 12 亿年前火山玄武岩泡",
@@ -3182,8 +3408,8 @@
     "region": "巴西 · 南里奥格兰德州",
     "region_en": "Rio Grande do Sul, Brazil",
     "coordinates": [
-      -29.0,
-      -53.0
+      -29,
+      -53
     ],
     "category": "amethyst",
     "mineral_type": "石英变种 / Quartz var. amethyst（南美玄武岩地幔气泡）",
@@ -3337,7 +3563,7 @@
     "region": "玻利维亚 · 圣克鲁斯 · Anahí 矿",
     "region_en": "Anahí Mine, Santa Cruz, Bolivia",
     "coordinates": [
-      -18.0,
+      -18,
       -58.5
     ],
     "category": "amethyst",
@@ -3491,8 +3717,8 @@
     "region": "印度 · 古吉拉特 / 卡提阿瓦半岛",
     "region_en": "Kathiawar, Gujarat, India",
     "coordinates": [
-      22.0,
-      71.0
+      22,
+      71
     ],
     "category": "agate",
     "mineral_type": "玉髓 / Chalcedony（深绿底 + 氧化铁红斑）",
@@ -3595,7 +3821,7 @@
     "region": "埃及 · 东部沙漠",
     "region_en": "Eastern Desert, Egypt",
     "coordinates": [
-      26.0,
+      26,
       33.5
     ],
     "category": "agate",
@@ -3902,7 +4128,7 @@
     "region_en": "Wessels Mine, Northern Cape, South Africa",
     "coordinates": [
       -27.1,
-      23.0
+      23
     ],
     "category": "other",
     "mineral_type": "杉石 / Sugilite (复杂硅酸盐，锂铁锰致紫)",
@@ -4208,13 +4434,13 @@
   },
   {
     "id": "andalusite_chiastolite",
-    "name": "空晶石（十字石）",
-    "name_en": "Chiastolite (Cross Stone)",
-    "region": "西班牙 · 安达卢西亚",
-    "region_en": "Andalusia, Spain",
+    "name": "空晶石 · Chiastolite",
+    "name_en": "Chiastolite (Andalusite)",
+    "region": "西班牙 · 阿斯图里亚斯 · Boal",
+    "region_en": "Boal, Asturias, Spain",
     "coordinates": [
-      37.4,
-      -5.0
+      43.432,
+      -6.81513
     ],
     "category": "other",
     "mineral_type": "红柱石变种 / Andalusite var. chiastolite（含碳质十字包体）",
@@ -4223,14 +4449,24 @@
     "earliest_year": 1500,
     "stories": [
       {
-        "culture": "天主教 · 朝圣者的十字",
-        "title": "天然的圣十字",
-        "content": "空晶石（chiastolite）是红柱石的一个变种——晶体生长时碳质杂质沿对角线规则排列，横切晶体会露出一个**天然的黑色十字**。在天主教西班牙，这被视为神迹：上帝在石头里刻下了十字架。中世纪到大航海时代，西班牙朝圣者和水手把空晶石截片当作护身符（\"cruz de piedra\" 石十字），相信它能辟邪、护航。名字 chiastolite 来自希腊字母 χ（chi，X 形）。"
+        "kind": "record",
+        "culture": "西班牙 · 朝圣纪念物",
+        "culture_en": "Spain · pilgrimage souvenir",
+        "title": "十字图案与朝圣之路",
+        "title_en": "The cross pattern and the pilgrimage road",
+        "content": "空晶石是红柱石的一个品种，横切晶体可见碳质包裹体形成的黑色十字。西班牙地质与文化研究指出，这类石片至少自 16 世纪后半叶起作为圣地亚哥朝圣纪念物在欧洲流通。它的十字是自然结构，不是神迹或护身功效的科学证据；也不要与另一种矿物“十字石”混为一谈。",
+        "content_en": "Chiastolite is a variety of andalusite whose carbonaceous inclusions can form a dark cross in section. A Spanish geological and cultural study traces its circulation as a Santiago pilgrimage souvenir from at least the later sixteenth century. The pattern is natural, not evidence of supernatural protection, and chiastolite is distinct from staurolite.",
+        "source_url": "https://dialnet.unirioja.es/servlet/articulo?codigo=6004316"
       },
       {
+        "kind": "research",
         "culture": "矿物学 · 同质多象",
+        "culture_en": "Mineralogy · polymorphism",
         "title": "一种成分三种矿物",
-        "content": "红柱石（andalusite，得名西班牙安达卢西亚）在地质上很特别：它和蓝晶石（kyanite）、矽线石（sillimanite）化学成分完全相同（都是 Al₂SiO₅），只是结晶结构不同——三者是经典的\"同质多象\"（polymorphism）案例，地质学家用它们来判断岩石形成的温度压力条件（红柱石=低压、蓝晶石=高压、矽线石=高温）。所以红柱石不只是宝石，还是地质学家读取地球历史的\"温度计\"。"
+        "title_en": "One composition, three minerals",
+        "content": "红柱石、蓝晶石和矽线石都是 Al₂SiO₅，但晶体结构不同，因而是不同矿物。地质学家结合它们与其他证据推断岩石经历的温度和压力；只看一块宝石的颜色或十字图案，不能还原完整地质历史。",
+        "content_en": "Andalusite, kyanite, and sillimanite share the formula Al₂SiO₅ but have different crystal structures. Geologists use them alongside other evidence to infer metamorphic conditions; a gem’s color or cross pattern alone cannot reconstruct its complete history.",
+        "source_url": "https://www.gia.edu/doc/SP98.pdf"
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Andalusit_var._Chiastolite_Quiastolita_(piedra_cruz_de_Laraquete,_Chile).JPG?width=640",
@@ -4241,14 +4477,19 @@
     },
     "sources": [
       {
-        "type": "web",
-        "title": "Andalusite – Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Andalusite"
+        "type": "secondary",
+        "title": "西班牙地质与文化研究：空晶石与圣地亚哥朝圣",
+        "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=6004316"
       },
       {
-        "type": "web",
-        "title": "Chiastolite – Mindat",
-        "url": "https://www.mindat.org/min-987.html"
+        "type": "secondary",
+        "title": "GIA：空晶石的十字形包裹体",
+        "url": "https://www.gia.edu/doc/SP98.pdf"
+      },
+      {
+        "type": "museum",
+        "title": "西班牙地质调查所：Boal 的空晶石产状",
+        "url": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=AL051"
       }
     ],
     "themes": [
@@ -4313,8 +4554,8 @@
     "region": "巴西 · 米纳斯吉拉斯 / 尼泊尔",
     "region_en": "Minas Gerais, Brazil / Nepal",
     "coordinates": [
-      -18.0,
-      -43.0
+      -18,
+      -43
     ],
     "category": "other",
     "mineral_type": "蓝晶石 / Kyanite (Al₂SiO₅) · 又名 disthene（\"双硬度\"）",
@@ -4362,8 +4603,8 @@
     "region": "俄罗斯 · 萨哈 · Inagli",
     "region_en": "Inagli Massif, Sakha Republic, Russia",
     "coordinates": [
-      58.0,
-      125.0
+      58,
+      125
     ],
     "category": "other",
     "mineral_type": "透辉石变种 / Diopside var. chrome diopside（铬致绿）",
@@ -4814,7 +5055,7 @@
     "region_en": "Kunene, Namibia",
     "coordinates": [
       -17.5,
-      13.0
+      13
     ],
     "category": "garnet",
     "mineral_type": "锰铝榴石 / Spessartine garnet（锰致橙）",
@@ -5374,8 +5615,8 @@
     "region": "印度 · 德干高原",
     "region_en": "Deccan Plateau, India",
     "coordinates": [
-      19.0,
-      75.0
+      19,
+      75
     ],
     "category": "agate",
     "mineral_type": "玉髓 / Chalcedony（含绿泥石 / 锰铁氧化物的苔藓状包体）",
@@ -5625,7 +5866,7 @@
     "region_en": "South Island coast, New Zealand",
     "coordinates": [
       -41.3,
-      174.0
+      174
     ],
     "category": "pearl",
     "mineral_type": "鲍螺壳 / Abalone nacre（Haliotis iris，珍珠母质有机宝石）",
