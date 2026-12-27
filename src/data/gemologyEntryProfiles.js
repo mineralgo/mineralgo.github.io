@@ -45,6 +45,13 @@ export const GEMOLOGY_ENTRY_PROFILES = {
   ontario_sodalite: book('方钠石是似长石类矿物，常呈蓝色并带白色纹理，容易与青金石外观相似；两者组成和结构不同，需进一步鉴别。', 'Sodalite is a feldspathoid mineral, often blue with white veining. It can resemble lapis lazuli, but their compositions and structures differ and require testing.', '411–413'),
   nanyang_dushan_jade: book('独山玉是以斜长石和黝帘石等为主的多矿物岩石材料，并非硬玉翡翠或透闪石质软玉；颜色与传统名称不能代替矿物鉴定。', 'Dushan jade is a multi-mineral rock dominated by plagioclase and zoisite. It is neither jadeite jade nor tremolite-rich nephrite; color and a traditional name do not establish identity.', '435–438'),
 
+  embilipitiya_enstatite: book('顽火辉石是斜方辉石类矿物，与单斜辉石类的透辉石不同；宝石级材料可呈褐色、绿色或近无色，颜色不足以确定种属和产地。', 'Enstatite is an orthopyroxene, distinct from the clinopyroxene diopside. Gem material can be brown, green or nearly colorless; color alone does not establish species or source.', '346–348'),
+  qingtian_seal_stone: book('青田石是多矿物印石材料，常以叶蜡石、迪开石、伊利石等之一为主要矿物；品种与矿物组成不能只凭商品名判断。', 'Qingtian stone is a multi-mineral seal material. Varieties can be dominated by pyrophyllite, dickite or illite; the trade name alone does not establish the mineral composition.', '477–483'),
+
+  aliva_sphalerite: book('闪锌矿是 ZnS，具有显著色散，但硬度低、脆且解理完全；宝石级透明材料较少，不能凭火彩认定为钻石。', 'Sphalerite is ZnS and has strong dispersion, but it is soft, brittle and perfectly cleavable. Transparent gem material is uncommon; fire alone does not identify a diamond.', '484–485'),
+  virginia_staurolite: book('十字石是变质岩中的硅酸盐矿物，十字形可由双晶形成；它与红柱石的空晶石是不同矿物。', 'Staurolite is a metamorphic silicate whose crossed forms can result from twinning. It is a different mineral from chiastolite, a variety of andalusite.', '495'),
+  arizona_petrified_wood: book('硅化木是矿化的木化石，常保留原木结构，材料可含石英、玉髓或蛋白石；具体组成依产地和样品而异。', 'Petrified wood is mineralized fossil wood that can preserve wood structure. It may contain quartz, chalcedony or opal; composition varies by locality and specimen.', '577–579'),
+
   tibetan_dzi: book('天珠通常以玉髓为主要矿物成分；书中指出市场常见天珠多数经过优化处理。纹样不能单独证明年代、工艺或产地。', 'Dzi beads are mainly made of chalcedony; the book notes that many market examples have been enhanced. Patterns alone cannot establish age, technique, or origin.', '385–386'),
   roman_carnelian: book('红玉髓属于玉髓类石英质材料，铁可影响其橙红色；不能仅凭红色判断为古罗马制品。', 'Carnelian is a chalcedony variety whose orange-red color can involve iron. Red color alone cannot date an object to Roman times.', '382–388'),
   lake_superior_agate: book('玛瑙是带状玉髓的一类；条带是材料特征，具体产地需要地质背景和来源证据。', 'Agate is a banded chalcedony material. Banding is a material clue, while geographic origin requires further evidence.', '382–388'),
