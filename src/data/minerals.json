@@ -1402,7 +1402,7 @@
       -42.62,
       171.07
     ],
-    "category": "jade",
+    "category": "other",
     "mineral_type": "软玉 / Nephrite（多数）· 鲍文石 Tangiwai（少数）",
     "color": "kawakawa 深绿、kahurangi 蓝绿、īnanga 灰绿、tangiwai 半透绿",
     "marker_color": "#4a7c2a",
@@ -1426,22 +1426,15 @@
     },
     "sources": [
       {
-        "type": "primary",
-        "author": "Ngāi Tahu Iwi",
-        "title": "Pounamu, Pounamu - Ngāi Tahu Pūtaiao",
-        "url": "https://ngaitahu.iwi.nz/our_stories/pounamu/"
+        "type": "secondary",
+        "title": "系统宝石学",
+        "locator": "PDF 第 373–375 页"
       },
       {
         "type": "secondary",
-        "author": "Beck, Russell J.",
-        "title": "Pounamu: The Jade of New Zealand",
-        "year": 2010,
-        "locator": "Penguin Random House NZ"
-      },
-      {
-        "type": "web",
-        "title": "Pounamu – Te Ara Encyclopedia of NZ",
-        "url": "https://teara.govt.nz/en/pounamu-jade-or-greenstone"
+        "author": "GIA",
+        "title": "Jade Description",
+        "url": "https://www.gia.edu/jade-description"
       }
     ],
     "earliest_year": 1300,
@@ -2031,8 +2024,8 @@
       34.13,
       109.32
     ],
-    "category": "jade",
-    "mineral_type": "蛇纹石化大理岩 / Serpentinite (与翡翠 / 和田玉化学结构不同)",
+    "category": "other",
+    "mineral_type": "蛇纹石化大理岩 / 方解石与蛇纹石集合体（非翡翠、非软玉）",
     "color": "苹果绿、米黄、奶白、菠菜绿（多带云絮纹）",
     "marker_color": "#6c8f3a",
     "earliest_year": -3000,
@@ -2044,8 +2037,8 @@
       },
       {
         "culture": "现代矿物学 · 三玉之争",
-        "title": "它不是真\"玉\"",
-        "content": "严格矿物学定义里，\"玉\"特指两种：硬玉（jadeite，缅甸翡翠）和软玉（nephrite，和田玉）。蓝田玉的化学成分是蛇纹石化大理岩，硬度 2.5-5.5（明显低于翡翠 6.5-7、和田玉 6-6.5），其实更接近大理石。\n\n这引发持续的\"蓝田玉是不是玉\"争议。中国地质大学 2018 年的鉴定结论：从国标 GB/T16552 看，蓝田玉应归\"玉石\"大类下\"蛇纹石玉\"子类，与岫岩玉同列，与翡翠 / 和田玉不同类。但传统文化和文物界仍承认蓝田玉的\"玉\"地位——历史上它就是\"玉\"，矿物学定义改不了文化定义。"
+        "title": "传统玉名与矿物组成",
+        "content": "蓝田玉是传统玉石名称。按《系统宝石学》的材料描述，它主要由方解石、蛇纹石等构成，属于蛇纹石化大理岩；翡翠则是以硬玉等矿物为主的集合体，软玉以透闪石—阳起石系列为主。三者都可以出现在玉石文化中，但不能当作同一种材料。单凭名称或照片不能确认一件实物的成分。"
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lantian_jade.jpg?width=640",
@@ -2056,17 +2049,9 @@
     },
     "sources": [
       {
-        "type": "primary",
-        "author": "李商隐",
-        "title": "《锦瑟》",
-        "year": 858
-      },
-      {
         "type": "secondary",
-        "author": "韩世国",
-        "title": "《蓝田玉鉴赏与收藏》",
-        "year": 2010,
-        "locator": "中国地质大学出版社"
+        "title": "系统宝石学",
+        "locator": "PDF 第 431–432 页"
       }
     ],
     "themes": [
@@ -2346,8 +2331,8 @@
   },
   {
     "id": "norwegian_sunstone",
-    "name": "挪威太阳石",
-    "name_en": "Norwegian Sunstone",
+    "name": "维京“太阳石”候选 · 堇青石",
+    "name_en": "Cordierite, a Viking Sunstone Candidate",
     "region": "挪威 · 松恩峡湾",
     "region_en": "Sognefjord, Norway",
     "coordinates": [
@@ -2362,13 +2347,13 @@
     "stories": [
       {
         "culture": "维京时代 · 阴天导航石",
-        "title": "sólarsteinn 的考古证据",
-        "content": "北欧萨迦《Rauðúlfs þáttr》（13 世纪冰岛抄本，记述更早期事件）描述了 sólarsteinn（\"太阳石\"）：阴天找不到太阳时，维京水手举起这种石头对着云层，从特定角度看会闪烁出方向，能定位太阳的真实位置。\n\n现代物理学解释：堇青石的强多色性使它对偏振光极敏感——即使太阳被云层遮挡，从云层散射回来的光线仍保持偏振方向，堇青石转动到特定角度会出现明显的颜色变化点（\"消光位置\"），由此可推算太阳方位。\n\n2013 年法国 / 丹麦联合考古队在英吉利海峡海底沉没的 1592 年英国舰艇 Alderney 上挖出一块切磨过的方形透明矿物——光谱分析确认是堇青石。这是目前对\"维京太阳石\"假说最直接的考古证据。"
+        "title": "航海“太阳石”仍是研究假说",
+        "content": "北欧文献提到“太阳石”，但文献本身不能确定其矿物成分，也不能证明维京水手实际使用了堇青石。堇青石、方解石和电气石都曾被研究为利用天空偏振光寻找太阳方向的候选材料。1592 年沉没的 Alderney 船上发现的是方解石晶体，而且沉船晚于维京时代；它不是“发现维京堇青石导航仪”的证据。"
       },
       {
         "culture": "现代命名 · iolite 还是 sunstone",
-        "title": "\"水蓝宝石\"的尴尬",
-        "content": "堇青石的英文学名是 iolite（来自希腊语 \"ios\"，紫罗兰）。但商业市场为了好卖把它叫 \"water sapphire\" 或 \"Viking compass stone\"——前者法律上其实违反美国 FTC《Jewelry Guides》（不能用别的宝石名误导），后者是营销话术。\n\n现代挪威 / 冰岛 / 格陵兰都产堇青石，但精品多产自印度泰米尔纳德邦和缅甸。\"挪威产堇青石\"在市场上往往是溢价 30-50% 的故事溢价——买的是维京神话，不是物理颜色差异。"
+        "title": "两种“太阳石”并非同一种宝石",
+        "content": "堇青石（iolite / cordierite）是维京航海“太阳石”假说中的候选材料之一。宝石学里通常称为日光石或太阳石的 sunstone，则是长石类宝石，典型标志是由内部片状包体带来的闪光。相同的中文俗称不能用来推断矿物种。"
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Iolite.JPG?width=640",
@@ -2379,17 +2364,21 @@
     },
     "sources": [
       {
-        "type": "primary",
-        "title": "Rauðúlfs þáttr",
-        "year": 1300,
-        "locator": "Icelandic saga manuscript"
+        "type": "secondary",
+        "title": "系统宝石学",
+        "locator": "PDF 第 305、309 页"
       },
       {
         "type": "secondary",
-        "author": "Le Floch, Albert et al.",
-        "title": "A depolarizer as a possible precise sunstone for Viking navigation",
+        "title": "Adjustment errors of sunstones in sky-polarimetric Viking navigation",
+        "year": 2016,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4736922/"
+      },
+      {
+        "type": "web",
+        "title": "“Sunstone” Recovered From Sixteenth-Century British Ship",
         "year": 2013,
-        "locator": "Proceedings of the Royal Society A"
+        "url": "https://archaeology.org/news/2013/03/06/130306-viking-sunstone-navigation/"
       }
     ],
     "themes": [
@@ -2884,7 +2873,7 @@
       28.0
     ],
     "category": "emerald",
-    "mineral_type": "绿柱石 / Beryl · 铁致色（vs 哥伦比亚穆佐的铬致色）",
+    "mineral_type": "绿柱石 / 祖母绿（铬和/或钒致绿，铁可影响蓝绿色调）",
     "color": "深森林绿带蓝调（\"blue-green\" 比哥伦比亚祖母绿冷）",
     "marker_color": "#157a4c",
     "earliest_year": 1928,
@@ -2896,8 +2885,8 @@
       },
       {
         "culture": "赞比亚 vs 哥伦比亚 · 颜色之争",
-        "title": "蓝绿还是黄绿",
-        "content": "哥伦比亚祖母绿是铬致色（chromium）—— 纯绿略带黄。赞比亚祖母绿是铁致色（iron）+ 微量铬—— 绿带蓝调，更冷、更深。\n\n两派宝石爱好者长期对立：\n· 传统派 / 拍卖界：哥伦比亚 = 顶级，赞比亚 = 实用商品\n· 当代设计师 / Chopard / Gemfields：赞比亚 = 更现代的颜色 + 净度通常更好（哥伦比亚祖母绿内含物比赞比亚多得多）\n\nGemfields 公司 2008 年收购 Kagem 矿股份后，推广\"绿宝石 21 世纪应该是赞比亚的\"营销，连续 10 年赞助赞比亚祖母绿专题拍卖。今天赞比亚是全球第二大祖母绿产地（占 20%），价格已与穆佐顶级料缩小到 1.5-2 倍以内。"
+        "title": "绿色的成因与产地判断",
+        "content": "卡富布祖母绿的绿色主要与铬和/或钒有关，铁含量常较高，可使色调偏蓝绿。它不能简单写成“赞比亚铁致色、哥伦比亚铬致色”的二选一。不同产地的颜色与包体也会重叠；确认产地需综合显微特征、光谱和微量元素等证据，不能只看颜色。"
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beryl-Quartz-Emerald-Zambia-85mm_0872.jpg?width=640",
@@ -2909,15 +2898,21 @@
     "sources": [
       {
         "type": "secondary",
-        "author": "Zwaan, J.C. et al.",
-        "title": "Emeralds from Kafubu, Zambia",
-        "year": 2005,
-        "locator": "Gems & Gemology Vol. 41"
+        "title": "系统宝石学",
+        "locator": "PDF 第 239–240 页"
       },
       {
-        "type": "web",
-        "title": "Gemfields – Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Gemfields"
+        "type": "secondary",
+        "author": "Zwaan et al.",
+        "title": "Emeralds from the Kafubu Area, Zambia",
+        "year": 2005,
+        "url": "https://www.gia.edu/doc/Emeralds-from-the-Kafubu-Area-Zambia.pdf"
+      },
+      {
+        "type": "secondary",
+        "author": "GIA",
+        "title": "Seeing Green: All About Emeralds",
+        "url": "https://www.gia.edu/seeing-green"
       }
     ],
     "themes": [
@@ -5223,7 +5218,7 @@
   },
   {
     "id": "golden_heliodor",
-    "name": "金色绿柱石（太阳石）",
+    "name": "金色绿柱石 · Heliodor",
     "name_en": "Golden Heliodor",
     "region": "乌克兰 · 沃伦 / 纳米比亚 · Rössing",
     "region_en": "Volyn, Ukraine / Rössing, Namibia",
@@ -5256,14 +5251,15 @@
     },
     "sources": [
       {
-        "type": "web",
-        "title": "Heliodor – Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Beryl#Heliodor"
+        "type": "secondary",
+        "title": "系统宝石学",
+        "locator": "PDF 第 294–305 页"
       },
       {
-        "type": "web",
-        "title": "Beryl – Mindat",
-        "url": "https://www.mindat.org/min-819.html"
+        "type": "secondary",
+        "author": "GIA",
+        "title": "Sunstone Description",
+        "url": "https://www.gia.edu/sunstone-description"
       }
     ],
     "themes": [

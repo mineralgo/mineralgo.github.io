@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import localData from '../data/minerals.json'
+import { applyScienceCorrections } from '../data/scienceCorrections.js'
 
 // 立即以本地 JSON 渲染，待 Supabase 数据回来再替换——避免 loading 闪烁。
 export function useMinerals() {
@@ -20,7 +21,7 @@ export function useMinerals() {
           return
         }
         if (data?.length) {
-          setMinerals(data)
+          setMinerals(applyScienceCorrections(data, localData))
           setSource('supabase')
         }
       })

@@ -7,6 +7,7 @@ import FavoriteButton from './FavoriteButton.jsx'
 import SourcesList from './SourcesList.jsx'
 import ListingsByMineral from './ListingsByMineral.jsx'
 import ExternalReferences from './ExternalReferences.jsx'
+import GemologyCard from './GemologyCard.jsx'
 import { categoryColor, categoryLabel } from '../data/categories.js'
 
 export default function DetailPanel({
@@ -47,9 +48,9 @@ export default function DetailPanel({
   const catColor = categoryColor(entry.category)
 
   return (
-    <aside ref={panel} className="detail-sheet absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col" onWheel={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchMove={e=>e.stopPropagation()} data-expanded={expanded} aria-label={tr('矿物详情')}>
+    <aside ref={panel} className="detail-sheet absolute top-0 right-0 h-full w-full sm:w-[420px] bg-ink-900/95 backdrop-blur border-l border-ink-700 shadow-[-10px_0_40px_rgba(0,0,0,0.4)] z-[1000] flex flex-col" onWheel={e=>e.stopPropagation()} onTouchStart={e=>e.stopPropagation()} onTouchMove={e=>e.stopPropagation()} data-expanded={expanded} aria-label={tr('宝石与矿物详情')}>
       <button type="button" className="detail-sheet-handle" aria-expanded={expanded} onClick={onToggleExpanded}>{expanded ? tr('收起详情') : tr('展开详情')}</button>
-      <div ref={scroll} className="detail-scroll min-h-0 flex-1 overflow-y-auto thin-scroll" role="region" aria-label={tr("矿物详情内容")} tabIndex={0}>
+      <div ref={scroll} className="detail-scroll min-h-0 flex-1 overflow-y-auto thin-scroll" role="region" aria-label={tr("宝石与矿物详情内容")} tabIndex={0}>
       <div className="detail-panel-header flex items-start justify-between px-5 py-4 border-b border-ink-700">
         <div className="flex-1 min-w-0">
           {themeContext&&<nav className="detail-theme-return" aria-label={tr('意象导航')}><button type="button" onClick={onReturnToOrigin} aria-label={tr("返回原详情")}>← {tr('返回原详情')}</button><button type="button" onClick={onReturnToTheme}>{tr('返回“{0}”意象结果',[themeLabel(themeContext)])}</button></nav>}
@@ -131,6 +132,8 @@ export default function DetailPanel({
         )}
 
         <LegalStatusCard status={entry.legal_status} />
+
+        <GemologyCard entry={entry} />
 
         {entry.provenance_alt?.length > 0 && (
           <div className="mt-3 mx-5 text-xs text-stone-400">
