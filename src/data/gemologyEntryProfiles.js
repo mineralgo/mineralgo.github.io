@@ -41,6 +41,10 @@ export const GEMOLOGY_ENTRY_PROFILES = {
   amazonite: book('天河石是微斜长石的蓝绿色品种，属于长石家族；它与蓝绿色绿松石、拉利玛等成分不同。', 'Amazonite is a blue-green variety of microcline feldspar, distinct in composition from turquoise and Larimar.', '300–309'),
   tasmanian_crocoite: book('铬铅矿是含铅的铬酸盐矿物，以红橙色晶体著称；它属于观赏矿物，不能因颜色联想到红宝石。', 'Crocoite is a lead chromate mineral known for red-orange crystals. Its color does not make it ruby.', '536'),
 
+  sri_lanka_sillimanite: book('矽线石、蓝晶石与红柱石化学组成相同而晶体结构不同；矽线石猫眼的光带与定向纤维状结构有关，不能单凭光带完成鉴定。', 'Sillimanite, kyanite and andalusite have the same chemical composition but different crystal structures. The cat’s-eye band relates to aligned fibrous structure and does not by itself identify a gem.', '351–353'),
+  ontario_sodalite: book('方钠石是似长石类矿物，常呈蓝色并带白色纹理，容易与青金石外观相似；两者组成和结构不同，需进一步鉴别。', 'Sodalite is a feldspathoid mineral, often blue with white veining. It can resemble lapis lazuli, but their compositions and structures differ and require testing.', '411–413'),
+  nanyang_dushan_jade: book('独山玉是以斜长石和黝帘石等为主的多矿物岩石材料，并非硬玉翡翠或透闪石质软玉；颜色与传统名称不能代替矿物鉴定。', 'Dushan jade is a multi-mineral rock dominated by plagioclase and zoisite. It is neither jadeite jade nor tremolite-rich nephrite; color and a traditional name do not establish identity.', '435–438'),
+
   tibetan_dzi: book('天珠通常以玉髓为主要矿物成分；书中指出市场常见天珠多数经过优化处理。纹样不能单独证明年代、工艺或产地。', 'Dzi beads are mainly made of chalcedony; the book notes that many market examples have been enhanced. Patterns alone cannot establish age, technique, or origin.', '385–386'),
   roman_carnelian: book('红玉髓属于玉髓类石英质材料，铁可影响其橙红色；不能仅凭红色判断为古罗马制品。', 'Carnelian is a chalcedony variety whose orange-red color can involve iron. Red color alone cannot date an object to Roman times.', '382–388'),
   lake_superior_agate: book('玛瑙是带状玉髓的一类；条带是材料特征，具体产地需要地质背景和来源证据。', 'Agate is a banded chalcedony material. Banding is a material clue, while geographic origin requires further evidence.', '382–388'),
