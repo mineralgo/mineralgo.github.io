@@ -26,11 +26,14 @@ const correctedFields = {
 
 export function applyScienceCorrections(records, localData) {
   const reviewed = new Map(localData.filter(item => correctedFields[item.id]).map(item => [item.id, item]))
-  return records.map(item => {
+  const corrected = records.map(item => {
     const fields = correctedFields[item.id]
     if (!fields) return item
     const reference = reviewed.get(item.id)
     if (!reference) return item
     return { ...item, ...Object.fromEntries(fields.map(key => [key, reference[key]])) }
   })
+  // Keep newly authored atlas entries visible when the hosted catalog still has the older count.
+  const remoteIds = new Set(corrected.map(item => item.id))
+  return [...corrected, ...localData.filter(item => !remoteIds.has(item.id))]
 }
