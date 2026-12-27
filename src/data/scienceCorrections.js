@@ -39,6 +39,8 @@ export function applyScienceCorrections(records, localData) {
     'sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade',
     'embilipitiya_enstatite', 'qingtian_seal_stone',
     'aliva_sphalerite', 'virginia_staurolite', 'arizona_petrified_wood',
+    'ural_phenakite', 'california_vesuvianite', 'merelani_axinite_mg',
+    'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone',
   ])
   return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
