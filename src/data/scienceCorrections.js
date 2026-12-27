@@ -6,6 +6,22 @@ const correctedFields = {
   norwegian_sunstone: ['name', 'name_en', 'stories', 'sources'],
   zambian_emerald: ['mineral_type', 'stories', 'sources'],
   golden_heliodor: ['name', 'sources'],
+  tahitian_pearl: ['stories', 'sources'],
+  mediterranean_pearl: ['stories', 'sources'],
+  hepu_pearl: ['stories', 'sources'],
+  mogok_ruby: ['stories', 'sources'],
+  badakhshan_lapis: ['stories', 'sources'],
+  muzo_emerald: ['stories', 'sources'],
+  ceylon_sapphire: ['stories', 'sources'],
+  merelani_tanzanite: ['stories', 'sources'],
+  baltic_amber: ['stories', 'sources'],
+  cooberpedy_opal: ['stories', 'sources'],
+  neyshabur_turquoise: ['stories', 'sources'],
+  hetian_nephrite: ['stories', 'sources'],
+  andalusite_chiastolite: ['name', 'name_en', 'region', 'region_en', 'coordinates', 'stories', 'sources'],
+  greek_amethyst: ['stories', 'sources'],
+  sri_moonstone: ['stories', 'sources'],
+  magatama_jade: ['stories', 'sources'],
 }
 
 export function applyScienceCorrections(records, localData) {
