@@ -52,6 +52,14 @@ export const GEMOLOGY_ENTRY_PROFILES = {
   virginia_staurolite: book('十字石是变质岩中的硅酸盐矿物，十字形可由双晶形成；它与红柱石的空晶石是不同矿物。', 'Staurolite is a metamorphic silicate whose crossed forms can result from twinning. It is a different mineral from chiastolite, a variety of andalusite.', '495'),
   arizona_petrified_wood: book('硅化木是矿化的木化石，常保留原木结构，材料可含石英、玉髓或蛋白石；具体组成依产地和样品而异。', 'Petrified wood is mineralized fossil wood that can preserve wood structure. It may contain quartz, chalcedony or opal; composition varies by locality and specimen.', '577–579'),
 
+  ural_phenakite: book('硅铍石是铍硅酸盐矿物，透明材料可与其他无色宝石相似；外观和单一热导读数不足以定名。', 'Phenakite is a beryllium silicate. Transparent material can resemble other colorless gems; appearance and a single thermal-conductivity reading are insufficient for identification.', '494–495'),
+  california_vesuvianite: book('符山石是独立硅酸盐矿物；绿色块状品种可称 californite，外观像玉，但不属于硬玉翡翠或透闪石质软玉。', 'Vesuvianite is a distinct silicate mineral. The green massive variety called californite can look like jade but is neither jadeite jade nor tremolite-rich nephrite.', '496–497'),
+  merelani_axinite_mg: book('斧石是一组硼硅酸盐矿物，梅雷拉尼的镁斧石是其中以镁为主的成员；它与同矿区的坦桑石不同。', 'Axinite is a borosilicate mineral group. Axinite-(Mg) is its magnesium-dominant member found at Merelani and differs from tanzanite from the same area.', '501–502'),
+
+  dong_nai_augite: book('普通辉石是单斜辉石类矿物，通常不作为宝石；越南同奈发现可雕刻、切磨的富镁普通辉石，与透辉石仍是不同成员。', 'Augite is a clinopyroxene that is seldom gem material. Magnesium-rich augite from Dong Nai can be carved or cut, but remains distinct from diopside.', '348–349'),
+  hpakant_albite_jade: book('钠长石玉是以钠长石为主的岩石材料，俗称水沫子，外观可能近似翡翠；翡翠中也可含少量钠长石，故不能仅凭外观或单一成分定名。', 'Albite jade, or shui mo zi, is an albite-dominant rock that can resemble jadeite jade. Jadeite jade may also contain some albite, so appearance or one component alone does not establish the material name.', '442–444'),
+  zhaoqing_duan_inkstone: book('砚石指适于制砚的岩石材料，端砚石可包含云母、石英、金红石等不同矿物；它不是一个矿物种。', 'Inkstone rock is material suited to making an inkstone. Duan stone can contain mica, quartz, rutile and other minerals; it is not one mineral species.', '444–451'),
+
   tibetan_dzi: book('天珠通常以玉髓为主要矿物成分；书中指出市场常见天珠多数经过优化处理。纹样不能单独证明年代、工艺或产地。', 'Dzi beads are mainly made of chalcedony; the book notes that many market examples have been enhanced. Patterns alone cannot establish age, technique, or origin.', '385–386'),
   roman_carnelian: book('红玉髓属于玉髓类石英质材料，铁可影响其橙红色；不能仅凭红色判断为古罗马制品。', 'Carnelian is a chalcedony variety whose orange-red color can involve iron. Red color alone cannot date an object to Roman times.', '382–388'),
   lake_superior_agate: book('玛瑙是带状玉髓的一类；条带是材料特征，具体产地需要地质背景和来源证据。', 'Agate is a banded chalcedony material. Banding is a material clue, while geographic origin requires further evidence.', '382–388'),
