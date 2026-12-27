@@ -6156,5 +6156,135 @@
     "themes": [
       "mine_lore"
     ]
+  },
+  {
+    "id": "sri_lanka_sillimanite",
+    "name": "矽线石猫眼",
+    "name_en": "Cat’s-eye Sillimanite",
+    "region": "斯里兰卡宝石砂矿（区域示意）",
+    "region_en": "Sri Lankan gem gravels (regional marker)",
+    "coordinates": [
+      7.87,
+      80.77
+    ],
+    "category": "other",
+    "mineral_type": "矽线石 / Sillimanite (Al₂SiO₅)",
+    "color": "灰白、褐色等 / gray-white to brown",
+    "marker_color": "#a6a5b5",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "宝石学研究",
+        "title": "同成分的三种矿物",
+        "content": "矽线石、蓝晶石与红柱石都具有 Al₂SiO₅ 组成，却有不同的晶体结构。GIA 记录过斯里兰卡宝石砂矿中的矽线石猫眼；猫眼是特定内部结构与切磨方向形成的光学现象，不能只凭光带定名。",
+        "culture_en": "Gemological research",
+        "title_en": "Three minerals, one formula",
+        "content_en": "Sillimanite, kyanite and andalusite share the formula Al₂SiO₅ but differ in crystal structure. GIA has documented cat’s-eye sillimanite from Sri Lankan gem gravels. The light band is an optical effect and does not identify a material by itself.",
+        "source_url": "https://www.gia.edu/dam/jcr%3Aed6c01fb-9bf8-4261-9c06-b1edfac2d85d/FA87.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 矽线石",
+        "locator": "PDF 第 351–353 页"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Cat’s-Eye Sillimanite",
+        "url": "https://www.gia.edu/dam/jcr%3Aed6c01fb-9bf8-4261-9c06-b1edfac2d85d/FA87.pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "ontario_sodalite",
+    "name": "安大略方钠石",
+    "name_en": "Ontario Sodalite",
+    "region": "加拿大安大略省 · Princess 采石场",
+    "region_en": "Princess Quarry, Ontario, Canada",
+    "coordinates": [
+      45.0731,
+      -77.8081
+    ],
+    "category": "other",
+    "mineral_type": "方钠石 / Sodalite (似长石类)",
+    "color": "深蓝至紫蓝 / deep blue to violet-blue",
+    "marker_color": "#4060ae",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "安大略地质记录",
+        "title": "蓝色装饰石的采石场",
+        "content": "安大略省矿产记录将 Princess 采石场列为方钠石产地，记载其 1906 年投入开采，部分石料运往英国用作装饰石。这是有档案支持的采矿史，并非关于蓝色宝石的神话。",
+        "culture_en": "Ontario geological record",
+        "title_en": "A quarry for blue decorative stone",
+        "content_en": "Ontario’s mineral inventory lists the Princess Quarry as a sodalite locality. It records quarrying in 1906 and shipment of stone to England for decoration. This is documented mining history, not a gem myth.",
+        "source_url": "https://www.geologyontario.mndm.gov.on.ca/mndmfiles/mdi/data/records/MDI31F04SW00012.html"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 方钠石",
+        "locator": "PDF 第 411–413 页"
+      },
+      {
+        "type": "primary",
+        "title": "Ontario Mineral Inventory · Princess Sodalite Mine",
+        "url": "https://www.geologyontario.mndm.gov.on.ca/mndmfiles/mdi/data/records/MDI31F04SW00012.html"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Sodalite and lapis lazuli comparison",
+        "url": "https://www.gia.edu/gems-gemology/summer-2021-yellow-fluid-inclusions-in-transparent-sodalite"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "nanyang_dushan_jade",
+    "name": "南阳独山玉",
+    "name_en": "Nanyang Dushan Jade",
+    "region": "中国河南南阳 · 独山（地图示意）",
+    "region_en": "Dushan, Nanyang, Henan, China (approximate marker)",
+    "coordinates": [
+      33.07,
+      112.59
+    ],
+    "category": "other",
+    "mineral_type": "独山玉 / 黝帘石化斜长岩 / zoisitized plagioclase rock",
+    "color": "白、绿及杂色 / white, green and mixed colors",
+    "marker_color": "#69ad93",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "南阳考古研究",
+        "title": "独山玉与黄山遗址",
+        "content": "南阳文物保护研究院介绍，独山附近黄山遗址出土了独山玉质的工具与器物。独山玉是中国传统玉石名称，矿物组成与软玉、翡翠不同；考古出土事实不应被改写成无出处的神话。",
+        "culture_en": "Nanyang archaeology",
+        "title_en": "Dushan jade at the Huangshan site",
+        "content_en": "The Nanyang cultural heritage institute reports Dushan-jade tools and objects from the nearby Huangshan archaeological site. Dushan jade is a traditional stone name; its mineral makeup differs from nephrite and jadeite. An archaeological record is not a myth.",
+        "source_url": "https://www.nywwkg.com/index.php?a=show&c=index&catid=44&id=93&m=content"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 独山玉",
+        "locator": "PDF 第 435–438 页"
+      },
+      {
+        "type": "secondary",
+        "title": "British Academy · Understanding Chinese jade in a world context",
+        "url": "https://www.thebritishacademy.ac.uk/documents/1000/JBA-6-Barnes_0.pdf"
+      },
+      {
+        "type": "museum",
+        "title": "南阳文物保护研究院 · 独山玉文明之光",
+        "url": "https://www.nywwkg.com/index.php?a=show&c=index&catid=44&id=93&m=content"
+      }
+    ],
+    "themes": []
   }
 ]
