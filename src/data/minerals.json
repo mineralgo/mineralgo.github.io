@@ -6286,5 +6286,249 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "embilipitiya_enstatite",
+    "name": "斯里兰卡顽火辉石",
+    "name_en": "Sri Lankan Enstatite",
+    "region": "斯里兰卡 · 埃姆比利皮蒂亚（区域示意）",
+    "region_en": "Embilipitiya, Sri Lanka (regional marker)",
+    "coordinates": [
+      6.3439,
+      80.8489
+    ],
+    "category": "other",
+    "mineral_type": "顽火辉石 / Enstatite (Mg₂Si₂O₆，斜方辉石)",
+    "color": "褐、黄绿或无色 / brown, yellow-green or colorless",
+    "marker_color": "#b69b6d",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "斯里兰卡宝石学研究",
+        "title": "从砂矿到实验室的辨认",
+        "content": "GIA 对埃姆比利皮蒂亚地区的宝石级顽火辉石作过研究，包括罕见的近无色材料。顽火辉石属于辉石类，与透辉石和橄榄石都不同；产地与种属需要检测，不能从颜色猜测。",
+        "culture_en": "Sri Lankan gemological research",
+        "title_en": "From gem gravels to identification",
+        "content_en": "GIA studied gem-quality enstatite from the Embilipitiya region, including unusual near-colorless material. Enstatite is a pyroxene distinct from diopside and peridot; color cannot establish its species or origin.",
+        "source_url": "https://www.gia.edu/gems-gemology/winter-1996-sri-lanka-unusual-gems-zwaan"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 顽火辉石",
+        "locator": "PDF 第 346–348 页"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Unusual gems from Embilipitiya",
+        "url": "https://www.gia.edu/gems-gemology/winter-1996-sri-lanka-unusual-gems-zwaan"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Inclusions and spectroscopy of enstatite",
+        "url": "https://www.gia.edu/gems-gemology/spring-2022-gemnews-inclusions-spectroscopic-features-yellowish-green-enstatite"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "qingtian_seal_stone",
+    "name": "浙江青田石",
+    "name_en": "Qingtian Seal Stone",
+    "region": "中国浙江青田 · 山口矿（矿区记录点）",
+    "region_en": "Shankou Mine, Qingtian, Zhejiang, China",
+    "coordinates": [
+      28.0667,
+      120.325
+    ],
+    "category": "other",
+    "mineral_type": "青田石 / 多矿物印石材料 / multi-mineral seal stone",
+    "color": "青、绿、黄、紫等 / blue-green, green, yellow, purple",
+    "marker_color": "#84aa95",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "中国石雕工艺",
+        "title": "青田石不是单一矿物",
+        "content": "青田石因浙江青田的印章与石雕材料得名。中国科学院地球化学研究所收录的矿物学研究显示，不同青田石品种可分别以叶蜡石或伊利石等矿物为主；因此不能凭“青田石”三个字推定每块石头的矿物组成。",
+        "culture_en": "Chinese stone-carving craft",
+        "title_en": "A stone name, not one mineral species",
+        "content_en": "Qingtian stone is a carving and seal material named for Qingtian, Zhejiang. A mineralogical study hosted by the Chinese Academy of Sciences found different varieties dominated by pyrophyllite or illite. The traditional name alone does not identify an individual stone’s mineral makeup.",
+        "source_url": "https://english.gyig.cas.cn/pu/Papers_of_AMS/201910/t20191023_221255.html"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 青田石",
+        "locator": "PDF 第 477–483 页"
+      },
+      {
+        "type": "secondary",
+        "title": "中国科学院地球化学研究所 · 青田石矿物学研究",
+        "url": "https://english.gyig.cas.cn/pu/Papers_of_AMS/201910/t20191023_221255.html"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Shankou Mine",
+        "url": "https://www.mindat.org/loc-228764.html"
+      },
+      {
+        "type": "museum",
+        "title": "澳门文化局 · 青田石雕工艺",
+        "url": "https://www.icm.gov.mo/apc/2/prg2E.asp"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "aliva_sphalerite",
+    "name": "阿利瓦闪锌矿",
+    "name_en": "Áliva Sphalerite",
+    "region": "西班牙坎塔布里亚 · 阿利瓦矿（历史矿区）",
+    "region_en": "Áliva Mine, Cantabria, Spain (historic mine)",
+    "coordinates": [
+      43.17722,
+      -4.79417
+    ],
+    "category": "other",
+    "mineral_type": "闪锌矿 / Sphalerite (ZnS)",
+    "color": "黄、橙、红至褐黑 / yellow, orange, red to dark brown",
+    "marker_color": "#c58a44",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "西班牙矿物与宝石学",
+        "title": "火彩强，却不耐磨",
+        "content": "GIA 记录了坎塔布里亚地区的宝石级闪锌矿：高折射率与色散可带来明亮火彩，但它硬度较低、脆且有完全解理。Mindat 记录阿利瓦历史矿区产透明闪锌矿；地图点只代表该矿区，不是具体宝石的产地鉴定。",
+        "culture_en": "Spanish mineralogy and gemology",
+        "title_en": "Bright dispersion, delicate material",
+        "content_en": "GIA documents gem-quality sphalerite from Cantabria: high refractive index and dispersion can create bright fire, while low hardness, brittleness and perfect cleavage make it delicate. Mindat records transparent sphalerite at the historic Áliva mine. The map marker locates the mine, not the provenance of an individual gem.",
+        "source_url": "https://www.gia.edu/gems-gemology/spring-2024-gemnews-sphalerite-from-spain"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 闪锌矿",
+        "locator": "PDF 第 484–485 页"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Unique Sphalerite from Spain",
+        "url": "https://www.gia.edu/gems-gemology/spring-2024-gemnews-sphalerite-from-spain"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Áliva Mine",
+        "url": "https://www.mindat.org/loc-7045.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "virginia_staurolite",
+    "name": "弗吉尼亚十字石",
+    "name_en": "Virginia Staurolite",
+    "region": "美国弗吉尼亚 · Fairy Stone 州立公园（公园示意）",
+    "region_en": "Fairy Stone State Park, Virginia, USA (park marker)",
+    "coordinates": [
+      36.784393,
+      -80.093717
+    ],
+    "category": "other",
+    "mineral_type": "十字石 / Staurolite (变质岩硅酸盐矿物)",
+    "color": "红褐至深褐 / reddish brown to dark brown",
+    "marker_color": "#96684d",
+    "stories": [
+      {
+        "kind": "tradition",
+        "culture": "弗吉尼亚州立公园传说",
+        "title": "“仙女石”的传说与双晶",
+        "content": "当地“仙女石”传说把十字形说成仙女悲伤时眼泪化石。弗吉尼亚州历史遗产档案指出，传说起源不明，也曾用于州立公园的旅游宣传。科学上，十字外形来自十字石的双晶；它不是前面图鉴的空晶石。",
+        "culture_en": "Virginia state-park lore",
+        "title_en": "Fairy-stone lore and twinning",
+        "content_en": "A local legend says fairy tears formed the cross-shaped stones. A Virginia historic-register report states that the legend has an unknown origin and was promoted in state-park publicity. The cross shape is explained by staurolite twinning; staurolite is distinct from chiastolite.",
+        "source_url": "https://www.dhr.virginia.gov/wp-content/uploads/2018/04/070-0057_Fairy_Stone_State_Park_HD_2007_NRfinal.pdf#page=30"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 十字石",
+        "locator": "PDF 第 495 页"
+      },
+      {
+        "type": "government",
+        "title": "Virginia Department of Historic Resources · Fairy Stone State Park Historic District",
+        "url": "https://www.dhr.virginia.gov/wp-content/uploads/2018/04/070-0057_Fairy_Stone_State_Park_HD_2007_NRfinal.pdf#page=30"
+      },
+      {
+        "type": "government",
+        "title": "Virginia State Parks · Fairy Stone State Park",
+        "url": "https://www.dcr.virginia.gov/state-parks/fairy-stone"
+      },
+      {
+        "type": "secondary",
+        "title": "GIA · Transparent Staurolite",
+        "url": "https://www.gia.edu/gems-gemology/spring-2026-lab-notes-transparent-staurolite"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "arizona_petrified_wood",
+    "name": "亚利桑那硅化木",
+    "name_en": "Arizona Petrified Wood",
+    "region": "美国亚利桑那 · 石化林国家公园（彩虹森林博物馆观察点）",
+    "region_en": "Rainbow Forest Museum, Petrified Forest National Park, Arizona (viewing point)",
+    "coordinates": [
+      34.815177,
+      -109.865765
+    ],
+    "category": "other",
+    "mineral_type": "硅化木 / 矿化木化石 / mineralized wood fossil",
+    "color": "白、黄、红、褐等 / white, yellow, red, brown and more",
+    "marker_color": "#bb775e",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "美国国家公园地质科普",
+        "title": "木纹保存，物质已改变",
+        "content": "国家公园管理局说明，石化林的木材在掩埋后被含硅地下水渗入、矿化，木材结构得以保存；当地样品多为石英。硅化木是木化石材料名，不是单一矿物种。此地图点是博物馆观察点；国家公园内禁止取走硅化木。",
+        "culture_en": "US National Park Service geology",
+        "title_en": "Wood structure preserved by mineralization",
+        "content_en": "The National Park Service explains how silica-bearing groundwater mineralized buried wood while preserving its structure; local material is mostly quartz. Petrified wood names a fossil material, not one mineral species. This marker is a museum viewing point, and removal from the national park is prohibited.",
+        "source_url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硅化木",
+        "locator": "PDF 第 577–579 页"
+      },
+      {
+        "type": "government",
+        "title": "NPS · Petrified Wood",
+        "url": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm"
+      },
+      {
+        "type": "government",
+        "title": "NPS · Directions and museum coordinates",
+        "url": "https://home.nps.gov/pefo/planyourvisit/directions.htm"
+      },
+      {
+        "type": "government",
+        "title": "NPS · Park laws and policies",
+        "url": "https://www.nps.gov/pefo/learn/management/lawsandpolicies.htm"
+      }
+    ],
+    "legal_status": {
+      "commerce": "prohibited",
+      "notes": "此条地图点位于国家公园，仅作观察与科普；禁止从园内采集或移走硅化木。本状态只针对该公园点位，不代表所有硅化木均不可交易。"
+    },
+    "themes": []
   }
 ]
