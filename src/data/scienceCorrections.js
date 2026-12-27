@@ -35,5 +35,10 @@ export function applyScienceCorrections(records, localData) {
   })
   // Keep newly authored atlas entries visible when the hosted catalog still has the older count.
   const remoteIds = new Set(corrected.map(item => item.id))
-  return [...corrected, ...localData.filter(item => !remoteIds.has(item.id))]
+  const locallyAddedIds = new Set([
+    'sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade',
+    'embilipitiya_enstatite', 'qingtian_seal_stone',
+    'aliva_sphalerite', 'virginia_staurolite', 'arizona_petrified_wood',
+  ])
+  return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
