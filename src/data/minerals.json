@@ -7295,5 +7295,250 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "sri_lanka_rutile",
+    "name": "斯里兰卡宝石级金红石",
+    "name_en": "Sri Lankan Gem Rutile",
+    "region": "斯里兰卡 · 全国示意点（单件产地未公开）",
+    "region_en": "Sri Lanka country marker (exact specimen locality unreported)",
+    "coordinates": [
+      7.63,
+      80.72
+    ],
+    "category": "other",
+    "mineral_type": "金红石 / Rutile / TiO₂（四方晶系）",
+    "color": "深红、黄橙、褐等 / deep red, yellow-orange, brown and more",
+    "marker_color": "#a75c4b",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "GIA 珍稀宝石馆藏",
+        "title": "不只是发晶中的“金丝”",
+        "content": "金红石常作为石英或刚玉中的针状包裹体出现，但本身也是独立矿物。《系统宝石学》列其为稀少宝石；GIA 的 Gübelin 资料记录一颗标注来自斯里兰卡、重 5.64 克拉的透明切磨金红石。GIA 另指出天然切磨金红石少见，需与合成材料区分。地图点仅代表资料所列国家，不能推断更精确产地。",
+        "culture_en": "GIA rare-gem collection",
+        "title_en": "More than golden needles inside quartz",
+        "content_en": "Rutile commonly occurs as needle inclusions in quartz or corundum but is a separate mineral. The textbook lists it among rare gems, and GIA records a transparent 5.64 ct faceted rutile stated to be from Sri Lanka. GIA notes that natural faceted rutile is uncommon and must be distinguished from synthetic material. The marker represents only the reported country.",
+        "source_url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/rutile-34855.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 金红石",
+        "locator": "PDF 第 487–488 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Rutile 34855",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/rutile-34855.pdf#page=1"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Natural Faceted Red Rutile",
+        "url": "https://www.gia.edu/gems-gemology/fall-2015-gemnews-natural-faceted-red-rutile"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Sri Lanka country marker",
+        "url": "https://mapcarta.com/Sri_Lanka"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "brazil_anatase",
+    "name": "巴西宝石级锐钛矿",
+    "name_en": "Brazilian Gem Anatase",
+    "region": "巴西 · 全国示意点（单件产地未公开）",
+    "region_en": "Brazil country marker (exact specimen locality unreported)",
+    "coordinates": [
+      -11,
+      -55
+    ],
+    "category": "other",
+    "mineral_type": "锐钛矿 / Anatase / TiO₂（四方晶系）",
+    "color": "红褐、褐黄等 / reddish brown, brown-yellow and more",
+    "marker_color": "#905f47",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "GIA 稀有切磨材料记录",
+        "title": "同为二氧化钛，晶体结构不同",
+        "content": "《系统宝石学》指出锐钛矿与金红石、板钛矿均为 TiO₂ 的不同晶体结构。GIA 的 Gübelin 资料收录一颗记录为巴西产、重 1.97 克拉的透明切磨锐钛矿；这类材料少见。GIA 2024 年资料还列出另外两种天然 TiO₂ 同质多象，不宜把教材的三种名单理解为完整清单。地图点只代表巴西国家范围。",
+        "culture_en": "GIA rare faceted material record",
+        "title_en": "Same chemistry, different crystal structure",
+        "content_en": "The textbook groups anatase, rutile and brookite as TiO₂ polymorphs. GIA records a transparent 1.97 ct faceted anatase stated to be from Brazil. Such gem material is uncommon. A 2024 GIA report also names two further natural TiO₂ polymorphs, so the textbook’s list of three is incomplete. The marker indicates Brazil only.",
+        "source_url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/anatase-35316.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 锐钛矿",
+        "locator": "PDF 第 489–490 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Anatase 35316",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/anatase-35316.pdf#page=1"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Anatase in Brazilian Quartz",
+        "url": "https://www.gia.edu/gems-gemology/fall-2024-microworld-anatase-in-brazilian-quartz"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Brazil country marker",
+        "url": "https://mapcarta.com/Brazil"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "val_nalps_brookite",
+    "name": "瑞士瓦尔纳尔普斯板钛矿",
+    "name_en": "Val Nalps Brookite",
+    "region": "瑞士格劳宾登 · Sedrun 镇（区域示意）",
+    "region_en": "Sedrun, Grisons, Switzerland (regional marker)",
+    "coordinates": [
+      46.67995,
+      8.77777
+    ],
+    "category": "other",
+    "mineral_type": "板钛矿 / Brookite / TiO₂（斜方晶系）",
+    "color": "褐、黄褐至近黑 / brown, yellow-brown to near black",
+    "marker_color": "#756959",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "史密森学会矿物馆藏",
+        "title": "三种不同的二氧化钛结构",
+        "content": "美国史密森学会馆藏记录瑞士 Val Nalps 的板钛矿标本。《系统宝石学》说明板钛矿与金红石、锐钛矿同为 TiO₂，但晶体结构不同；GIA 的现代资料进一步指出自然界已知的 TiO₂ 同质多象不止这三种。这里展示矿物标本类别，并不暗示该馆藏标本是可切磨宝石。地图点设在邻近的 Sedrun 镇，不是采集位置。",
+        "culture_en": "Smithsonian mineral collection",
+        "title_en": "Different structures of titanium dioxide",
+        "content_en": "The Smithsonian records a brookite specimen from Val Nalps, Switzerland. The textbook describes brookite, rutile and anatase as different TiO₂ crystal structures; a later GIA article lists additional natural polymorphs. This entry represents a mineral specimen, not a claim that the museum object is facetable gem material. The marker is nearby Sedrun town, not a collecting point.",
+        "source_url": "https://collections.si.edu/search/results.htm?q=%22Brookite+-+Primary+Mineral%22"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 板钛矿",
+        "locator": "PDF 第 489–490 页"
+      },
+      {
+        "type": "museum",
+        "title": "Smithsonian · Brookite specimen, Val Nalps",
+        "url": "https://collections.si.edu/search/results.htm?q=%22Brookite+-+Primary+Mineral%22"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Anatase in Brazilian Quartz: natural TiO₂ polymorphs",
+        "url": "https://www.gia.edu/gems-gemology/fall-2024-microworld-anatase-in-brazilian-quartz"
+      },
+      {
+        "type": "secondary",
+        "title": "GeoNames · Sedrun regional coordinates",
+        "url": "https://www.geonames.org/postal-codes/4212999"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "ivittuut_cryolite",
+    "name": "格陵兰伊维图冰晶石",
+    "name_en": "Ivittuut Cryolite",
+    "region": "格陵兰 · 伊维图旧矿区（区域示意）",
+    "region_en": "Ivittuut, Greenland (former mine area marker)",
+    "coordinates": [
+      61.2333,
+      -48.1667
+    ],
+    "category": "other",
+    "mineral_type": "冰晶石 / Cryolite / Na₃AlF₆（单斜晶系）",
+    "color": "白、灰、褐等 / white, grey, brown and more",
+    "marker_color": "#c2d5d5",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "丹麦与格陵兰地质调查所",
+        "title": "曾用于炼铝的“冰石”",
+        "content": "《系统宝石学》将冰晶石列在卤化物稀少宝石中。GEUS 记载格陵兰伊维图的冰晶石矿与花岗岩侵入体有关，历史上曾用于炼铝；GEUS 的宝石资料明确指出冰晶石因硬度低，不适合作一般首饰材料。这里介绍矿物与矿业史，地图坐标按 GEUS 所述旧露天矿的大致方位标示，不表示开放采集。",
+        "culture_en": "Geological Survey of Denmark and Greenland",
+        "title_en": "The ice stone and aluminium smelting",
+        "content_en": "The textbook lists cryolite among rare halide gem materials. GEUS documents the Ivittuut cryolite deposit in granite and its historic use in aluminium smelting. Its gem guide says the low hardness makes cryolite unsuitable for ordinary jewelry. This is a mineral and mining-history entry; the map approximates the former pit described by GEUS and does not imply collecting access.",
+        "source_url": "https://www.geus.dk/Media/637613254379583439/Smykkestensrapport%20GEUS%202021.pdf#page=39"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 冰晶石",
+        "locator": "PDF 第 493 页"
+      },
+      {
+        "type": "government",
+        "title": "GEUS · Greenland gemstone report, Cryolite",
+        "url": "https://www.geus.dk/Media/637613254379583439/Smykkestensrapport%20GEUS%202021.pdf#page=39"
+      },
+      {
+        "type": "government",
+        "title": "GEUS · Ivigtut cryolite deposit, former pit coordinates",
+        "url": "https://data.geus.dk/pure-pdf/21339_GGU_Open_File_Report_91_4.pdf#page=6"
+      },
+      {
+        "type": "government",
+        "title": "GEUS · Ivittuut mine and mineral museum",
+        "url": "https://www.geus.dk/om-geus/nyheder/nyhedsarkiv/2006/okt/groenlands-raastoffer-paa-museum"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "ivittuut_chiolite",
+    "name": "格陵兰伊维图锥冰晶石",
+    "name_en": "Ivittuut Chiolite",
+    "region": "格陵兰 · 伊维图旧矿区（区域示意）",
+    "region_en": "Ivittuut, Greenland (former mine area marker)",
+    "coordinates": [
+      61.2333,
+      -48.1667
+    ],
+    "category": "other",
+    "mineral_type": "锥冰晶石 / Chiolite / Na₅Al₃F₁₄（四方晶系）",
+    "color": "无色、白色 / colorless or white",
+    "marker_color": "#d7dfe6",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "GIA 宝石实验室",
+        "title": "名字像冰晶石，却是另一种矿物",
+        "content": "《系统宝石学》将锥冰晶石列为独立卤化物。GIA 用拉曼光谱确认一颗 1.04 克拉的无色切磨锥冰晶石，并指出其宝石级材料主要产地为格陵兰伊维图，与冰晶石伴生；它硬度低、解理完全，属于极少见的收藏级切磨材料。GIA 并未在该文证明那一颗标本的产地，因此地图点只表示有记录的主要产区。",
+        "culture_en": "GIA gem laboratory",
+        "title_en": "A different mineral beside cryolite",
+        "content_en": "The textbook treats chiolite as a separate halide. GIA confirmed a 1.04 ct colorless faceted chiolite by Raman spectroscopy and identifies Ivittuut as its principal gem-quality source, associated with cryolite. Low hardness and perfect cleavage make it a rare collector faceting material. GIA did not establish the exact locality of that particular stone; the map shows the documented principal source area only.",
+        "source_url": "https://www.gia.edu/gems-gemology/fall-2019-labnotes-faceted-chiolite"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 锥冰晶石",
+        "locator": "PDF 第 493–494 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Faceted Chiolite",
+        "url": "https://www.gia.edu/gems-gemology/fall-2019-labnotes-faceted-chiolite"
+      },
+      {
+        "type": "government",
+        "title": "GEUS · Ivigtut cryolite deposit and associated chiolite",
+        "url": "https://data.geus.dk/pure-pdf/21339_GGU_Open_File_Report_91_4.pdf#page=6"
+      }
+    ],
+    "themes": []
   }
 ]
