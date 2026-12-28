@@ -67,6 +67,12 @@ export const GEMOLOGY_ENTRY_PROFILES = {
   ratnapura_taaffeite: book('塔菲石是与尖晶石外观相似但可呈弱双折射的稀有宝石；现代矿物种名为镁塔菲石-2N′2S，教材使用的旧名称和简式不能代替现行矿物命名。', 'Taaffeite resembles spinel but can show weak birefringence. Its current species name is magnesiotaaffeite-2N′2S; the textbook trade name and simplified older formula do not replace modern mineral nomenclature.', '486–487'),
   yongde_cassiterite: book('锡石是 SnO₂，也是主要锡矿物；可切磨透明晶体少见，大多数锡石为不透明或粒度较小。高密度与强色散不能单独证明产地。', 'Cassiterite is SnO₂ and an important tin ore. Transparent facetable crystals are uncommon; most specimens are opaque or small. High density and dispersion alone do not establish provenance.', '487–488'),
 
+  sterling_hill_zincite: book('红锌矿是氧化锌 ZnO，天然宝石级晶体稀少；市场可见外观相近的工业副产合成红锌矿，单看颜色不能判定天然身份。', 'Zincite is zinc oxide, ZnO. Natural gem crystals are rare, while visually similar synthetic industrial by-product material exists; color does not establish natural origin.', '491–492'),
+  onganja_cuprite: book('赤铜矿是氧化亚铜 Cu₂O，常形成在铜矿床氧化带；硬度低，大颗透明宝石级材料罕见，不宜仅凭深红色与红宝石混同。', 'Cuprite is Cu₂O, commonly formed in oxidized copper deposits. It is soft, and large transparent gem material is uncommon; deep red color does not make it ruby.', '492'),
+  milas_diaspore: book('硬水铝石是 α-AlO(OH)，部分宝石有随照明改变的颜色，但其完全解理和脆性使佩戴时需谨慎；它与变石是不同矿物。', 'Diaspore is α-AlO(OH). Some gems change apparent color with lighting, but perfect cleavage and brittleness require care; it is distinct from alexandrite.', '492–493'),
+
+  kilauea_peles_hair: book('佩蕾之发是玄武质熔岩拉伸冷凝形成的细丝状天然玻璃，不是单一矿物或撞击玻璃。纤维可刺伤皮肤和眼睛；公园内不应触碰或采集。', 'Pele’s hair is thread-like natural glass stretched and quenched from basaltic lava, not a single mineral or impact glass. Fibers can injure skin and eyes and must not be handled or collected in the park.', '432–435'),
+
   tibetan_dzi: book('天珠通常以玉髓为主要矿物成分；书中指出市场常见天珠多数经过优化处理。纹样不能单独证明年代、工艺或产地。', 'Dzi beads are mainly made of chalcedony; the book notes that many market examples have been enhanced. Patterns alone cannot establish age, technique, or origin.', '385–386'),
   roman_carnelian: book('红玉髓属于玉髓类石英质材料，铁可影响其橙红色；不能仅凭红色判断为古罗马制品。', 'Carnelian is a chalcedony variety whose orange-red color can involve iron. Red color alone cannot date an object to Roman times.', '382–388'),
   lake_superior_agate: book('玛瑙是带状玉髓的一类；条带是材料特征，具体产地需要地质背景和来源证据。', 'Agate is a banded chalcedony material. Banding is a material clue, while geographic origin requires further evidence.', '382–388'),
