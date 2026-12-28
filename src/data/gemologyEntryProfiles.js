@@ -60,6 +60,10 @@ export const GEMOLOGY_ENTRY_PROFILES = {
   hpakant_albite_jade: book('钠长石玉是以钠长石为主的岩石材料，俗称水沫子，外观可能近似翡翠；翡翠中也可含少量钠长石，故不能仅凭外观或单一成分定名。', 'Albite jade, or shui mo zi, is an albite-dominant rock that can resemble jadeite jade. Jadeite jade may also contain some albite, so appearance or one component alone does not establish the material name.', '442–444'),
   zhaoqing_duan_inkstone: book('砚石指适于制砚的岩石材料，端砚石可包含云母、石英、金红石等不同矿物；它不是一个矿物种。', 'Inkstone rock is material suited to making an inkstone. Duan stone can contain mica, quartz, rutile and other minerals; it is not one mineral species.', '444–451'),
 
+  luonan_jingao_dolomite: book('金膏玉是以白云石为主、可含石英的白云石质岩石商品名，不是硬玉翡翠，也不代表单一白云石晶体；具体组成因样品而异。', 'Jingao jade is a trade name for a dolomite-rich rock that can include quartz. It is neither jadeite jade nor a single dolomite crystal; composition varies by specimen.', '425–427'),
+  tsumeb_smithsonite: book('菱锌矿是锌的碳酸盐矿物 ZnCO₃，常见葡萄状等集合体，透明晶体相对少见；不能将蓝绿色外观直接当成绿松石或硅孔雀石。', 'Smithsonite is the zinc carbonate ZnCO₃, often occurring in botryoidal aggregates; transparent crystals are less common. Blue-green appearance alone does not make it turquoise or chrysocolla.', '427–428'),
+  besednice_moldavite: book('莫尔道玻璃是撞击形成的非晶质天然玻璃；现代证据支持陨石撞击使地表物质熔融，不能误称为陨石本体或火山黑曜石。', 'Moldavite is noncrystalline natural impact glass. Modern evidence links it to terrestrial material melted by a meteorite impact; it is neither the meteorite itself nor volcanic obsidian.', '432–435'),
+
   tibetan_dzi: book('天珠通常以玉髓为主要矿物成分；书中指出市场常见天珠多数经过优化处理。纹样不能单独证明年代、工艺或产地。', 'Dzi beads are mainly made of chalcedony; the book notes that many market examples have been enhanced. Patterns alone cannot establish age, technique, or origin.', '385–386'),
   roman_carnelian: book('红玉髓属于玉髓类石英质材料，铁可影响其橙红色；不能仅凭红色判断为古罗马制品。', 'Carnelian is a chalcedony variety whose orange-red color can involve iron. Red color alone cannot date an object to Roman times.', '382–388'),
   lake_superior_agate: book('玛瑙是带状玉髓的一类；条带是材料特征，具体产地需要地质背景和来源证据。', 'Agate is a banded chalcedony material. Banding is a material clue, while geographic origin requires further evidence.', '382–388'),
