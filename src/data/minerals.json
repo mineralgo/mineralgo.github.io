@@ -7080,5 +7080,220 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "sterling_hill_zincite",
+    "name": "新泽西红锌矿",
+    "name_en": "New Jersey Zincite",
+    "region": "美国新泽西 · Sterling Hill 矿业博物馆（观察点）",
+    "region_en": "Sterling Hill Mining Museum, New Jersey, USA (museum marker)",
+    "coordinates": [
+      41.08344,
+      -74.60426
+    ],
+    "category": "other",
+    "mineral_type": "红锌矿 / Zincite / ZnO",
+    "color": "橙黄至红褐 / orange-yellow to reddish brown",
+    "marker_color": "#b95f3e",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "天然与工业副产红锌矿鉴别",
+        "title": "鲜亮晶体不一定来自矿山",
+        "content": "GIA 的研究指出，美国新泽西的 Franklin 与 Sterling Hill 矿区是宝石级天然红锌矿的重要记录地；市场上还曾出现波兰锌氧化物工业炉中形成的副产合成晶体。两者不能只凭鲜亮的红橙色区分。地图点设在 Sterling Hill 矿业博物馆，仅供科普观察，不代表本页有可采集标本。",
+        "culture_en": "Distinguishing natural and industrial by-product zincite",
+        "title_en": "A vivid crystal need not come from a mine",
+        "content_en": "GIA documents gem-quality natural zincite from New Jersey’s Franklin and Sterling Hill mines, while bright crystals also entered the market as synthetic by-products of zinc-oxide furnaces in Poland. Orange-red color alone cannot separate them. The marker is the Sterling Hill museum for learning, not a collecting point.",
+        "source_url": "https://my.gia.edu/gems-gemology/spring-2017-characteristics-gem-quality-synthetic-zincite"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 红锌矿",
+        "locator": "PDF 第 491–492 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Characteristics of Gem-Quality By-Product Synthetic Zincite",
+        "url": "https://my.gia.edu/gems-gemology/spring-2017-characteristics-gem-quality-synthetic-zincite"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Sterling Hill Mining Museum position",
+        "url": "https://mapcarta.com/29348846"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "onganja_cuprite",
+    "name": "翁甘贾赤铜矿",
+    "name_en": "Onganja Cuprite",
+    "region": "纳米比亚翁甘贾旧矿（区域示意）",
+    "region_en": "Onganja former mine, Namibia (regional marker)",
+    "coordinates": [
+      -22.09944,
+      17.46139
+    ],
+    "category": "other",
+    "mineral_type": "赤铜矿 / Cuprite / Cu₂O",
+    "color": "深红至褐红 / deep red to reddish brown",
+    "marker_color": "#a7352f",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "GIA 赤铜矿标本与鉴定",
+        "title": "大颗宝石级材料罕见",
+        "content": "GIA 的 Gübelin 宝石资料收录来自纳米比亚翁甘贾矿的一颗切磨赤铜矿。GIA 近期实验室报告指出，赤铜矿是铜的氧化物，大颗宝石级材料罕见，硬度约 3.5–4，更适合收藏和研究而不是日常佩戴。地图点标示旧矿区，不表示可进入或采集。",
+        "culture_en": "GIA cuprite specimen and identification",
+        "title_en": "Large gem material is uncommon",
+        "content_en": "GIA records a faceted cuprite from Namibia’s Onganja mine in the Gübelin collection. A recent GIA laboratory note describes cuprite as a copper oxide, with large gem material uncommon and hardness around 3.5–4, making it mainly a collector stone. The marker denotes a former mine area, not access for collecting.",
+        "source_url": "https://www.gia.edu/doc/cuprite-34705.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 赤铜矿",
+        "locator": "PDF 第 492 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Onganja Cuprite",
+        "url": "https://www.gia.edu/doc/cuprite-34705.pdf#page=1"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · 100 ct Cuprite with Malachite Inclusions",
+        "url": "https://www.gia.edu/gems-gemology/winter-2025-lab-notes-cuprite-with-malachite-inclusions"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Onganja Mine regional coordinates",
+        "url": "https://www.mindat.org/loc-2423.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "milas_diaspore",
+    "name": "土耳其米拉斯硬水铝石",
+    "name_en": "Milas Diaspore",
+    "region": "土耳其穆拉省 · 米拉斯（区域示意）",
+    "region_en": "Milas, Muğla, Türkiye (regional marker)",
+    "coordinates": [
+      37.31627,
+      27.77998
+    ],
+    "category": "other",
+    "mineral_type": "硬水铝石 / Diaspore / α-AlO(OH)",
+    "color": "黄绿、褐粉，可随光源变色 / yellow-green to pinkish brown, light-dependent",
+    "marker_color": "#b89c6d",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "变色硬水铝石宝石学",
+        "title": "光源改变观察到的颜色",
+        "content": "GIA 记录土耳其米拉斯地区的宝石级硬水铝石；其变色品种在不同照明下可能从黄绿显为粉褐。硬水铝石是含水氧化铝矿物，解理完全、易脆裂；变色商品名不能代替矿物鉴定，也不是变石。地图点仅为米拉斯镇区域示意。",
+        "culture_en": "Gemology of color-change diaspore",
+        "title_en": "Observed color depends on illumination",
+        "content_en": "GIA records gem diaspore from the Milas region of Türkiye; color-change varieties can appear yellow-green under one light and pinkish brown under another. Diaspore is an aluminum oxyhydroxide with perfect cleavage and brittleness. A trade name or color change does not identify it as alexandrite. The marker indicates Milas town only.",
+        "source_url": "https://www.gia.edu/gems-gemology/fall-2020-labnotes-color-change-cats-eye-diaspore"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硬水铝石",
+        "locator": "PDF 第 492–493 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Color-Change Cat’s-Eye Diaspore",
+        "url": "https://www.gia.edu/gems-gemology/fall-2020-labnotes-color-change-cats-eye-diaspore"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Turkish Milas gem diaspore occurrence",
+        "url": "https://www.gia.edu/doc/SU10.pdf#page=98"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Milas town coordinates",
+        "url": "https://mapcarta.com/12954388"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "kilauea_peles_hair",
+    "name": "夏威夷佩蕾之发",
+    "name_en": "Kīlauea Pele’s Hair",
+    "region": "美国夏威夷 · 基拉韦厄游客中心（科普观察点）",
+    "region_en": "Kīlauea Visitor Center, Hawaiʻi (learning marker)",
+    "coordinates": [
+      19.42958,
+      -155.25706
+    ],
+    "category": "other",
+    "mineral_type": "玄武质火山玻璃细丝 / basaltic volcanic glass fiber",
+    "color": "金棕至黄褐 / golden brown to yellow-brown",
+    "marker_color": "#b78a47",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "美国地质调查局与国家公园管理局",
+        "title": "熔岩拉成天然玻璃丝",
+        "content": "《系统宝石学》把玄武玻璃列为天然玻璃。USGS 和美国国家公园管理局说明，佩蕾之发是玄武质熔岩在喷发时被拉成的细玻璃丝；它并非头发、矿物晶体或撞击玻璃。玻璃丝可能刺入皮肤和眼睛，公园禁止采集自然矿物。本地图点是游客中心，不指向喷发口或可采集地点。",
+        "culture_en": "USGS and U.S. National Park Service",
+        "title_en": "Lava drawn into natural glass fibers",
+        "content_en": "The textbook includes basaltic glass among natural glasses. USGS and the National Park Service describe Pele’s hair as fine glass fibers stretched from basaltic lava during eruption. It is neither hair, a mineral crystal, nor impact glass. Fibers can injure skin and eyes, and park mineral collecting is prohibited. The marker is the visitor center, not an eruption or collecting site.",
+        "source_url": "https://www.usgs.gov/publications/some-characteristics-peles-hair"
+      },
+      {
+        "kind": "tradition",
+        "culture": "夏威夷火山地景与命名",
+        "title": "佩蕾之名来自火山传统",
+        "content": "美国国家公园管理局说明，在夏威夷传统中，佩蕾是与火山和熔岩有关的神祇；“佩蕾之发”是这种火山玻璃细丝的比喻名称。传统叙述表达文化意义，不是玻璃形成的科学机制。",
+        "culture_en": "Hawaiian volcanic place names",
+        "title_en": "Named for Pele in Hawaiian tradition",
+        "content_en": "The National Park Service describes Pele as a deity associated with Hawaiian volcanoes and lava. “Pele’s hair” is a figurative name for thin volcanic-glass strands. The tradition conveys cultural meaning and is separate from the geological formation process.",
+        "source_url": "https://www.nps.gov/articles/pele.htm?lv=true"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 玄武玻璃",
+        "locator": "PDF 第 432–435 页"
+      },
+      {
+        "type": "government",
+        "title": "USGS · Some characteristics of Pele’s hair",
+        "url": "https://www.usgs.gov/publications/some-characteristics-peles-hair"
+      },
+      {
+        "type": "government",
+        "title": "NPS · Pele’s Hair",
+        "url": "https://www.nps.gov/havo/learn/nature/peles-hair.htm"
+      },
+      {
+        "type": "government",
+        "title": "NPS · Pele",
+        "url": "https://www.nps.gov/articles/pele.htm?lv=true"
+      },
+      {
+        "type": "government",
+        "title": "NPS · Hawaiʻi Volcanoes National Park Superintendent’s Compendium",
+        "url": "https://www.nps.gov/havo/learn/management/superintendents-compendium.htm"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Kīlauea Visitor Center position",
+        "url": "https://mapcarta.com/N2280034971"
+      }
+    ],
+    "themes": []
   }
 ]
