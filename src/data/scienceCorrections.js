@@ -43,6 +43,8 @@ export function applyScienceCorrections(records, localData) {
     'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone',
     'luonan_jingao_dolomite', 'tsumeb_smithsonite', 'besednice_moldavite',
     'ratnapura_taaffeite', 'yongde_cassiterite',
+    'sterling_hill_zincite', 'onganja_cuprite', 'milas_diaspore',
+    'kilauea_peles_hair',
   ])
   return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
