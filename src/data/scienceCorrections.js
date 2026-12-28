@@ -45,6 +45,8 @@ export function applyScienceCorrections(records, localData) {
     'ratnapura_taaffeite', 'yongde_cassiterite',
     'sterling_hill_zincite', 'onganja_cuprite', 'milas_diaspore',
     'kilauea_peles_hair',
+    'sri_lanka_rutile', 'brazil_anatase', 'val_nalps_brookite',
+    'ivittuut_cryolite', 'ivittuut_chiolite',
   ])
   return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
