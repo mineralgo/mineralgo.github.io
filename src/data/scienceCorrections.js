@@ -41,6 +41,7 @@ export function applyScienceCorrections(records, localData) {
     'aliva_sphalerite', 'virginia_staurolite', 'arizona_petrified_wood',
     'ural_phenakite', 'california_vesuvianite', 'merelani_axinite_mg',
     'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone',
+    'luonan_jingao_dolomite', 'tsumeb_smithsonite', 'besednice_moldavite',
   ])
   return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
