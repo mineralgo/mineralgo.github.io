@@ -6,7 +6,7 @@ import { getGemologyTheory } from '../src/data/gemologyTheory.js'
 import { applyScienceCorrections } from '../src/data/scienceCorrections.js'
 
 test('every atlas entry has a science explanation and a source list', () => {
-  assert.equal(minerals.length, 142)
+  assert.equal(minerals.length, 145)
   for (const entry of minerals) {
     const explanation = getGemologyTheory(entry)
     assert.ok(explanation.text, entry.id)
@@ -44,10 +44,10 @@ test('published-data overlay retains reviewed corrections after remote fetch', (
 
 
 test('new book entries survive an older hosted catalog response', () => {
-  const hosted = minerals.filter(entry => !['sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade', 'embilipitiya_enstatite', 'qingtian_seal_stone', 'aliva_sphalerite', 'virginia_staurolite', 'arizona_petrified_wood', 'ural_phenakite', 'california_vesuvianite', 'merelani_axinite_mg', 'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone', 'luonan_jingao_dolomite', 'tsumeb_smithsonite', 'besednice_moldavite', 'ratnapura_taaffeite', 'yongde_cassiterite', 'sterling_hill_zincite', 'onganja_cuprite', 'milas_diaspore', 'kilauea_peles_hair', 'sri_lanka_rutile', 'brazil_anatase', 'val_nalps_brookite', 'ivittuut_cryolite', 'ivittuut_chiolite'].includes(entry.id))
+  const hosted = minerals.filter(entry => !['sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade', 'embilipitiya_enstatite', 'qingtian_seal_stone', 'aliva_sphalerite', 'virginia_staurolite', 'arizona_petrified_wood', 'ural_phenakite', 'california_vesuvianite', 'merelani_axinite_mg', 'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone', 'luonan_jingao_dolomite', 'tsumeb_smithsonite', 'besednice_moldavite', 'ratnapura_taaffeite', 'yongde_cassiterite', 'sterling_hill_zincite', 'onganja_cuprite', 'milas_diaspore', 'kilauea_peles_hair', 'sri_lanka_rutile', 'brazil_anatase', 'val_nalps_brookite', 'ivittuut_cryolite', 'ivittuut_chiolite', 'madagascar_dumortierite', 'mahenge_chondrodite', 'westfield_datolite'].includes(entry.id))
   const combined = applyScienceCorrections(hosted, minerals)
-  assert.equal(combined.length, 142)
-  for (const id of ['sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade', 'embilipitiya_enstatite', 'qingtian_seal_stone', 'aliva_sphalerite', 'virginia_staurolite', 'arizona_petrified_wood', 'ural_phenakite', 'california_vesuvianite', 'merelani_axinite_mg', 'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone', 'luonan_jingao_dolomite', 'tsumeb_smithsonite', 'besednice_moldavite', 'ratnapura_taaffeite', 'yongde_cassiterite', 'sterling_hill_zincite', 'onganja_cuprite', 'milas_diaspore', 'kilauea_peles_hair', 'sri_lanka_rutile', 'brazil_anatase', 'val_nalps_brookite', 'ivittuut_cryolite', 'ivittuut_chiolite']) {
+  assert.equal(combined.length, 145)
+  for (const id of ['sri_lanka_sillimanite', 'ontario_sodalite', 'nanyang_dushan_jade', 'embilipitiya_enstatite', 'qingtian_seal_stone', 'aliva_sphalerite', 'virginia_staurolite', 'arizona_petrified_wood', 'ural_phenakite', 'california_vesuvianite', 'merelani_axinite_mg', 'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone', 'luonan_jingao_dolomite', 'tsumeb_smithsonite', 'besednice_moldavite', 'ratnapura_taaffeite', 'yongde_cassiterite', 'sterling_hill_zincite', 'onganja_cuprite', 'milas_diaspore', 'kilauea_peles_hair', 'sri_lanka_rutile', 'brazil_anatase', 'val_nalps_brookite', 'ivittuut_cryolite', 'ivittuut_chiolite', 'madagascar_dumortierite', 'mahenge_chondrodite', 'westfield_datolite']) {
     assert.equal(combined.filter(entry => entry.id === id).length, 1)
   }
 })
