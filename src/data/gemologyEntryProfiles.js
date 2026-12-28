@@ -64,6 +64,9 @@ export const GEMOLOGY_ENTRY_PROFILES = {
   tsumeb_smithsonite: book('菱锌矿是锌的碳酸盐矿物 ZnCO₃，常见葡萄状等集合体，透明晶体相对少见；不能将蓝绿色外观直接当成绿松石或硅孔雀石。', 'Smithsonite is the zinc carbonate ZnCO₃, often occurring in botryoidal aggregates; transparent crystals are less common. Blue-green appearance alone does not make it turquoise or chrysocolla.', '427–428'),
   besednice_moldavite: book('莫尔道玻璃是撞击形成的非晶质天然玻璃；现代证据支持陨石撞击使地表物质熔融，不能误称为陨石本体或火山黑曜石。', 'Moldavite is noncrystalline natural impact glass. Modern evidence links it to terrestrial material melted by a meteorite impact; it is neither the meteorite itself nor volcanic obsidian.', '432–435'),
 
+  ratnapura_taaffeite: book('塔菲石是与尖晶石外观相似但可呈弱双折射的稀有宝石；现代矿物种名为镁塔菲石-2N′2S，教材使用的旧名称和简式不能代替现行矿物命名。', 'Taaffeite resembles spinel but can show weak birefringence. Its current species name is magnesiotaaffeite-2N′2S; the textbook trade name and simplified older formula do not replace modern mineral nomenclature.', '486–487'),
+  yongde_cassiterite: book('锡石是 SnO₂，也是主要锡矿物；可切磨透明晶体少见，大多数锡石为不透明或粒度较小。高密度与强色散不能单独证明产地。', 'Cassiterite is SnO₂ and an important tin ore. Transparent facetable crystals are uncommon; most specimens are opaque or small. High density and dispersion alone do not establish provenance.', '487–488'),
+
   tibetan_dzi: book('天珠通常以玉髓为主要矿物成分；书中指出市场常见天珠多数经过优化处理。纹样不能单独证明年代、工艺或产地。', 'Dzi beads are mainly made of chalcedony; the book notes that many market examples have been enhanced. Patterns alone cannot establish age, technique, or origin.', '385–386'),
   roman_carnelian: book('红玉髓属于玉髓类石英质材料，铁可影响其橙红色；不能仅凭红色判断为古罗马制品。', 'Carnelian is a chalcedony variety whose orange-red color can involve iron. Red color alone cannot date an object to Roman times.', '382–388'),
   lake_superior_agate: book('玛瑙是带状玉髓的一类；条带是材料特征，具体产地需要地质背景和来源证据。', 'Agate is a banded chalcedony material. Banding is a material clue, while geographic origin requires further evidence.', '382–388'),
