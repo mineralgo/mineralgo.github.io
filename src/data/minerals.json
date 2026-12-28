@@ -6980,5 +6980,105 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "ratnapura_taaffeite",
+    "name": "拉特纳普勒塔菲石",
+    "name_en": "Ratnapura Taaffeite",
+    "region": "斯里兰卡 · 拉特纳普勒（区域示意）",
+    "region_en": "Ratnapura, Sri Lanka (regional marker)",
+    "coordinates": [
+      6.6858,
+      80.4036
+    ],
+    "category": "other",
+    "mineral_type": "塔菲石 / 镁塔菲石-2N′2S / magnesiotaaffeite-2N′2S",
+    "color": "淡紫、粉红至紫红 / lilac, pink to purplish red",
+    "marker_color": "#b889a9",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "宝石学发现史",
+        "title": "从切磨宝石认出新矿物",
+        "content": "GIA 1951 年的宝石学纪要记载，塔菲伯爵于 1945 年在一批被当作尖晶石的切磨宝石中发现异常的双折射，进一步检验后才识别出新矿物。今日宝石贸易仍称塔菲石；CIBJO 的现行矿物种名为镁塔菲石-2N′2S。GIA 馆藏有来自斯里兰卡拉特纳普勒的切磨标本；地图点只代表产区城市。",
+        "culture_en": "Gemological discovery history",
+        "title_en": "A new mineral recognized in a faceted stone",
+        "content_en": "GIA’s 1951 digest records that Count Taaffe noticed anomalous double refraction in a faceted stone sold among spinels in 1945, prompting identification of a new mineral. Taaffeite remains the trade name; CIBJO lists the mineral species as magnesiotaaffeite-2N′2S. GIA holds a faceted specimen from Ratnapura. The marker represents the regional town.",
+        "source_url": "https://www.gia.edu/dam/jcr%3A23f283f7-461c-4638-ab3e-f6115633ca16/spring_1951.pdf#page=25"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 塔菲石",
+        "locator": "PDF 第 486–487 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · 1951 Gemological Digests: Taaffeite discovery",
+        "url": "https://www.gia.edu/dam/jcr%3A23f283f7-461c-4638-ab3e-f6115633ca16/spring_1951.pdf#page=25"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Taaffeite from Ratnapura",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/taaffeite-34931.pdf#page=1"
+      },
+      {
+        "type": "standard",
+        "title": "CIBJO · Gemmological Laboratories Blue Book 2024: Taaffeite nomenclature",
+        "url": "https://cibjo.org/wp-content/uploads/2024/11/CIBJO-Gemmological-Laboratories-Blue-Book-2024-02-11.pdf#page=164"
+      },
+      {
+        "type": "secondary",
+        "title": "GeoNames · Ratnapura coordinates",
+        "url": "https://www.geonames.org/1228730/ratnapura.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "yongde_cassiterite",
+    "name": "云南云岭宝石级锡石",
+    "name_en": "Yunling Gem Cassiterite",
+    "region": "中国云南永德 · 县域示意",
+    "region_en": "Yongde County, Yunnan, China (regional marker)",
+    "coordinates": [
+      24.08268,
+      99.39784
+    ],
+    "category": "other",
+    "mineral_type": "锡石 / Cassiterite / SnO₂",
+    "color": "褐、黄褐至红褐 / brown, yellow-brown to reddish brown",
+    "marker_color": "#856844",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "云南云岭锡石宝石学研究",
+        "title": "工业锡矿中的少数透明晶体",
+        "content": "GIA 研究者对云南永德云岭矿区的 17 颗切磨锡石及粗石进行测试，确认当地确有宝石级锡石。锡石是二氧化锡矿物，通常为不透明或较小晶体；少数可切磨的透明晶体不等于所有锡矿石都适合作宝石。地图点为永德县域示意，非云岭矿址。",
+        "culture_en": "Research on gem cassiterite from Yunnan",
+        "title_en": "Transparent exceptions in a tin ore",
+        "content_en": "GIA tested 17 faceted cassiterites and rough samples from the Yunling area of Yongde County, confirming gem-quality material there. Cassiterite is tin dioxide and is usually opaque or too small for gem use; transparent facetable crystals are exceptions. The marker indicates Yongde County, not the Yunling mine.",
+        "source_url": "https://www.gia.edu/gems-gemology/summer-2024-chinese-cassiterite"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 锡石",
+        "locator": "PDF 第 487–488 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gemological and Trace Element Characteristics of Cassiterite from Yunling, China",
+        "url": "https://www.gia.edu/gems-gemology/summer-2024-chinese-cassiterite"
+      },
+      {
+        "type": "government",
+        "title": "NGA geographic names · Yongde County regional coordinates",
+        "url": "https://geographic.org/geographic_names/name.php?c=china&fid=1096&uni=10073406"
+      }
+    ],
+    "themes": []
   }
 ]
