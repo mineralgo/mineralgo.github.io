@@ -7934,6 +7934,11 @@
         "type": "safety",
         "title": "Smithsonian · 馆藏危险物质安全手册",
         "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      },
+      {
+        "type": "geology",
+        "title": "USGS · 雄黄见光改变的早期资料",
+        "url": "https://pubs.usgs.gov/bul/0723/report.pdf#page=130"
       }
     ],
     "themes": []
@@ -7975,6 +7980,11 @@
         "type": "gemology",
         "title": "Smithsonian NMNH · Chañarcillo 淡红银矿标本",
         "url": "https://naturalhistory.si.edu/object/nmnhmineralsciences_1059462"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · 淡红银矿光敏与切磨标本",
+        "url": "https://www.gia.edu/doc/1495239314860/GG-Gem-News-International.pdf#page=14"
       }
     ],
     "themes": []
@@ -9191,8 +9201,8 @@
       },
       {
         "type": "mineralogy",
-        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
-        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+        "title": "Mindat · Ludlamite 矿物资料",
+        "url": "https://www.mindat.org/min-2452.html"
       }
     ],
     "themes": []
@@ -9253,8 +9263,8 @@
       },
       {
         "type": "mineralogy",
-        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
-        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+        "title": "Mindat · Langbeinite 矿物资料",
+        "url": "https://www.mindat.org/min-2320.html"
       }
     ],
     "themes": []
