@@ -48,6 +48,7 @@ export function applyScienceCorrections(records, localData) {
     'sri_lanka_rutile', 'brazil_anatase', 'val_nalps_brookite',
     'ivittuut_cryolite', 'ivittuut_chiolite',
     'madagascar_dumortierite', 'mahenge_chondrodite', 'westfield_datolite',
+    'pune_apophyllite_group', 'ouro_preto_euclase', 'kolonne_danburite', 'tsumeb_epidote',
   ])
   return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
