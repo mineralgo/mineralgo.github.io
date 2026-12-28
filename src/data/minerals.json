@@ -7865,5 +7865,2518 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "book_cinnabar",
+    "name": "辰砂",
+    "name_en": "Cinnabar",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "辰砂 / Cinnabar",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#bc6a52",
+    "border_note": "仅供科普 · 含汞 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 辰砂",
+        "locator": "PDF 第 485 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_realgar",
+    "name": "雄黄",
+    "name_en": "Realgar",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "雄黄 / Realgar",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#bc6a52",
+    "border_note": "仅供科普 · 含砷 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 雄黄",
+        "locator": "PDF 第 485 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_proustite",
+    "name": "淡红银矿",
+    "name_en": "Proustite",
+    "region": "智利（国家级示意点）",
+    "region_en": "Chile (country-level marker)",
+    "coordinates": [
+      -33.45,
+      -70.67
+    ],
+    "category": "other",
+    "mineral_type": "淡红银矿 / Proustite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#bc6a52",
+    "border_note": "仅供科普 · 含砷、光敏 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 淡红银矿",
+        "locator": "PDF 第 486 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      },
+      {
+        "type": "gemology",
+        "title": "Smithsonian NMNH · Chañarcillo 淡红银矿标本",
+        "url": "https://naturalhistory.si.edu/object/nmnhmineralsciences_1059462"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_periclase",
+    "name": "方镁石",
+    "name_en": "Periclase",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "方镁石 / Periclase",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#aa8080",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 方镁石",
+        "locator": "PDF 第 490 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · 方镁石天然/合成鉴别警示",
+        "url": "https://www.gia.edu/dam/migrated-assets/_assets/7a7b9f3d41f7e3fc-GG-Lab-Notes-63.pdf#page=5"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_bismutotantalite",
+    "name": "钽铋矿",
+    "name_en": "Bismutotantalite",
+    "region": "乌干达（国家级示意点）",
+    "region_en": "Uganda (country-level marker)",
+    "coordinates": [
+      0.32,
+      32.58
+    ],
+    "category": "other",
+    "mineral_type": "钽铋矿 / Bismutotantalite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#aa8080",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 钽铋矿",
+        "locator": "PDF 第 490 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "gemology",
+        "title": "Mineralogical Magazine · 1929 钽铋矿初述",
+        "url": "https://rruff.geo.arizona.edu/doclib/MinMag/Volume_22/22-127-185.pdf#page=2"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_tremolite",
+    "name": "透闪石",
+    "name_en": "Tremolite",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "透闪石 / Tremolite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#70a391",
+    "border_note": "仅供科普 · 纤维形态需排查石棉风险 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 透闪石",
+        "locator": "PDF 第 505 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_actinolite",
+    "name": "阳起石",
+    "name_en": "Actinolite",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "阳起石 / Actinolite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#70a391",
+    "border_note": "仅供科普 · 纤维形态需排查石棉风险 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 阳起石",
+        "locator": "PDF 第 506 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_talc",
+    "name": "滑石",
+    "name_en": "Talc",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "滑石 / Talc",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#70a391",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 滑石",
+        "locator": "PDF 第 507 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_kornerupine",
+    "name": "柱晶石",
+    "name_en": "Kornerupine",
+    "region": "斯里兰卡（国家级示意点）",
+    "region_en": "Sri Lanka (country-level marker)",
+    "coordinates": [
+      7.87,
+      80.77
+    ],
+    "category": "other",
+    "mineral_type": "柱晶石 / Kornerupine",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#70a391",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 柱晶石",
+        "locator": "PDF 第 507 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_lepidolite_rich_rock",
+    "name": "丁香紫玉",
+    "name_en": "Lepidolite-rich rock",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "丁香紫玉 / Lepidolite-rich rock",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#70a391",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 丁香紫玉",
+        "locator": "PDF 第 509 页"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_hemimorphite",
+    "name": "异极矿",
+    "name_en": "Hemimorphite",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "异极矿 / Hemimorphite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#70a391",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 异极矿",
+        "locator": "PDF 第 509 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_rhodizite_londonite_series",
+    "name": "硼锂铍矿",
+    "name_en": "Rhodizite–Londonite series",
+    "region": "马达加斯加（国家级示意点）",
+    "region_en": "Madagascar (country-level marker)",
+    "coordinates": [
+      -18.9,
+      47.5
+    ],
+    "category": "other",
+    "mineral_type": "硼锂铍矿 / Rhodizite–Londonite series",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硼锂铍矿",
+        "locator": "PDF 第 510 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_boracite",
+    "name": "方硼石",
+    "name_en": "Boracite",
+    "region": "德国（国家级示意点）",
+    "region_en": "Germany (country-level marker)",
+    "coordinates": [
+      51.17,
+      10.45
+    ],
+    "category": "other",
+    "mineral_type": "方硼石 / Boracite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 方硼石",
+        "locator": "PDF 第 511 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_hambergite",
+    "name": "硼铍石",
+    "name_en": "Hambergite",
+    "region": "马达加斯加（国家级示意点）",
+    "region_en": "Madagascar (country-level marker)",
+    "coordinates": [
+      -18.9,
+      47.5
+    ],
+    "category": "other",
+    "mineral_type": "硼铍石 / Hambergite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硼铍石",
+        "locator": "PDF 第 511 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_chambersite",
+    "name": "锰方硼石",
+    "name_en": "Chambersite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "锰方硼石 / Chambersite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 锰方硼石",
+        "locator": "PDF 第 512 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_sinhalite",
+    "name": "硼铝镁石",
+    "name_en": "Sinhalite",
+    "region": "斯里兰卡（国家级示意点）",
+    "region_en": "Sri Lanka (country-level marker)",
+    "coordinates": [
+      7.87,
+      80.77
+    ],
+    "category": "other",
+    "mineral_type": "硼铝镁石 / Sinhalite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硼铝镁石",
+        "locator": "PDF 第 512 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_ulexite",
+    "name": "钠硼解石",
+    "name_en": "Ulexite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "钠硼解石 / Ulexite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 钠硼解石",
+        "locator": "PDF 第 513 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_inderite",
+    "name": "多水硼镁石",
+    "name_en": "Inderite",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "多水硼镁石 / Inderite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 多水硼镁石",
+        "locator": "PDF 第 514 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_jeremejevite",
+    "name": "硼铝石",
+    "name_en": "Jeremejevite",
+    "region": "纳米比亚（国家级示意点）",
+    "region_en": "Namibia (country-level marker)",
+    "coordinates": [
+      -22.56,
+      17.08
+    ],
+    "category": "other",
+    "mineral_type": "硼铝石 / Jeremejevite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硼铝石",
+        "locator": "PDF 第 514 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_howlite",
+    "name": "羟硅硼钙石",
+    "name_en": "Howlite",
+    "region": "加拿大（国家级示意点）",
+    "region_en": "Canada (country-level marker)",
+    "coordinates": [
+      56.13,
+      -106.35
+    ],
+    "category": "other",
+    "mineral_type": "羟硅硼钙石 / Howlite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a88db6",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 羟硅硼钙石",
+        "locator": "PDF 第 515 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · 染色羟硅硼钙石案例",
+        "url": "https://www.gia.edu/doc/1495239324166/GG-Gem-News.pdf#page=10"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_magnesite",
+    "name": "菱镁矿",
+    "name_en": "Magnesite",
+    "region": "巴西（国家级示意点）",
+    "region_en": "Brazil (country-level marker)",
+    "coordinates": [
+      -14.24,
+      -51.93
+    ],
+    "category": "other",
+    "mineral_type": "菱镁矿 / Magnesite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 菱镁矿",
+        "locator": "PDF 第 516 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_siderite",
+    "name": "菱铁矿",
+    "name_en": "Siderite",
+    "region": "巴西（国家级示意点）",
+    "region_en": "Brazil (country-level marker)",
+    "coordinates": [
+      -14.24,
+      -51.93
+    ],
+    "category": "other",
+    "mineral_type": "菱铁矿 / Siderite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 菱铁矿",
+        "locator": "PDF 第 516 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_aragonite",
+    "name": "文石",
+    "name_en": "Aragonite",
+    "region": "西班牙（国家级示意点）",
+    "region_en": "Spain (country-level marker)",
+    "coordinates": [
+      40.46,
+      -3.75
+    ],
+    "category": "other",
+    "mineral_type": "文石 / Aragonite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 文石",
+        "locator": "PDF 第 517 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_cerussite",
+    "name": "白铅矿",
+    "name_en": "Cerussite",
+    "region": "纳米比亚（国家级示意点）",
+    "region_en": "Namibia (country-level marker)",
+    "coordinates": [
+      -22.56,
+      17.08
+    ],
+    "category": "other",
+    "mineral_type": "白铅矿 / Cerussite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "仅供科普 · 含铅 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 白铅矿",
+        "locator": "PDF 第 518 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_phosgenite",
+    "name": "角铅矿",
+    "name_en": "Phosgenite",
+    "region": "纳米比亚（国家级示意点）",
+    "region_en": "Namibia (country-level marker)",
+    "coordinates": [
+      -22.56,
+      17.08
+    ],
+    "category": "other",
+    "mineral_type": "角铅矿 / Phosgenite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "仅供科普 · 含铅 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 角铅矿",
+        "locator": "PDF 第 519 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_witherite",
+    "name": "碳酸钡矿",
+    "name_en": "Witherite",
+    "region": "英国（国家级示意点）",
+    "region_en": "United Kingdom (country-level marker)",
+    "coordinates": [
+      55.38,
+      -3.44
+    ],
+    "category": "other",
+    "mineral_type": "碳酸钡矿 / Witherite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 碳酸钡矿",
+        "locator": "PDF 第 519 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_beryllonite",
+    "name": "磷钠铍石",
+    "name_en": "Beryllonite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "磷钠铍石 / Beryllonite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 磷钠铍石",
+        "locator": "PDF 第 520 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_gaylussite",
+    "name": "斜钠钙石",
+    "name_en": "Gaylussite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "斜钠钙石 / Gaylussite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#91aaa1",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 斜钠钙石",
+        "locator": "PDF 第 520 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_augelite",
+    "name": "光彩石",
+    "name_en": "Augelite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "光彩石 / Augelite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 光彩石",
+        "locator": "PDF 第 521 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_lazulite",
+    "name": "天蓝石",
+    "name_en": "Lazulite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "天蓝石 / Lazulite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 天蓝石",
+        "locator": "PDF 第 521 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_monazite_group",
+    "name": "独居石",
+    "name_en": "Monazite group",
+    "region": "巴西（国家级示意点）",
+    "region_en": "Brazil (country-level marker)",
+    "coordinates": [
+      -14.24,
+      -51.93
+    ],
+    "category": "other",
+    "mineral_type": "独居石 / Monazite group",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "仅供科普 · 可能含天然放射性元素 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 独居石",
+        "locator": "PDF 第 522 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_vivianite",
+    "name": "蓝铁矿",
+    "name_en": "Vivianite",
+    "region": "玻利维亚（国家级示意点）",
+    "region_en": "Bolivia (country-level marker)",
+    "coordinates": [
+      -16.29,
+      -63.59
+    ],
+    "category": "other",
+    "mineral_type": "蓝铁矿 / Vivianite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 蓝铁矿",
+        "locator": "PDF 第 523 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_herderite",
+    "name": "磷铍钙石",
+    "name_en": "Herderite",
+    "region": "巴西（国家级示意点）",
+    "region_en": "Brazil (country-level marker)",
+    "coordinates": [
+      -14.24,
+      -51.93
+    ],
+    "category": "other",
+    "mineral_type": "磷铍钙石 / Herderite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 磷铍钙石",
+        "locator": "PDF 第 523 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_eosphorite",
+    "name": "磷铝锰矿",
+    "name_en": "Eosphorite",
+    "region": "巴西（国家级示意点）",
+    "region_en": "Brazil (country-level marker)",
+    "coordinates": [
+      -14.24,
+      -51.93
+    ],
+    "category": "other",
+    "mineral_type": "磷铝锰矿 / Eosphorite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 磷铝锰矿",
+        "locator": "PDF 第 524 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_wardite",
+    "name": "水磷铝钠石",
+    "name_en": "Wardite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "水磷铝钠石 / Wardite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 水磷铝钠石",
+        "locator": "PDF 第 524 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_brazilianite",
+    "name": "磷铝钠石",
+    "name_en": "Brazilianite",
+    "region": "巴西（国家级示意点）",
+    "region_en": "Brazil (country-level marker)",
+    "coordinates": [
+      -14.24,
+      -51.93
+    ],
+    "category": "other",
+    "mineral_type": "磷铝钠石 / Brazilianite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 磷铝钠石",
+        "locator": "PDF 第 525 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_amblygonite",
+    "name": "磷铝锂石",
+    "name_en": "Amblygonite",
+    "region": "巴西（国家级示意点）",
+    "region_en": "Brazil (country-level marker)",
+    "coordinates": [
+      -14.24,
+      -51.93
+    ],
+    "category": "other",
+    "mineral_type": "磷铝锂石 / Amblygonite（富氟端元）",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 磷铝锂石",
+        "locator": "PDF 第 526 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_purpurite",
+    "name": "磷锰石",
+    "name_en": "Purpurite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "磷锰石 / Purpurite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 磷锰石",
+        "locator": "PDF 第 527 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "gemology",
+        "title": "Mindat · Purpurite 矿物与表面处理",
+        "url": "https://www.mindat.org/min-3311.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_dickinsonite",
+    "name": "绿磷锰矿",
+    "name_en": "Dickinsonite group",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "绿磷锰矿 / Dickinsonite group（教材旧称）",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 绿磷锰矿",
+        "locator": "PDF 第 527 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_wavellite",
+    "name": "银星石",
+    "name_en": "Wavellite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "银星石 / Wavellite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 银星石",
+        "locator": "PDF 第 528 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_ludlamite",
+    "name": "板磷铁矿",
+    "name_en": "Ludlamite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "板磷铁矿 / Ludlamite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 板磷铁矿",
+        "locator": "PDF 第 529 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_hureaulite",
+    "name": "红磷锰矿",
+    "name_en": "Hureaulite",
+    "region": "法国（国家级示意点）",
+    "region_en": "France (country-level marker)",
+    "coordinates": [
+      46.6,
+      2.21
+    ],
+    "category": "other",
+    "mineral_type": "红磷锰矿 / Hureaulite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#6488af",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 红磷锰矿",
+        "locator": "PDF 第 529 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_langbeinite",
+    "name": "无水钾镁矾",
+    "name_en": "Langbeinite",
+    "region": "德国（国家级示意点）",
+    "region_en": "Germany (country-level marker)",
+    "coordinates": [
+      51.17,
+      10.45
+    ],
+    "category": "other",
+    "mineral_type": "无水钾镁矾 / Langbeinite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#899bb4",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 无水钾镁矾",
+        "locator": "PDF 第 530 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_barite",
+    "name": "重晶石",
+    "name_en": "Baryte (Barite)",
+    "region": "法国（国家级示意点）",
+    "region_en": "France (country-level marker)",
+    "coordinates": [
+      46.6,
+      2.21
+    ],
+    "category": "other",
+    "mineral_type": "重晶石 / Baryte（也拼作 Barite）",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#899bb4",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 重晶石",
+        "locator": "PDF 第 530 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_celestine",
+    "name": "天青石",
+    "name_en": "Celestine",
+    "region": "加拿大（国家级示意点）",
+    "region_en": "Canada (country-level marker)",
+    "coordinates": [
+      56.13,
+      -106.35
+    ],
+    "category": "other",
+    "mineral_type": "天青石 / Celestine",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#899bb4",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 天青石",
+        "locator": "PDF 第 531 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_anhydrite",
+    "name": "硬石膏",
+    "name_en": "Anhydrite",
+    "region": "德国（国家级示意点）",
+    "region_en": "Germany (country-level marker)",
+    "coordinates": [
+      51.17,
+      10.45
+    ],
+    "category": "other",
+    "mineral_type": "硬石膏 / Anhydrite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#899bb4",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硬石膏",
+        "locator": "PDF 第 531 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_anglesite",
+    "name": "铅矾",
+    "name_en": "Anglesite",
+    "region": "摩洛哥（国家级示意点）",
+    "region_en": "Morocco (country-level marker)",
+    "coordinates": [
+      31.79,
+      -7.09
+    ],
+    "category": "other",
+    "mineral_type": "铅矾 / Anglesite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#899bb4",
+    "border_note": "仅供科普 · 含铅 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 铅矾",
+        "locator": "PDF 第 532 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_legrandite",
+    "name": "羟砷锌矿",
+    "name_en": "Legrandite",
+    "region": "墨西哥（国家级示意点）",
+    "region_en": "Mexico (country-level marker)",
+    "coordinates": [
+      23.63,
+      -102.55
+    ],
+    "category": "other",
+    "mineral_type": "羟砷锌矿 / Legrandite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#bb9b61",
+    "border_note": "仅供科普 · 含砷 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 羟砷锌矿",
+        "locator": "PDF 第 533 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_bayldonite",
+    "name": "乳砷铅铜矿",
+    "name_en": "Bayldonite",
+    "region": "纳米比亚（国家级示意点）",
+    "region_en": "Namibia (country-level marker)",
+    "coordinates": [
+      -22.56,
+      17.08
+    ],
+    "category": "other",
+    "mineral_type": "乳砷铅铜矿 / Bayldonite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#bb9b61",
+    "border_note": "仅供科普 · 含砷、铅 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 乳砷铅铜矿",
+        "locator": "PDF 第 533 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_scorodite",
+    "name": "臭葱石",
+    "name_en": "Scorodite",
+    "region": "纳米比亚（国家级示意点）",
+    "region_en": "Namibia (country-level marker)",
+    "coordinates": [
+      -22.56,
+      17.08
+    ],
+    "category": "other",
+    "mineral_type": "臭葱石 / Scorodite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#bb9b61",
+    "border_note": "仅供科普 · 含砷 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 臭葱石",
+        "locator": "PDF 第 534 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_vanadinite",
+    "name": "钒铅矿",
+    "name_en": "Vanadinite",
+    "region": "摩洛哥（国家级示意点）",
+    "region_en": "Morocco (country-level marker)",
+    "coordinates": [
+      31.79,
+      -7.09
+    ],
+    "category": "other",
+    "mineral_type": "钒铅矿 / Vanadinite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#bb9b61",
+    "border_note": "仅供科普 · 含铅 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 钒铅矿",
+        "locator": "PDF 第 534 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_scheelite",
+    "name": "白钨矿",
+    "name_en": "Scheelite",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "白钨矿 / Scheelite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a6a071",
+    "border_note": "矿物科普 · 国家级示意点 · 非实际采点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 白钨矿",
+        "locator": "PDF 第 535 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_wulfenite",
+    "name": "钼铅矿",
+    "name_en": "Wulfenite",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "钼铅矿 / Wulfenite",
+    "color": "因矿物与标本而异 / varies by specimen",
+    "marker_color": "#a6a071",
+    "border_note": "仅供科普 · 含铅 · 国家级示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 钼铅矿",
+        "locator": "PDF 第 536 页"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA-CNMNC · 2026-11 有效矿物名录",
+        "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf"
+      },
+      {
+        "type": "safety",
+        "title": "Smithsonian · 馆藏危险物质安全手册",
+        "url": "https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_white_chalcedony",
+    "name": "白玉髓",
+    "name_en": "White Chalcedony",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "白玉髓 / White Chalcedony",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 白玉髓",
+        "locator": "PDF 第 384 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_taiwan_blue_chalcedony",
+    "name": "台湾蓝玉髓",
+    "name_en": "Taiwan Blue Chalcedony",
+    "region": "中国台湾台东（区域示意点）",
+    "region_en": "Taitung, Taiwan, China (regional marker)",
+    "coordinates": [
+      22.76,
+      121.14
+    ],
+    "category": "other",
+    "mineral_type": "台湾蓝玉髓 / Taiwan Blue Chalcedony",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 台湾蓝玉髓",
+        "locator": "PDF 第 384 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gems-gemology/spring-2020-gemnews-dyed-chalcedony-imitation-of-chrysocolla-in-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_picture_jasper",
+    "name": "风景碧玉",
+    "name_en": "Picture Jasper",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "风景碧玉 / Picture Jasper",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 风景碧玉",
+        "locator": "PDF 第 384 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_red_jasper",
+    "name": "红碧玉",
+    "name_en": "Red Jasper",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "红碧玉 / Red Jasper",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 红碧玉",
+        "locator": "PDF 第 384 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_green_jasper",
+    "name": "绿碧玉",
+    "name_en": "Green Jasper",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "绿碧玉 / Green Jasper",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 绿碧玉",
+        "locator": "PDF 第 384 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_white_agate",
+    "name": "白玛瑙",
+    "name_en": "White Agate",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "白玛瑙 / White Agate",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 白玛瑙",
+        "locator": "PDF 第 384 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_red_agate",
+    "name": "红玛瑙",
+    "name_en": "Red Agate",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "红玛瑙 / Red Agate",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 红玛瑙",
+        "locator": "PDF 第 385 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_green_agate",
+    "name": "绿玛瑙",
+    "name_en": "Green Agate",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "绿玛瑙 / Green Agate",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 绿玛瑙",
+        "locator": "PDF 第 385 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_black_agate",
+    "name": "黑玛瑙",
+    "name_en": "Black Agate",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "黑玛瑙 / Black Agate",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 黑玛瑙",
+        "locator": "PDF 第 384 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_fire_agate",
+    "name": "火玛瑙",
+    "name_en": "Fire Agate",
+    "region": "墨西哥（国家级示意点）",
+    "region_en": "Mexico (country-level marker)",
+    "coordinates": [
+      23.63,
+      -102.55
+    ],
+    "category": "other",
+    "mineral_type": "火玛瑙 / Fire Agate",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 火玛瑙",
+        "locator": "PDF 第 385 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_enhydro_agate",
+    "name": "水胆玛瑙",
+    "name_en": "Enhydro Agate",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "水胆玛瑙 / Enhydro Agate",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 水胆玛瑙",
+        "locator": "PDF 第 385 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_banded_sardonyx",
+    "name": "缠丝玛瑙",
+    "name_en": "Banded Sardonyx",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "缠丝玛瑙 / Banded Sardonyx",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 缠丝玛瑙",
+        "locator": "PDF 第 385 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_yuhua_stone",
+    "name": "雨花石",
+    "name_en": "Yuhua Stone",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "雨花石 / Yuhua Stone",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 雨花石",
+        "locator": "PDF 第 385 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_quartzite",
+    "name": "石英岩",
+    "name_en": "Quartzite",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "石英岩 / Quartzite",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 石英岩",
+        "locator": "PDF 第 386 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/gem-cutters-reveal-beauty-chalcedony"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_hawk_s_eye",
+    "name": "鹰睛石",
+    "name_en": "Hawk's Eye",
+    "region": "南非（国家级示意点）",
+    "region_en": "South Africa (country-level marker)",
+    "coordinates": [
+      -30.56,
+      22.94
+    ],
+    "category": "other",
+    "mineral_type": "鹰睛石 / Hawk's Eye",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 鹰睛石",
+        "locator": "PDF 第 386 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gems-gemology/summer-2003-tiger-eye-hawk-eye"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_snowflake_obsidian",
+    "name": "雪花黑曜岩",
+    "name_en": "Snowflake Obsidian",
+    "region": "美国（国家级示意点）",
+    "region_en": "United States (country-level marker)",
+    "coordinates": [
+      39.8,
+      -98.6
+    ],
+    "category": "other",
+    "mineral_type": "雪花黑曜岩 / Snowflake Obsidian",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#8c9fa9",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 雪花黑曜岩",
+        "locator": "PDF 第 434 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://qrius.si.edu/browse/object/10025324"
+      },
+      {
+        "type": "secondary",
+        "title": "USGS · 雪花黑曜岩产状与球粒",
+        "url": "https://pubs.usgs.gov/of/1984/0683/report.pdf#page=3"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_elephant_ivory",
+    "name": "象牙",
+    "name_en": "Elephant Ivory",
+    "region": "非洲（大陆级示意点）",
+    "region_en": "Africa (continent-level marker)",
+    "coordinates": [
+      2,
+      20
+    ],
+    "category": "other",
+    "mineral_type": "象牙 / Elephant Ivory",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 象牙",
+        "locator": "PDF 第 567 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://cites.org/eng/prog/terrestrial_fauna/elephants"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_hawksbill_tortoiseshell",
+    "name": "龟甲",
+    "name_en": "Hawksbill Tortoiseshell",
+    "region": "太平洋（海域示意点）",
+    "region_en": "Pacific Ocean (ocean-level marker)",
+    "coordinates": [
+      5,
+      150
+    ],
+    "category": "other",
+    "mineral_type": "龟甲 / Hawksbill Tortoiseshell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 龟甲",
+        "locator": "PDF 第 573 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://cites.org/sites/default/files/documents/E-PC27-23-01-AC33-28-01.pdf#page=50"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_giant_clam_shell",
+    "name": "砗磲贝",
+    "name_en": "Giant Clam Shell",
+    "region": "太平洋（海域示意点）",
+    "region_en": "Pacific Ocean (ocean-level marker)",
+    "coordinates": [
+      5,
+      150
+    ],
+    "category": "other",
+    "mineral_type": "砗磲贝 / Giant Clam Shell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 砗磲贝",
+        "locator": "PDF 第 577 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://cites.org/sites/default/files/eng/app/2023/E-Appendices-2023-05-21.pdf#page=59"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_freshwater_pearl_mussel_shell",
+    "name": "三角帆蚌",
+    "name_en": "Freshwater Pearl Mussel Shell",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "三角帆蚌 / Freshwater Pearl Mussel Shell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 三角帆蚌",
+        "locator": "PDF 第 577 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/differences-between-pearl-types"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_freshwater_mussel_shell",
+    "name": "背瘤丽蚌",
+    "name_en": "Freshwater Mussel Shell",
+    "region": "中国（国家级示意点）",
+    "region_en": "China (country-level marker)",
+    "coordinates": [
+      35.9,
+      104.2
+    ],
+    "category": "other",
+    "mineral_type": "背瘤丽蚌 / Freshwater Mussel Shell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 背瘤丽蚌",
+        "locator": "PDF 第 577 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/differences-between-pearl-types"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_trochus_shell",
+    "name": "马蹄螺贝",
+    "name_en": "Trochus Shell",
+    "region": "太平洋（海域示意点）",
+    "region_en": "Pacific Ocean (ocean-level marker)",
+    "coordinates": [
+      5,
+      150
+    ],
+    "category": "other",
+    "mineral_type": "马蹄螺贝 / Trochus Shell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 马蹄螺贝",
+        "locator": "PDF 第 577 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr464/mfr46412.pdf#page=1"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_black_lipped_pearl_oyster_shell",
+    "name": "黑蝶贝",
+    "name_en": "Black-lipped Pearl Oyster Shell",
+    "region": "太平洋（海域示意点）",
+    "region_en": "Pacific Ocean (ocean-level marker)",
+    "coordinates": [
+      5,
+      150
+    ],
+    "category": "other",
+    "mineral_type": "黑蝶贝 / Black-lipped Pearl Oyster Shell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 黑蝶贝",
+        "locator": "PDF 第 577 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/differences-between-pearl-types"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_silver_lipped_pearl_oyster_shell",
+    "name": "白蝶贝",
+    "name_en": "Silver-lipped Pearl Oyster Shell",
+    "region": "澳大利亚（国家级示意点）",
+    "region_en": "Australia (country-level marker)",
+    "coordinates": [
+      -25.27,
+      133.78
+    ],
+    "category": "other",
+    "mineral_type": "白蝶贝 / Silver-lipped Pearl Oyster Shell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 白蝶贝",
+        "locator": "PDF 第 577 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gems-gemology/spring-2018-labnotes-natural-blister-from-entombment-of-a-pearlfish-within-a-pinctada-maxima-shell"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "book_pearl_oyster_shell",
+    "name": "珍珠牡蛎贝",
+    "name_en": "Pearl Oyster Shell",
+    "region": "太平洋（海域示意点）",
+    "region_en": "Pacific Ocean (ocean-level marker)",
+    "coordinates": [
+      5,
+      150
+    ],
+    "category": "other",
+    "mineral_type": "珍珠牡蛎贝 / Pearl Oyster Shell",
+    "color": "依标本而异 / varies by specimen",
+    "marker_color": "#a2a7a0",
+    "border_note": "仅供科普 · 地图为示意点",
+    "science_only": true,
+    "stories": [],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 珍珠牡蛎贝",
+        "locator": "PDF 第 577 页"
+      },
+      {
+        "type": "secondary",
+        "title": "补充核对来源",
+        "url": "https://www.gia.edu/gia-news-research/differences-between-pearl-types"
+      }
+    ],
+    "themes": []
   }
 ]
