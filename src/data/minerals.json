@@ -7685,5 +7685,185 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "pune_apophyllite_group",
+    "name": "印度浦那鱼眼石族",
+    "name_en": "Pune Apophyllite Group",
+    "region": "印度马哈拉施特拉邦 · 浦那（区域示意）",
+    "region_en": "Pune, Maharashtra, India (regional marker)",
+    "coordinates": [
+      18.5205,
+      73.8565
+    ],
+    "category": "other",
+    "mineral_type": "鱼眼石族 / Apophyllite group（具体矿物种待鉴定）",
+    "color": "无色、白、浅绿等 / colorless, white, pale green and more",
+    "marker_color": "#c5d7ca",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "GIA 馆藏与 IMA 矿物命名",
+        "title": "旧名“鱼眼石”不能直接当种名",
+        "content": "教材用“鱼眼石”作单一名称，GIA Gübelin 馆藏记录一颗产地仅到印度马哈拉施特拉邦浦那地区的 7.48 克拉透明切磨 apophyllite。现代矿物命名将 apophyllite 用于一组矿物，须进一步检测主导元素才能确定具体种；GIA 记录未给出这一信息，故本条只标鱼眼石族，不擅自指定氟鱼眼石等种名。",
+        "culture_en": "GIA collection and IMA nomenclature",
+        "title_en": "Apophyllite is a group name here",
+        "content_en": "The textbook uses apophyllite as a single name. GIA records a 7.48 ct transparent faceted apophyllite with Pune district as its stated origin. Modern nomenclature divides apophyllite into several species requiring compositional identification. That determination is absent from the collection record, so this entry stays at group level.",
+        "source_url": "https://www.gia.edu/dam/jcr%3Ad6309fb3-2859-4d3f-a75e-032d63360dc7/apophyllite-35331.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 鱼眼石",
+        "locator": "PDF 第 499–500 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Apophyllite 35331",
+        "url": "https://www.gia.edu/dam/jcr%3Ad6309fb3-2859-4d3f-a75e-032d63360dc7/apophyllite-35331.pdf#page=1"
+      },
+      {
+        "type": "mineralogy",
+        "title": "IMA · Mineral Nomenclature Guidelines",
+        "url": "https://www.ima-mineralogy.org/docs/IMA-Nomenclature-e-Booklet-2019.pdf#page=22"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Pune regional marker",
+        "url": "https://mapcarta.com/Pune"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "ouro_preto_euclase",
+    "name": "巴西欧鲁普雷图蓝柱石",
+    "name_en": "Ouro Preto Euclase",
+    "region": "巴西米纳斯吉拉斯州 · Ouro Preto 镇（区域示意）",
+    "region_en": "Ouro Preto, Minas Gerais, Brazil (town marker)",
+    "coordinates": [
+      -20.3857,
+      -43.5036
+    ],
+    "category": "other",
+    "mineral_type": "蓝柱石 / Euclase / BeAlSiO₄(OH)（单斜晶系）",
+    "color": "蓝绿、浅蓝或无色 / blue-green, pale blue or colorless",
+    "marker_color": "#5aa8aa",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "GIA Gübelin 宝石馆藏",
+        "title": "名字带“蓝”，颜色却不止蓝",
+        "content": "《系统宝石学》提醒蓝柱石有一组完全解理，切磨时容易破损。GIA Gübelin 馆藏一颗 7.17 克拉、来源档案写为巴西 Ouro Preto 的透明蓝绿色蓝柱石。其化学组成与祖母绿所属的绿柱石不同，不能因为同含铍或颜色相近而混淆。地图点为 Ouro Preto 镇，不是单件宝石的采出点。",
+        "culture_en": "GIA Gübelin collection",
+        "title_en": "Blue is not the only color",
+        "content_en": "The textbook notes euclase’s perfect cleavage and cutting difficulty. GIA records a 7.17 ct transparent blue-green euclase with Ouro Preto as its stated locality. Euclase differs chemically from beryl, the mineral family of emerald. The map shows the town, not the individual extraction site.",
+        "source_url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/euclase-34010.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 蓝柱石",
+        "locator": "PDF 第 502–503 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Euclase 34010",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/euclase-34010.pdf#page=1"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Ouro Preto town marker",
+        "url": "https://mapcarta.com/Ouro_Preto"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "kolonne_danburite",
+    "name": "斯里兰卡科隆讷赛黄晶",
+    "name_en": "Kolonne Danburite",
+    "region": "斯里兰卡萨巴拉加穆瓦 · Kolonne（区域示意）",
+    "region_en": "Kolonne, Sabaragamuwa, Sri Lanka (regional marker)",
+    "coordinates": [
+      6.40124,
+      80.69182
+    ],
+    "category": "other",
+    "mineral_type": "赛黄晶 / Danburite / CaB₂Si₂O₈（斜方晶系）",
+    "color": "无色、浅黄、褐等 / colorless, pale yellow, brown and more",
+    "marker_color": "#e0c887",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "GIA Gübelin 宝石馆藏",
+        "title": "名字像黄晶，实际是硼硅酸盐",
+        "content": "赛黄晶是含钙、硼的硅酸盐，不是“黄水晶”石英品种。《系统宝石学》列其为稀少宝石；GIA Gübelin 馆藏一颗 6.37 克拉的透明黄橙色切磨赛黄晶，来源档案为斯里兰卡 Kolonne。地图点是地区城镇，不代表确切采点。",
+        "culture_en": "GIA Gübelin collection",
+        "title_en": "A borosilicate, not yellow quartz",
+        "content_en": "Danburite is a calcium borosilicate, not the citrine variety of quartz. The textbook lists it among rare gems. GIA records a 6.37 ct transparent orangy-yellow faceted danburite with Kolonne, Sri Lanka, as its stated locality. The town marker is not an exact mine location.",
+        "source_url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/danburite-34810.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 赛黄晶",
+        "locator": "PDF 第 503 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Danburite 34810",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/danburite-34810.pdf#page=1"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Kolonne town marker",
+        "url": "https://mapcarta.com/14824862"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "tsumeb_epidote",
+    "name": "纳米比亚楚梅布绿帘石",
+    "name_en": "Tsumeb Epidote",
+    "region": "纳米比亚 · 楚梅布旧矿（区域示意）",
+    "region_en": "Tsumeb former mine, Namibia (regional marker)",
+    "coordinates": [
+      -19.22694,
+      17.7275
+    ],
+    "category": "other",
+    "mineral_type": "绿帘石 / Epidote / Ca₂(Al,Fe)₃(SiO₄)₃(OH)（单斜晶系）",
+    "color": "绿、黄褐、深橙褐等 / green, yellow-brown, dark orange-brown and more",
+    "marker_color": "#7a8346",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "GIA Gübelin 宝石馆藏",
+        "title": "绿帘石不一定看起来是绿色",
+        "content": "《系统宝石学》介绍绿帘石从绿色到褐色等多种颜色。GIA Gübelin 馆藏一颗 4.21 克拉、档案来源为楚梅布旧矿的透明切磨绿帘石，外观看来很深、偏黄橙褐。名字不是只凭颜色鉴定矿物的依据；地图点只代表所列旧矿区域。",
+        "culture_en": "GIA Gübelin collection",
+        "title_en": "Epidote need not look green",
+        "content_en": "The textbook describes green through brown epidote. GIA records a 4.21 ct transparent faceted epidote with Tsumeb Mine as its stated origin; it appears very dark yellowish orange-brown. A mineral name is not a color-only identification. The marker represents the former mine area.",
+        "source_url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/epidote-34704.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 绿帘石",
+        "locator": "PDF 第 503–504 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Epidote 34704",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/epidote-34704.pdf#page=1"
+      }
+    ],
+    "themes": []
   }
 ]
