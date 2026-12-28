@@ -42,6 +42,7 @@ export function applyScienceCorrections(records, localData) {
     'ural_phenakite', 'california_vesuvianite', 'merelani_axinite_mg',
     'dong_nai_augite', 'hpakant_albite_jade', 'zhaoqing_duan_inkstone',
     'luonan_jingao_dolomite', 'tsumeb_smithsonite', 'besednice_moldavite',
+    'ratnapura_taaffeite', 'yongde_cassiterite',
   ])
   return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
