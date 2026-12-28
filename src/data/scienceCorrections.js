@@ -1,6 +1,12 @@
 // The hosted catalog may still contain older prose. Keep the reviewed science fields
 // consistent after the asynchronous Supabase fetch replaces the local first paint.
 const correctedFields = {
+  ural_malachite: ['stories'],
+  meso_obsidian: ['stories'],
+  nz_pounamu: ['category', 'stories'],
+  russian_alexandrite: ['stories'],
+  bloodstone_heliotrope: ['stories'],
+  rose_quartz: ['stories'],
   nz_pounamu: ['category'],
   lantian_jade: ['category', 'mineral_type', 'stories'],
   norwegian_sunstone: ['name', 'name_en', 'stories', 'sources'],
