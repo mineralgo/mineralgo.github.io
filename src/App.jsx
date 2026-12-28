@@ -382,8 +382,8 @@ export default function App() {
           <SellModal
             open
             onClose={() => setSellOpen(false)}
-            minerals={minerals}
-            defaultMineralId={selectedId}
+            minerals={minerals.filter(item => !item.science_only)}
+            defaultMineralId={selected?.science_only ? null : selectedId}
             onPublished={() => setListingsRefreshKey((k) => k + 1)}
           />
         </Suspense>
