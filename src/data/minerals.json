@@ -709,7 +709,15 @@
       {
         "culture": "乌拉尔 · 俄罗斯民间",
         "title": "铜山女主人",
-        "content": "乌拉尔最古老的矿——古缪绍夫斯基铜矿（Gumyoshevsky），矿工世代叫它「铜山」。山里据说住着一位女主人：身着孔雀石长袍、绿眼睛，时而化作蜥蜴。她是矿藏的守护者，能允许或拒绝凡人开采。1936-1939 年间作家帕维尔·巴佐夫从一位绰号「斯雷什科爷爷」的矿区故事老人 Vasily Khmelinin 那里记录下这些口传，编成《孔雀石匣》——书在苏联时代成了乌拉尔的文化符号。\n\n民俗学家 Sagalayev 后来指出，这位女主人很可能源自更古老的曼西-汉特族母神 Umay 和 Kaltes-Ekwa——会变小成石头、又能膨胀成整座山。"
+        "content": "巴佐夫的《孔雀石匣》中，铜山女主人是乌拉尔山中珍贵矿物的守护者。她与矿工斯捷潘相遇，故事将矿山劳动与奇幻世界交织起来。不同版本的故事细节有所变化。",
+        "kind": "tradition",
+        "source_author": "Pavel Bazhov",
+        "source_title": "The Malachite Casket",
+        "source_edition": "1945, Eve Manning 译",
+        "source_locator": "The Mistress of the Copper Mountain",
+        "source_url": "https://research.manchester.ac.uk/files/110263750/FULL_TEXT.PDF#page=103",
+        "title_en": "The Mistress of the Copper Mountain",
+        "content_en": "In Bazhov’s Malachite Casket, the Mistress guards precious minerals in the Ural mountains and encounters the miner Stepan. Versions of the tale differ."
       },
       {
         "culture": "罗曼诺夫王朝",
@@ -843,12 +851,28 @@
       {
         "culture": "阿兹特克",
         "title": "Tezcatlipoca 的烟镜",
-        "content": "阿兹特克最强大的神之一 Tezcatlipoca，名字在纳瓦特尔语里直译就是「烟雾的镜子」（Smoking Mirror）。他的标志是一面黑曜石抛光镜——通常画在他的头饰里、或者替代了他的一只脚（神话中他在与冥界搏斗时失去一足，神匠用一面烟镜补上）。\n\n方济会修士 Bernardino de Sahagún 在 1569-82 年间编纂的《新西班牙诸物志》（即《佛罗伦萨手抄本》）卷二记录：在 Toxcatl 节祭祀来临前整整一年，Tezcatlipoca 的「神身」——一位被挑中的年轻男子——会在特诺奇蒂特兰享受最高规格的待遇，然后在节日上被献祭。Sahagún 在卷六还列出了 Tezcatlipoca 的 360 个名号，足见其复杂。"
+        "content": "阿兹特克神 Tezcatlipoca 的名字常译为“烟镜之主”。神像有时以黑曜石镜替代一只脚。史密森学会收有被归为阿兹特克文化的黑曜石镜；关于神失足的叙述有不同版本。",
+        "kind": "tradition",
+        "source_author": "史密森学会",
+        "source_title": "Reflecting on the History and Use of Obsidian Mirrors",
+        "source_edition": "馆藏研究文章",
+        "source_locator": "Tezcatlipoca 图像讨论",
+        "source_url": "https://repository.si.edu/server/api/core/bitstreams/effe2a6f-5669-4d16-910b-48ad65d64ee3/content#page=3",
+        "title_en": "The smoking mirror of Tezcatlipoca",
+        "content_en": "Tezcatlipoca’s name is commonly translated as Lord of the Smoking Mirror. Some depictions replace a foot with an obsidian mirror."
       },
       {
         "culture": "都铎英国 · 16 世纪",
-        "title": "John Dee 的「通灵镜」",
-        "content": "伊丽莎白一世的宫廷占星师、神秘主义者 John Dee 在 1580 年代拥有一面直径 19 厘米的黑曜石圆镜，传说能与天使和魔鬼对话。他和助手 Edward Kelley 用它「凝视」（scrying）十年。这面镜现藏大英博物馆。\n\n2021 年剑桥大学团队用便携式 X 射线荧光分析了镜中的钛、铁、锶比例，确认它来自——帕丘卡（Pachuca）的黑曜石矿。也就是阿兹特克 Tezcatlipoca 信仰的同一源头。一面神镜跨越大西洋、跨越两个文明、跨越四百年，最终落在伦敦的玻璃柜里。"
+        "title": "John Dee 的通灵镜",
+        "content": "大英博物馆收藏一面与 John Dee 相关的黑曜石镜。2021 年发表的地球化学研究支持其原料来自墨西哥帕丘卡。Dee 曾尝试借镜石与灵界沟通，具体器物的流传经历仍有不确定之处。",
+        "kind": "record",
+        "source_author": "Antiquity 作者团队",
+        "source_title": "The mirror, the magus and more",
+        "source_edition": "2021",
+        "source_locator": "John Dee’s obsidian mirror",
+        "source_url": "https://www.cambridge.org/core/journals/antiquity/article/mirror-the-magus-and-more-reflections-on-john-dees-obsidian-mirror/38D4BFEA2CB9766973791029C2EE1289",
+        "title_en": "John Dee’s spirit mirror",
+        "content_en": "A British Museum obsidian mirror associated with John Dee was linked by geochemical research to Pachuca, Mexico. Dee attempted to communicate with spirits using scrying objects. The object’s history has uncertainties."
       }
     ],
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Aztec_obsidian_mirror.jpg/640px-Aztec_obsidian_mirror.jpg",
@@ -1406,13 +1430,29 @@
     "stories": [
       {
         "culture": "1834 · 沙皇之石",
-        "title": "亚历山大的十六岁生日",
-        "content": "1834 年 4 月 17 日，芬兰矿物学家 Nils Nordenskjöld 在乌拉尔山的祖母绿矿区发现一种古怪的金绿宝石变种——白天看是祖母绿色，蜡烛下竟变成覆盆子红。\n\n这一天正好是俄国皇储亚历山大（即未来的沙皇 Alexander II）的十六岁生日。Nordenskjöld 把这块石头献给皇室，命名为「亚历山大石」（Alexandrite）。红与绿同时也是俄罗斯帝国陆军军服的颜色——这个巧合让此石被尊为\"沙皇之石\"，整个 19 世纪后期成为彼得堡贵族首饰的标配。"
+        "title": "亚历山大变石的命名",
+        "content": "GIA 的研究记载，变石在 19 世纪 30 年代于乌拉尔被发现，名字与后来成为沙皇的亚历山大二世有关。有关生日当天发现的细节流传有不同版本。",
+        "kind": "record",
+        "source_author": "GIA",
+        "source_title": "Alexandrite Geographic Origin Determination",
+        "source_edition": "2019",
+        "source_locator": "历史与命名部分",
+        "source_url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/WN19-alexandrite-geographic-origin-determination.pdf#page=1",
+        "title_en": "The naming of alexandrite",
+        "content_en": "GIA places the discovery of alexandrite in the Urals in the early 1830s and connects its name to the future Alexander II. Birthday discovery stories vary."
       },
       {
         "culture": "近代 · 矿脉枯竭",
-        "title": "革命与变色",
-        "content": "亚历山大二世 1881 年遇刺。坊间开始传\"沙皇之石的双色暗示俄国的两面\"——绿是太平、红是革命。1917 年布尔什维克革命后，亚历山大石被官方贬为\"沙皇遗物\"，从宫廷珠宝清单消失。\n\n乌拉尔原矿在 1920 年代基本采尽。今天市售的\"亚历山大石\"九成来自巴西米纳斯吉拉斯、斯里兰卡、东非。但宝石学家公认：变色幅度最大、最戏剧性的，还是乌拉尔老矿的存货。一颗 3 克拉以上、变色完美的乌拉尔老料，每克拉拍卖价超过 7 万美元（2020 苏富比记录）。"
+        "title": "变色从何而来",
+        "content": "变石在不同光源下可呈不同颜色。GIA 研究指出，铬离子取代金绿宝石结构中的铝，与这一现象有关。矿脉是否枯竭和政治象征需要另查历史资料。",
+        "kind": "research",
+        "source_author": "GIA",
+        "source_title": "Alexandrite Geographic Origin Determination",
+        "source_edition": "2019",
+        "source_locator": "变色成因部分",
+        "source_url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/WN19-alexandrite-geographic-origin-determination.pdf#page=1",
+        "title_en": "The origin of color change",
+        "content_en": "Chromium substituting for aluminium in chrysoberyl helps produce alexandrite’s color change under different light sources. Historical political symbolism requires separate evidence."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alexandrite_26.75cts.jpg?width=640",
@@ -1636,7 +1676,15 @@
       {
         "culture": "毛利 · 圣物 taonga",
         "title": "Poutini 与 Waitaiki 的传说",
-        "content": "在 Ngāi Tahu（南岛毛利主要部族）的口传中，pounamu 是 Poutini 这位守护神变身的鱼形精灵。一日 Poutini 偷走了一名男子 Tama-āhua 的妻子 Waitaiki，逃到南岛西岸。Tama-āhua 追到 Arahura 河边时，Poutini 将 Waitaiki 变成 pounamu 留在河中，自己游入太平洋。\n\nPounamu 在毛利文化里是最神圣的 taonga（传家宝）——做成 hei-tiki（颈饰）、mere（短刀）、adze（凿斧）。代代相传，沾染祖先 mana（灵力）。送给外族人是最高规格的友谊礼。Captain Cook 1770 年航海日志记录，毛利酋长曾送他一块 pounamu，他不识其重，回礼一颗玻璃珠子。"
+        "content": "据 Ngāi Tahu 的一个版本，Poutini 带走 Waitaiki，受到追赶时将她化为绿玉，放在 Arahura 河与溪流交汇处。这一传统解释了当地 pounamu 的文化意义。",
+        "kind": "tradition",
+        "source_author": "Te Ara 新西兰百科全书",
+        "source_title": "The origins of pounamu",
+        "source_edition": "Te Ara 条目",
+        "source_locator": "Poutini and Waitaiki，改编自 Tipene O’Regan 讲述",
+        "source_url": "https://teara.govt.nz/en/pounamu-jade-or-greenstone/page-2",
+        "title_en": "Poutini and Waitaiki",
+        "content_en": "In one Ngāi Tahu account, Poutini transformed Waitaiki into pounamu while fleeing pursuit and placed her at the junction of the Arahura River and a stream."
       },
       {
         "culture": "1997 · Ngāi Tahu Settlement",
@@ -3729,12 +3777,28 @@
       {
         "culture": "基督教 · 殉道者之石",
         "title": "基督的血",
-        "content": "中世纪基督教传说：耶稣受难被钉十字架时，他脚下正好有一块深绿色的碧玉，鲜血滴落其上、永远凝固成红斑——这就是血石的由来。因此血石在中世纪被称为\"殉道者之石\"（martyr's stone），是雕刻基督受难像（特别是\"鞭笞像\"）的首选材料。文艺复兴时期意大利工匠把血石的红斑巧妙安排在伤口位置，做成圣物。"
+        "content": "血石的绿底红斑在一些基督教解释中象征基督的血。GIA 介绍了这种文化联想。它属于宗教象征的解释。",
+        "kind": "tradition",
+        "source_author": "GIA",
+        "source_title": "March Birthstones",
+        "source_edition": "网页",
+        "source_locator": "Bloodstone Birthstone Meaning & History",
+        "source_url": "https://my.gia.edu/birthstones/march-birthstones",
+        "title_en": "The blood of Christ",
+        "content_en": "In some Christian interpretations, bloodstone’s red spots symbolize the blood of Christ. GIA describes this cultural association."
       },
       {
         "culture": "古希腊罗马 · \"向日石\"",
         "title": "能让太阳变红的石头",
-        "content": "更早的希腊罗马传统称它 heliotrope（向日石）。老普林尼《博物志》记载：把血石浸在水里、放到阳光下，水面会映出血红色的太阳倒影——古人认为这是石头\"捕获太阳\"的魔力，巴比伦占星师用它预言、求雨。3 世纪一本希腊魔法莎草纸甚至记载血石能让佩戴者\"隐形\"。今天血石是 3 月生辰石之一，主产地是印度卡提阿瓦半岛的玄武岩区。"
+        "content": "GIA 记载，古时有人相信把血石放入水中能使太阳变红。其别名 heliotrope 与这一传说有关。",
+        "kind": "tradition",
+        "source_author": "GIA",
+        "source_title": "March Birthstones",
+        "source_edition": "网页",
+        "source_locator": "Bloodstone Birthstone Meaning & History",
+        "source_url": "https://my.gia.edu/birthstones/march-birthstones",
+        "title_en": "Turning the sun red",
+        "content_en": "GIA records an ancient belief that placing bloodstone in water could turn the sun red. Its name heliotrope relates to this lore."
       }
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Heliotrope_(1920)_-_3.jpg?width=640",
@@ -5170,8 +5234,16 @@
     "stories": [
       {
         "culture": "希腊神话 · 阿芙洛狄忒与阿多尼斯",
-        "title": "爱与血染粉的石英",
-        "content": "希腊神话有两个版本把粉晶与爱神联系：一说爱神阿芙洛狄忒（维纳斯）冲去救她受伤的爱人阿多尼斯（被野猪所伤），被荆棘划破，两人的血滴在白石英上，把它染成粉色，从此粉晶象征不灭的爱；另一说是丘比特把粉晶带给人间，作为爱与和解的礼物。粉晶因此成为西方最经典的\"爱情之石\"。"
+        "title": "爱的石头",
+        "content": "玫瑰石英常被赋予爱情与情感安慰的象征意义。GIA 介绍了它作为“爱之石”的文化说法。阿芙洛狄忒与阿多尼斯的具体故事版本仍需单独核对。",
+        "kind": "tradition",
+        "source_author": "GIA",
+        "source_title": "Rose Quartz History and Lore",
+        "source_edition": "网页",
+        "source_locator": "History and Lore",
+        "source_url": "https://origin.prod.gia.edu/rose-quartz-history-lore",
+        "title_en": "The love stone",
+        "content_en": "GIA describes rose quartz as a symbol of love and emotional comfort. Specific versions of the Aphrodite and Adonis story require separate sourcing."
       },
       {
         "culture": "美索不达米亚 · 最古老的护身符之一",
