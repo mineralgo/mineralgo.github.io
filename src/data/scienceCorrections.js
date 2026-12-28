@@ -47,6 +47,7 @@ export function applyScienceCorrections(records, localData) {
     'kilauea_peles_hair',
     'sri_lanka_rutile', 'brazil_anatase', 'val_nalps_brookite',
     'ivittuut_cryolite', 'ivittuut_chiolite',
+    'madagascar_dumortierite', 'mahenge_chondrodite', 'westfield_datolite',
   ])
   return [...corrected, ...localData.filter(item => locallyAddedIds.has(item.id) && !remoteIds.has(item.id))]
 }
