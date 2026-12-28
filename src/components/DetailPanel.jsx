@@ -79,6 +79,9 @@ export default function DetailPanel({
               <span>{entry.border_note}</span>
             </div>
           )}
+          {entry.science_only && (
+            <div className="mt-2 text-xs text-amber-300">{tr('仅供矿物科普展示；地图位置是示意点。')}</div>
+          )}
           {Array.isArray(entry.themes) && entry.themes.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {entry.themes.map((t) => (
@@ -163,7 +166,7 @@ export default function DetailPanel({
 
         <SourcesList sources={entry.sources} />
 
-        {marketplaceEnabled && <ListingsByMineral
+        {marketplaceEnabled && !entry.science_only && <ListingsByMineral
           key={`${entry.id}-${listingsRefreshKey || 0}`}
           mineralId={entry.id}
           canSell={canSell}
@@ -177,7 +180,7 @@ export default function DetailPanel({
           onOpenSeller={onOpenSeller}
         />}
 
-        {marketplaceEnabled && <ExternalReferences mineral={entry} />}
+        {marketplaceEnabled && !entry.science_only && <ExternalReferences mineral={entry} />}
       </div>
 
       {Array.isArray(entry.coordinates) && entry.coordinates.length === 2 && (
