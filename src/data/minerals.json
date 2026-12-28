@@ -7540,5 +7540,150 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "madagascar_dumortierite",
+    "name": "马达加斯加蓝线石",
+    "name_en": "Madagascar Dumortierite",
+    "region": "马达加斯加 · 全国示意点（报道未公开矿区）",
+    "region_en": "Madagascar country marker (deposit unspecified in report)",
+    "coordinates": [
+      -19.311,
+      46.67
+    ],
+    "category": "other",
+    "mineral_type": "蓝线石 / Dumortierite / 铝硼硅酸盐（斜方晶系）",
+    "color": "蓝、紫、褐或粉红 / blue, violet, brown or pink",
+    "marker_color": "#5368a3",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "GIA 珍稀切磨宝石报道",
+        "title": "蓝线石不只是石英里的蓝色针晶",
+        "content": "蓝线石可呈石英中的蓝色包裹体，也可独立成矿物。《系统宝石学》描述其集合体与青金石、方钠石外观相近；GIA 2019 年报道一颗标为马达加斯加来源的 0.51 克拉切磨蓝线石，称这种独立切磨材料极少且主要供收藏。报道未提供矿区，也不是对每颗蓝石的鉴定。",
+        "culture_en": "GIA rare faceted gem report",
+        "title_en": "More than blue needles inside quartz",
+        "content_en": "Dumortierite can occur as blue inclusions in quartz or as a separate mineral. The textbook notes the appearance of its aggregates can resemble lapis lazuli and sodalite. GIA reported a 0.51 ct faceted dumortierite described as from Madagascar, rare and chiefly of collector interest. The report does not identify a mine or authenticate other blue stones.",
+        "source_url": "https://www.gia.edu/gems-gemology/spring-2019-gemnews-unusual-faceted-gemstones"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 蓝线石",
+        "locator": "PDF 第 495–496 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Unusual Faceted Gemstones, Madagascar dumortierite",
+        "url": "https://www.gia.edu/gems-gemology/spring-2019-gemnews-unusual-faceted-gemstones"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Dumortierite in Rock Crystal Quartz",
+        "url": "https://origin.prod.gia.edu/gems-gemology/spring-2015-gemnews-dumortierite-rock-crystal-quartz"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Madagascar country marker",
+        "url": "https://mapcarta.com/Madagascar"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "mahenge_chondrodite",
+    "name": "坦桑尼亚马亨盖粒硅镁石",
+    "name_en": "Mahenge Chondrodite",
+    "region": "坦桑尼亚 · Mahenge 镇（区域示意）",
+    "region_en": "Mahenge, Tanzania (town-level regional marker)",
+    "coordinates": [
+      -8.68333,
+      36.71667
+    ],
+    "category": "other",
+    "mineral_type": "粒硅镁石 / Chondrodite / 镁质硅酸盐（单斜晶系）",
+    "color": "黄、橙黄、褐、红等 / yellow, orangy yellow, brown, red and more",
+    "marker_color": "#c58b48",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "GIA 宝石资料",
+        "title": "罕见的镁质切磨矿物",
+        "content": "《系统宝石学》把粒硅镁石列为少见硅酸盐宝石。GIA 曾记录坦桑尼亚 Mahenge 一带的切磨粒硅镁石，并用红外和拉曼光谱鉴别另一颗 4.63 克拉标本。它主要形成于变质的石灰岩和白云岩中。教材化学式是简式，GIA 将部分 F 位由 OH 取代并允许 Fe 进入镁位；地图点仅表示报道的 Mahenge 地区。",
+        "culture_en": "GIA gemological studies",
+        "title_en": "A rare magnesium silicate gem",
+        "content_en": "The textbook includes chondrodite among rare silicate gems. GIA reported faceted material from the Mahenge area and identified another 4.63 ct stone with infrared and Raman spectroscopy. It occurs mainly in metamorphosed limestone and dolomite. The textbook gives a simplified formula; GIA allows OH at the F site and Fe at the Mg site. The town marker represents the reported area only.",
+        "source_url": "https://www.gia.edu/dam/jcr%3Af59d0c8a-8680-4bb4-ba25-f8cd55894f00/WN11.pdf#page=61"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 粒硅镁石",
+        "locator": "PDF 第 497 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Chondrodite from Mahenge, Tanzania",
+        "url": "https://www.gia.edu/dam/jcr%3Af59d0c8a-8680-4bb4-ba25-f8cd55894f00/WN11.pdf#page=61"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Inclusions in Chondrodite",
+        "url": "https://www.gia.edu/dam/migrated-assets/docs/doc1/spring-2023-gems-gemology.pdf#page=89"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Mahenge town marker",
+        "url": "https://mapcarta.com/12656226"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "westfield_datolite",
+    "name": "马萨诸塞韦斯特菲尔德硅硼钙石",
+    "name_en": "Westfield Datolite",
+    "region": "美国马萨诸塞州 · Westfield 市（区域示意）",
+    "region_en": "Westfield, Massachusetts, USA (city marker)",
+    "coordinates": [
+      42.1205,
+      -72.7489
+    ],
+    "category": "other",
+    "mineral_type": "硅硼钙石 / Datolite / CaBSiO₄(OH)（单斜晶系）",
+    "color": "无色、淡绿、淡黄等 / colorless, pale green, pale yellow and more",
+    "marker_color": "#a5c7a6",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "GIA Gübelin 宝石馆藏",
+        "title": "有来源记录的透明硅硼钙石",
+        "content": "《系统宝石学》将硅硼钙石列为稀少宝石。GIA 的 Gübelin 馆藏资料记载一颗 12.12 克拉的无色透明切磨硅硼钙石，其档案产地为美国马萨诸塞州 Westfield 的 Lane Quarry。地图点设在 Westfield 市，不是矿场精确位置；馆藏资料不代表该矿今天可进入或采集。",
+        "culture_en": "GIA Gübelin gem collection",
+        "title_en": "A documented transparent datolite",
+        "content_en": "The textbook lists datolite as a rare gem. GIA’s Gübelin record describes a 12.12 ct colorless transparent faceted datolite with Lane Quarry, Westfield, Massachusetts, as the recorded locality. The map marks Westfield city rather than the exact quarry and does not imply present-day access or collecting.",
+        "source_url": "https://www.gia.edu/dam/jcr%3Aee305736-7e11-4c74-8039-fbd52dfc66ef/datolite-35178.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 硅硼钙石",
+        "locator": "PDF 第 497–498 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Datolite 35178",
+        "url": "https://www.gia.edu/dam/jcr%3Aee305736-7e11-4c74-8039-fbd52dfc66ef/datolite-35178.pdf#page=1"
+      },
+      {
+        "type": "secondary",
+        "title": "Mapcarta · Westfield city marker",
+        "url": "https://mapcarta.com/Westfield_%28Massachusetts%29"
+      }
+    ],
+    "themes": []
   }
 ]
