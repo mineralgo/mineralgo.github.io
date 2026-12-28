@@ -1,8 +1,8 @@
 import {t as tr} from '../lib/i18n.js'
 import {track} from '../analytics/runtime.js'
 import { useEffect, useMemo, useRef, useState, Fragment } from 'react'
-import {nearestLongitude,visibleWorlds,tightPoints} from '../lib/mapGeometry.mjs'
-import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet'
+import {nearestLongitude,visibleWorlds,tightPoints,groupEntriesByCoordinates} from '../lib/mapGeometry.mjs'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { categoryColor } from '../data/categories.js'
 import { CONTINENT_MAP } from '../data/continents.js'
@@ -27,6 +27,16 @@ function buildIcon(color, selected, favorited) {
     html: `<div class="${classes.join(' ')}" style="${style}"></div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
+  })
+}
+
+function buildGroupIcon(color, count, selected) {
+  const safeColor=/^#[a-f0-9]{3}([a-f0-9]{3})?$/i.test(color)?color:'#a7b69c'
+  const border=selected?'3px solid #fff':'2px solid #fff'
+  return L.divIcon({
+    className:'mineral-marker',
+    html:`<span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:${border};background:${safeColor};color:#17212a;font-size:12px;font-weight:700;box-shadow:0 0 10px #0009">${count}</span>`,
+    iconSize:[30,30],iconAnchor:[15,15],
   })
 }
 
@@ -114,8 +124,9 @@ function BaseTiles(){
  return <><TileLayer ref={ref} className="atlas-basemap-tile" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" keepBuffer={3} updateWhenIdle={false} updateInterval={120} updateWhenZooming={false} noWrap={false} eventHandlers={events}/>
  {errors>0&&<div className="map-tile-status" role="status">{tr('部分底图暂未加载')} · {errors}<button onClick={e=>{e.stopPropagation();failed.current.clear();setErrors(0);ref.current?.redraw()}}>{tr('重试')}</button></div>}</>
 }
-function WorldLayers({entries,icons,showContinents,language,continentCounts,onPickContinent,onSelect}){
+function WorldLayers({entries,icons,showContinents,language,continentCounts,onPickContinent,onSelect,selectedId}){
  const map=useMap(),[worlds,setWorlds]=useState(()=>visibleWorlds(map.getBounds().getWest(),map.getBounds().getEast(),map.getCenter().lng)),worldKey=useRef(worlds.join(','))
+ const groups=useMemo(()=>groupEntriesByCoordinates(entries),[entries])
  useEffect(()=>{
   let frame=0
   const update=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;const next=visibleWorlds(map.getBounds().getWest(),map.getBounds().getEast(),map.getCenter().lng);if(worldKey.current!==next.join(',')){worldKey.current=next.join(',');setWorlds(next)}})}
@@ -123,7 +134,16 @@ function WorldLayers({entries,icons,showContinents,language,continentCounts,onPi
   if(import.meta.env.DEV)window.__mineralgoPreviewMap=map
   return()=>{cancelAnimationFrame(frame);map.off('move',update);map.off('zoomend',update);if(window.__mineralgoPreviewMap===map)delete window.__mineralgoPreviewMap}
  },[map])
- return <>{worlds.map(world=><Fragment key={world}>{showContinents?<ContinentLayer language={language} counts={continentCounts} onPick={onPickContinent} worldOffset={world*360}/>:entries.map(entry=><Marker key={entry.id} position={[entry.coordinates[0],entry.coordinates[1]+world*360]} icon={icons(entry)} eventHandlers={{click:()=>onSelect(entry.id)}}/>)}</Fragment>)}</>
+ return <>{worlds.map(world=><Fragment key={world}>{showContinents?<ContinentLayer language={language} counts={continentCounts} onPick={onPickContinent} worldOffset={world*360}/>:groups.map(group=>{
+  if(group.length===1){const entry=group[0];return <Marker key={entry.id} position={[entry.coordinates[0],entry.coordinates[1]+world*360]} icon={icons(entry)} eventHandlers={{click:()=>onSelect(entry.id)}}/>}
+  const selected=group.some(entry=>entry.id===selectedId),first=group[0]
+  return <Marker key={group.map(entry=>entry.id).join(':')} position={[first.coordinates[0],first.coordinates[1]+world*360]} icon={buildGroupIcon(first.marker_color||categoryColor(first.category),group.length,selected)}>
+    <Popup minWidth={200} maxWidth={280} maxHeight={280}>
+      <div className="text-sm font-medium mb-2">{language==='en'?'Minerals and materials at this marker':'此示意点的矿物与材料'} · {group.length}</div>
+      <div className="max-h-56 overflow-y-auto space-y-1">{group.map(entry=><button key={entry.id} type="button" className="block w-full text-left px-2 py-1 rounded hover:bg-stone-100" onClick={()=>{map.closePopup();onSelect(entry.id)}}>{language==='en'?entry.name_en||entry.name:entry.name}</button>)}</div>
+    </Popup>
+  </Marker>
+ })}</Fragment>)}</>
 }
 
 export default function MapView({
@@ -192,7 +212,7 @@ export default function MapView({
       <ResizeMap/>
       <MapAnalytics count={entries.length}/>
       <AgentMapCommand command={mapCommand} entries={entries}/>
-      <WorldLayers entries={validEntries} icons={icons} showContinents={showContinents} language={language} continentCounts={continentCounts} onPickContinent={onPickContinent} onSelect={onSelect}/>
+      <WorldLayers entries={validEntries} icons={icons} showContinents={showContinents} language={language} continentCounts={continentCounts} onPickContinent={onPickContinent} onSelect={onSelect} selectedId={selectedId}/>
       <ViewTransition
         viewMode={viewMode}
         continentId={selectedContinent}
