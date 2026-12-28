@@ -2,21 +2,21 @@
 
 按用户提供 PDF 第 484–536 页的材料标题逐项对照 149 条静态图鉴。以下是**标题级覆盖盘点**，只判断图鉴是否有独立代表条目；“待逐项核查”表示尚未完成现代命名、宝石用途、产地、安全和故事出处复核，**不能直接发布为新图鉴或商品**。同一矿物的不同产地只计一项。PDF 的 OCR 可能有错字，新增内容必须再次回看原页并比对现代权威资料。
 
-目前识别 86 个名称：33 个有独立图鉴、4 个只作为其他材料的组分或包裹体出现、49 个待核。书中“塔菲石”位于氧化物组，“苏纪石”为旧译名，具体命名均须再校对。
+目前识别 86 个名称：33 个有独立图鉴、4 个只作为其他材料的组分或包裹体出现、3 个已核对但暂缓建档、46 个待核。书中“塔菲石”位于氧化物组，“苏纪石”为旧译名，具体命名均须再校对。
 
 | PDF 页 | 教材小类 | 书中材料名 | 图鉴状态 | 对应图鉴 ID 或备注 |
 | --- | --- | --- | --- | --- |
 | 484 | 硫化物 | 闪锌矿 | 已有独立图鉴 | aliva_sphalerite |
 | 485 | 硫化物 | 辰砂 | 仅在其他材料中出现 | chinese_chicken_blood（鸡血石的致色成分） |
-| 485 | 硫化物 | 雄黄 | 待逐项核查 | — |
-| 486 | 硫化物 | 淡红银矿 | 待逐项核查 | — |
+| 485 | 硫化物 | 雄黄 | 已核对，暂缓建档 | Realgar；教材英文 Realzar 为拼写/OCR 错，AsS 为简式，现代写 As₄S₄；含砷且见光变化，展示风险待设计 |
+| 486 | 硫化物 | 淡红银矿 | 已核对，暂缓建档 | Proustite；Ag₃AsS₃，含砷、光敏；史密森学会有智利 Chañarcillo 标本，暂不作为可佩戴/交易材料 |
 | 486 | 氧化物及氢氧化物 | 塔菲石 | 已有独立图鉴 | ratnapura_taaffeite（现行种名：镁塔菲石-2N′2S） |
 | 487 | 氧化物及氢氧化物 | 锡石 | 已有独立图鉴 | yongde_cassiterite |
 | 488 | 氧化物及氢氧化物 | 赤铁矿 | 已有独立图鉴 | hematite |
 | 488 | 氧化物及氢氧化物 | 金红石 | 已有独立图鉴 | sri_lanka_rutile（另见 rutilated_quartz 中的针状包裹体） |
 | 489 | 氧化物及氢氧化物 | 板钛矿 | 已有独立图鉴 | val_nalps_brookite（馆藏矿物标本；非切磨宝石声明） |
 | 489 | 氧化物及氢氧化物 | 锐钛矿 | 已有独立图鉴 | brazil_anatase（GIA 切磨标本，产地仅到国家） |
-| 490 | 氧化物及氢氧化物 | 方镁石 | 待逐项核查 | — |
+| 490 | 氧化物及氢氧化物 | 方镁石 | 已核对，暂缓建档 | Periclase；GIA 记录有 Crestmore 馆藏切磨样品，亦警告大颗透明绿色材料可能为合成，天然性证据需厘清 |
 | 490 | 氧化物及氢氧化物 | 钽铋矿 | 待逐项核查 | — |
 | 491 | 氧化物及氢氧化物 | 红锌矿 | 已有独立图鉴 | sterling_hill_zincite |
 | 492 | 氧化物及氢氧化物 | 赤铜矿 | 已有独立图鉴 | onganja_cuprite |
@@ -104,6 +104,12 @@
 
 - “透视石”与旧图鉴“翠铜矿”同指 dioptase，原盘点把中文异名误记为缺项，现已纠正；该旧图鉴的三则故事仍待逐条核查，不能因材料被覆盖就视为故事通过。
 - 教材将鱼眼石当单一矿物名；现代 IMA 命名分为鱼眼石族多个矿物种。GIA 该样品只记 apophyllite，无法分辨到种，故按族级建档。
+
+## 暂缓建档的证据
+
+- **雄黄 Realgar**：教材 PDF 第 485 页英文写作 `Realzar`，现代有效名为 Realgar；[GIA](https://www.gia.edu/gems-gemology/summer-2026-microworld-twinned-calcite-with-realgar-inclusions)与[矿物数据库](https://www.mindat.org/min-3375.html)写分子式 As₄S₄，教材 AsS 是元素比简式。它含砷、光敏；[史密森学会馆藏安全手册](https://www.si.edu/sites/default/files/unit/oshem/ch_24_collections_based_hazards.pdf#page=29)将其列为有毒矿物，[美国地质调查局](https://pubs.usgs.gov/bul/0723/report.pdf#page=130)记录日光下外观改变。若将来建档，须先做危险标识和非采集、非佩戴的展示。
+- **淡红银矿 Proustite**：教材 PDF 第 486 页为 Ag₃AsS₃。[史密森学会藏品](https://naturalhistory.si.edu/object/nmnhmineralsciences_1059462)明确记载智利 Chañarcillo 来源；[GIA](https://www.gia.edu/doc/1495239314860/GG-Gem-News-International.pdf#page=14)记录罕见切磨品和光敏性，史密森学会安全手册列其含砷。当前不建立暗示日常佩戴或交易的地图图标。
+- **方镁石 Periclase**：教材 PDF 第 490 页为 MgO。[GIA Gübelin 馆藏](https://www.gia.edu/doc/periclase-35196.pdf#page=1)有产地档案为加州 Crestmore 的 15.94 克拉切磨样品；但[GIA 实验室报告](https://www.gia.edu/dam/migrated-assets/_assets/7a7b9f3d41f7e3fc-GG-Lab-Notes-63.pdf#page=5)指出大颗绿色透明材料可能是工业副产合成品，旧报道的天然性也未必可确认。待独立厘清样本身份后再建自然宝石条目。
 
 ## 核对原则
 
