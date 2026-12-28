@@ -73,6 +73,13 @@ export const GEMOLOGY_ENTRY_PROFILES = {
 
   kilauea_peles_hair: book('佩蕾之发是玄武质熔岩拉伸冷凝形成的细丝状天然玻璃，不是单一矿物或撞击玻璃。纤维可刺伤皮肤和眼睛；公园内不应触碰或采集。', 'Pele’s hair is thread-like natural glass stretched and quenched from basaltic lava, not a single mineral or impact glass. Fibers can injure skin and eyes and must not be handled or collected in the park.', '432–435'),
 
+  sri_lanka_rutile: book('金红石是四方晶系 TiO₂，常见于其他宝石内部作为针状包裹体，但也可独立成晶并极少切磨为宝石；包裹体与单独矿物标本应区分。', 'Rutile is tetragonal TiO₂, often seen as needle inclusions in other gems but also an independent mineral that is rarely faceted; an inclusion and a separate specimen are distinct.', '487–488'),
+  brazil_anatase: book('锐钛矿是四方晶系 TiO₂，与金红石和板钛矿化学式相同、结构不同；透明宝石级晶体少见。教材列出的三种并非今天所有已知天然 TiO₂ 同质多象。', 'Anatase is tetragonal TiO₂, chemically identical to rutile and brookite but structurally distinct. Transparent gem crystals are uncommon; the textbook’s three are not all natural TiO₂ polymorphs now known.', '489–490'),
+  val_nalps_brookite: book('板钛矿是斜方晶系 TiO₂，与金红石、锐钛矿同质多象；本条依据馆藏矿物标本建档，不把普通不透明晶体误说成切磨宝石。', 'Brookite is orthorhombic TiO₂ and a polymorph of rutile and anatase. This entry represents a documented museum mineral specimen, not a claim that a usual opaque crystal is a faceted gem.', '489–490'),
+
+  ivittuut_cryolite: book('冰晶石是单斜晶系氟铝酸钠 Na₃AlF₆，伊维图为著名历史矿区；硬度低，不适合一般日常首饰，不应因教材列入稀少宝石就将矿石当成普通可佩戴宝石。', 'Cryolite is monoclinic sodium aluminium fluoride, Na₃AlF₆. Ivittuut is a historic source; low hardness makes it unsuitable for ordinary everyday jewelry, despite its appearance in a rare-gem chapter.', '493'),
+  ivittuut_chiolite: book('锥冰晶石是四方晶系 Na₅Al₃F₁₄，与冰晶石为不同矿物；GIA 确认过稀有切磨宝石，但硬度低且解理完全，主要供矿物收藏与科普。', 'Chiolite is tetragonal Na₅Al₃F₁₄, a different mineral from cryolite. GIA has identified a rare faceted stone, but low hardness and perfect cleavage make it chiefly a collector and educational material.', '493–494'),
+
   tibetan_dzi: book('天珠通常以玉髓为主要矿物成分；书中指出市场常见天珠多数经过优化处理。纹样不能单独证明年代、工艺或产地。', 'Dzi beads are mainly made of chalcedony; the book notes that many market examples have been enhanced. Patterns alone cannot establish age, technique, or origin.', '385–386'),
   roman_carnelian: book('红玉髓属于玉髓类石英质材料，铁可影响其橙红色；不能仅凭红色判断为古罗马制品。', 'Carnelian is a chalcedony variety whose orange-red color can involve iron. Red color alone cannot date an object to Roman times.', '382–388'),
   lake_superior_agate: book('玛瑙是带状玉髓的一类；条带是材料特征，具体产地需要地质背景和来源证据。', 'Agate is a banded chalcedony material. Banding is a material clue, while geographic origin requires further evidence.', '382–388'),
