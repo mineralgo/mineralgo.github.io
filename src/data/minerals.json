@@ -6830,5 +6830,155 @@
       }
     ],
     "themes": []
+  },
+  {
+    "id": "luonan_jingao_dolomite",
+    "name": "洛南金膏玉",
+    "name_en": "Luonan Jingao Dolomite Stone",
+    "region": "中国陕西洛南 · 县城（产区示意）",
+    "region_en": "Luonan, Shaanxi, China (regional marker)",
+    "coordinates": [
+      34.08611,
+      110.13611
+    ],
+    "category": "other",
+    "mineral_type": "白云石质玉石 / dolomite-rich rock",
+    "color": "白、浅黄至金黄 / white to golden yellow",
+    "marker_color": "#d5ae62",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "洛南白云石质玉石研究",
+        "title": "商品名与岩石成分",
+        "content": "成都理工大学期刊刊载的研究对洛南金膏玉样品进行了显微镜、衍射和电子探针分析，发现其主要为白云石和石英组成的硅化白云岩。“金膏玉”是商品名，不能把它当成硬玉翡翠或单颗白云石晶体；地图点是洛南县城，并非矿点。",
+        "culture_en": "Research on Luonan dolomite stone",
+        "title_en": "A trade name and a rock composition",
+        "content_en": "A study published by Chengdu University of Technology examined Luonan Jingao jade with microscopy, diffraction and microprobe analysis. The samples were mainly silicified dolostone containing dolomite and quartz. Jingao jade is a trade name, not jadeite jade or a single dolomite crystal. The marker indicates Luonan town, not a mine.",
+        "source_url": "https://kwys.cdut.edu.cn/en/article/pdf/preview/10.19719/j.cnki.1001-6872.2023.04.01.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 白云石",
+        "locator": "PDF 第 425–427 页"
+      },
+      {
+        "type": "university",
+        "title": "成都理工大学期刊 · 金膏玉矿物岩石学特征及其颜色成因",
+        "url": "https://kwys.cdut.edu.cn/en/article/pdf/preview/10.19719/j.cnki.1001-6872.2023.04.01.pdf#page=1"
+      },
+      {
+        "type": "secondary",
+        "title": "GeoNames · Luonan town regional coordinates",
+        "url": "https://www.geonames.org/1801870/luonan.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "tsumeb_smithsonite",
+    "name": "楚梅布菱锌矿",
+    "name_en": "Tsumeb Smithsonite",
+    "region": "纳米比亚 · 楚梅布旧矿（区域示意）",
+    "region_en": "Tsumeb former mine, Namibia (regional marker)",
+    "coordinates": [
+      -19.22694,
+      17.7275
+    ],
+    "category": "other",
+    "mineral_type": "菱锌矿 / Smithsonite / ZnCO₃",
+    "color": "蓝绿、粉、黄等 / blue-green, pink, yellow and more",
+    "marker_color": "#7ac4be",
+    "stories": [
+      {
+        "kind": "record",
+        "culture": "史密森学会馆藏",
+        "title": "从锌矿物到宝石切磨",
+        "content": "《系统宝石学》将菱锌矿列作可用于雕刻的锌碳酸盐。GIA 的 Gübelin 宝石资料收录一颗产自楚梅布、重 6.53 克拉的切磨菱锌矿，说明它也能成为透明宝石材料；这种个例不代表当地所有标本均可切磨。地图点是旧矿区位置，不是可进入的采集点。",
+        "culture_en": "Smithsonian and GIA collection context",
+        "title_en": "From zinc mineral to faceted gem",
+        "content_en": "The textbook describes smithsonite as a zinc carbonate suitable for carving. GIA records a 6.53 ct faceted smithsonite from Tsumeb in the Gübelin collection, showing that some specimens can be gem material. This does not imply every specimen is suitable for faceting. The marker denotes the former mine area, not a collecting access point.",
+        "source_url": "https://www.gia.edu/doc/smithsonite-34716.pdf#page=1"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 菱锌矿",
+        "locator": "PDF 第 427–428 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Gübelin Collection: Tsumeb Smithsonite",
+        "url": "https://www.gia.edu/doc/smithsonite-34716.pdf#page=1"
+      },
+      {
+        "type": "museum",
+        "title": "Smithsonian · Smithsonite collection record",
+        "url": "https://www.si.edu/object/nmnhmineralsciences_1006302"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Tsumeb former mine coordinates",
+        "url": "https://www.mindat.org/loc-2428.html"
+      }
+    ],
+    "themes": []
+  },
+  {
+    "id": "besednice_moldavite",
+    "name": "波西米亚莫尔道玻璃",
+    "name_en": "Bohemian Moldavite",
+    "region": "捷克南波西米亚 · Besednice 镇（产区示意）",
+    "region_en": "Besednice, South Bohemia, Czechia (regional marker)",
+    "coordinates": [
+      48.78893,
+      14.55727
+    ],
+    "category": "other",
+    "mineral_type": "莫尔道玻璃 / 玻璃陨石 / Moldavite (tektite)",
+    "color": "橄榄绿至棕绿 / olive to brownish green",
+    "marker_color": "#688941",
+    "stories": [
+      {
+        "kind": "research",
+        "culture": "撞击玻璃的形成",
+        "title": "来自地表熔融物",
+        "content": "《系统宝石学》把玻璃陨石列在天然玻璃下，但同时保留“陨石在大气中燃烧冷却”一说。GIA 的现代研究解释，莫尔道玻璃是陨石撞击地表后，地表物质熔融、飞散并冷却形成的撞击玻璃，与约 1470 万年前德国里斯撞击事件相关；它不是一块来自太空的普通陨石。绿色人造玻璃仿品存在，外观不能鉴定真伪。地图点是 Besednice 镇，不是采集位置。",
+        "culture_en": "Impact-glass research",
+        "title_en": "Melted terrestrial material",
+        "content_en": "The textbook groups tektites with natural glass but also retains an older atmospheric-burning explanation. GIA explains moldavite as impact glass made when a meteorite strike melted terrestrial rock, associated with the Ries event around 14.7 million years ago. It is not an ordinary meteorite fragment. Artificial green-glass imitations exist, so appearance alone is insufficient for identification. The marker indicates Besednice town, not a collecting site.",
+        "source_url": "https://my.gia.edu/gems-gemology/spring-2015-gemnews-moldavites-natural-fake"
+      }
+    ],
+    "sources": [
+      {
+        "type": "primary",
+        "title": "张蓓莉《系统宝石学》· 天然玻璃与玻璃陨石",
+        "locator": "PDF 第 432–435 页"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Moldavites: Natural or Fake?",
+        "url": "https://my.gia.edu/gems-gemology/spring-2015-gemnews-moldavites-natural-fake"
+      },
+      {
+        "type": "gemology",
+        "title": "GIA · Imitation Moldavite",
+        "url": "https://www.gia.edu/gems-gemology/summer-2021-labnotes-imitation-moldavite"
+      },
+      {
+        "type": "secondary",
+        "title": "Mindat · Besednice moldavite occurrences",
+        "url": "https://www.mindat.org/loc-155891.html"
+      },
+      {
+        "type": "secondary",
+        "title": "GeoNames · Besednice town coordinates",
+        "url": "https://www.geonames.org/11921695/besednice.html"
+      }
+    ],
+    "themes": []
   }
 ]
