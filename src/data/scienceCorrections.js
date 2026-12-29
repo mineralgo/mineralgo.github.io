@@ -1,43 +1,29 @@
 // The hosted catalog may still contain older prose. Keep the reviewed science fields
 // consistent after the asynchronous Supabase fetch replaces the local first paint.
 const correctedFields = {
-  ural_malachite: ['stories'],
-  meso_obsidian: ['stories'],
-  nz_pounamu: ['category', 'stories'],
-  russian_alexandrite: ['stories'],
-  bloodstone_heliotrope: ['stories'],
-  rose_quartz: ['stories'],
+  lantian_jade: ['category'],
   nz_pounamu: ['category'],
-  lantian_jade: ['category', 'mineral_type', 'stories'],
-  norwegian_sunstone: ['name', 'name_en', 'stories', 'sources'],
-  zambian_emerald: ['mineral_type', 'stories', 'sources'],
-  golden_heliodor: ['name', 'sources'],
-  tahitian_pearl: ['stories', 'sources'],
-  mediterranean_pearl: ['stories', 'sources'],
-  hepu_pearl: ['stories', 'sources'],
-  mogok_ruby: ['stories', 'sources'],
-  badakhshan_lapis: ['stories', 'sources'],
-  muzo_emerald: ['stories', 'sources'],
-  ceylon_sapphire: ['stories', 'sources'],
-  merelani_tanzanite: ['stories', 'sources'],
-  baltic_amber: ['stories', 'sources'],
-  cooberpedy_opal: ['stories', 'sources'],
-  neyshabur_turquoise: ['stories', 'sources'],
-  hetian_nephrite: ['stories', 'sources'],
-  andalusite_chiastolite: ['name', 'name_en', 'region', 'region_en', 'coordinates', 'stories', 'sources'],
-  greek_amethyst: ['stories', 'sources'],
-  sri_moonstone: ['stories', 'sources'],
-  magatama_jade: ['stories', 'sources'],
+  norwegian_sunstone: ['name', 'name_en'],
+  golden_heliodor: ['name'],
+  russian_alexandrite: ['border_note'],
+  andalusite_chiastolite: ['name', 'name_en', 'region', 'region_en', 'coordinates'],
 }
 
 export function applyScienceCorrections(records, localData) {
-  const reviewed = new Map(localData.filter(item => correctedFields[item.id]).map(item => [item.id, item]))
+  const reviewed = new Map(localData.map(item => [item.id, item]))
   const corrected = records.map(item => {
-    const fields = correctedFields[item.id]
-    if (!fields) return item
     const reference = reviewed.get(item.id)
     if (!reference) return item
-    return { ...item, ...Object.fromEntries(fields.map(key => [key, reference[key]])) }
+    const fields = correctedFields[item.id] || []
+    const replaceStories = reference.stories?.length && reference.stories.every(story => story.kind)
+    if (!fields.length && !replaceStories) return item
+    const updates = Object.fromEntries(fields.map(key => [key, reference[key]]))
+    if (replaceStories) {
+      updates.stories = reference.stories
+      updates.sources = reference.sources
+      updates.mineral_type = reference.mineral_type
+    }
+    return { ...item, ...updates }
   })
   // Keep newly authored atlas entries visible when the hosted catalog still has the older count.
   const remoteIds = new Set(corrected.map(item => item.id))
