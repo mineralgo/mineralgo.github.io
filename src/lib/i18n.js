@@ -4,7 +4,7 @@ const interfaceEnglish = {
  '宝石与矿物详情':'Gem and mineral details','宝石与矿物详情内容':'Gem and mineral details content',
  '宝石学科学说明':'Gemology explanation','科学小卡':'Gemology card',
  '宝石各论 · 科学小卡':'Gem materials · science card',
- '本书各论未单列此材料；补充来源：':'Not separately covered in this book; additional source: ',
+ '参考研究和馆藏资料':'References from research and collections',
  '。这里说明材料类别，不等于对图中标本、产地或处理状态的鉴定。':' This describes the material type and does not identify the pictured specimen, origin, or treatment.',
  '宝石学的三个基础概念':'Three gemology basics',
  '参考：《系统宝石学》，PDF 第 {0} 页。这里说明材料类别，不等于对图中标本、产地或处理状态的鉴定。':'Reference: Systematic Gemology, PDF pages {0}. This describes the material category and does not identify the pictured specimen, origin, or treatment.',
