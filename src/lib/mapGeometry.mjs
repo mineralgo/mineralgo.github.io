@@ -1,5 +1,14 @@
 export const normalizeLongitude=lng=>((lng+180)%360+360)%360-180
 export const nearestLongitude=(lng,reference)=>normalizeLongitude(lng)+360*Math.round((reference-normalizeLongitude(lng))/360)
+export function groupEntriesByCoordinates(entries){
+ const groups=new Map()
+ for(const entry of entries){
+  const key=entry.coordinates.join(',')
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(entry)
+ }
+ return [...groups.values()]
+}
 export function visibleWorlds(west,east,center){const middle=Math.floor((center+180)/360),lo=Math.max(middle-2,Math.floor((west+180-36)/360)),hi=Math.min(middle+2,Math.floor((east+180+36)/360));return Array.from({length:hi-lo+1},(_,i)=>lo+i)}
 export function tightPoints(points,reference=0){
  const valid=points.filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90)

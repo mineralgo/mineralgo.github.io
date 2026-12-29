@@ -125,7 +125,7 @@ export default function SellModal({ open, onClose, minerals, defaultMineralId, o
       setError(tr("请先登录"))
       return
     }
-    if (!mineralId) {
+    if (!mineralId || !minerals.some(item => item.id === mineralId && !item.science_only)) {
       setError(tr("请选择关联的矿物"))
       return
     }

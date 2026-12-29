@@ -1,7 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {normalizeLongitude,nearestLongitude,visibleWorlds,tightPoints,historyEra} from '../src/lib/mapGeometry.mjs'
+import {normalizeLongitude,nearestLongitude,visibleWorlds,tightPoints,historyEra,groupEntriesByCoordinates} from '../src/lib/mapGeometry.mjs'
+
+test('coincident country-level markers remain selectable as one group',()=>{
+ const records=[{id:'a',coordinates:[35.9,104.2]},{id:'b',coordinates:[35.9,104.2]},{id:'c',coordinates:[7.87,80.77]}]
+ assert.deepEqual(groupEntriesByCoordinates(records).map(group=>group.map(item=>item.id)),[['a','b'],['c']])
+})
 test('longitude wraps across many worlds while preserving nearest copy',()=>{
  for(let world=-20;world<=20;world++)for(const lng of [-180,-179,0,179,180]){
  const reference=world*360+179,v=nearestLongitude(lng,reference)

@@ -93,7 +93,12 @@ export function constrainResultIds(records,text,ids,previous={}){
 export function retrieve(records, text, previous = {}) {
   const filters = resolveQueryFilters(text,previous)
   const followup = /这些|它们|刚才|上面|those|them|these|previous/i.test(text)
-  if (followup && !filters.terms.length && !filters.continent && !filters.theme && !filters.scopes.length && !filters.excludedTerms.length && previous.ids?.length) return records.filter(m => previous.ids.includes(m.id))
+  if (followup && previous.ids?.length) {
+    const earlier = new Set(previous.ids)
+    const candidates = records.filter(m => earlier.has(m.id))
+    if (!filters.terms.length && !filters.continent && !filters.theme && !filters.scopes.length && !filters.excludedTerms.length) return candidates
+    return searchCatalog(candidates, filters)
+  }
   if (!filters.terms.length && !filters.continent && !filters.theme && !filters.scopes.length) {
     const exact = records.filter(m => [m.id,m.name,m.name_en].some(v => v && normalize(text).includes(normalize(v))))
     if (exact.length) return exact

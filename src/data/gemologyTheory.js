@@ -1,5 +1,6 @@
 // Paraphrased from the user-supplied 《系统宝石学》 PDF. Page numbers refer to PDF pages.
 // These are material-level explanations, never identification of a pictured specimen.
+import { GEMOLOGY_ENTRY_PROFILES } from './gemologyEntryProfiles.js'
 export const GEMOLOGY_BASICS = [
   { title: '材料与用途', text: '“宝石”是材料用途的称呼，范围包括矿物、矿物集合体、天然有机材料及人工材料；它不等于“矿物”。', pages: '7–11' },
   { title: '硬度与韧性', text: '摩氏硬度比较抗刻划能力，等级间隔不相等。抗撞击的韧性和解理另有影响，硬度高也可能磕裂。', pages: '75–78' },
@@ -41,6 +42,8 @@ const ENTRY_THEORY = {
 }
 
 export function getGemologyTheory(entry) {
+  const detailed = GEMOLOGY_ENTRY_PROFILES[entry?.id]
+  if (detailed) return detailed
   const [text, pages] = ENTRY_THEORY[entry?.id] || CATEGORY_THEORY[entry?.category] || CATEGORY_THEORY.other
   return { text, pages }
 }
